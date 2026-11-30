@@ -94,7 +94,7 @@ export const resumeFR: ResumeType = {
       ],
       focus: ["Ingénierie Front-End", "Produit", "UX/UI", "Architecture par Composants", "JavaScript", "TypeScript", "React", "SolidJS", "Vue", "Astro", "Design Systems", "Développement assisté par IA"],
       portraitImageAlt: "Portrait de Renaud Lapoële",
-      resumePdfFileUrl: "/pdf/rlapoele_resume_fr_10-Nov-2026.pdf",
+      resumePdfFileUrl: "/pdf/rlapoele_resume_web_product_fr_30-Nov-2026.pdf",
       availability: {
         availableFromText: "",
         availabilityPeriodText: 'Ouvert aux opportunités',
