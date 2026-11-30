@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Renaud Lapoële — Ingénieur logiciel senior — Web &amp; Produit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <style>
+
+    :root {
+      --paper: #ffffff;
+      --ink: #4a4a4a;
+      --body: #666666;
+      --muted: #8a8a8a;
+      --accent: #a44b01;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--body);
+      font-family: "Poppins", Arial, sans-serif;
+      font-size: 12.2px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body { margin: 0; background: var(--paper); }
+
+    .resume-page {
+      width: 100%;
+      max-width: 794px;
+      margin: 0 auto;
+      padding: 42px 56px 58px;
+      background: var(--paper);
+    }
+
+    .resume-header { margin-bottom: 26px; }
+    h1 {
+      margin: 0;
+      color: #414141;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: -1.25px;
+      line-height: 1.16;
+    }
+    .professional-title {
+      margin: 5px 0 0;
+      color: var(--accent);
+      font-size: 14.2px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .professional-focus {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 10.6px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    section { margin: 0 0 28px; }
+    .section-heading {
+      margin: 0 0 12px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-transform: uppercase;
+      break-after: avoid;
+    }
+    .summary-copy { margin: 0; }
+    a {
+      color: inherit;
+      text-decoration-color: #8e8e8e;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      overflow-wrap: anywhere;
+    }
+    .contact-list, .language-list { margin: 0; padding: 0; list-style: none; }
+    .contact-list li { margin-bottom: 4px; font-size: 11.2px; }
+    .contact-list .icon {
+      width: 14px;
+      margin-right: 7px;
+      color: var(--accent);
+      font-size: 10px;
+      text-align: center;
+    }
+    .skill-group { margin-bottom: 12px; break-inside: avoid; }
+    .skill-group h3 {
+      margin: 0 0 2px;
+      color: #5b5b5b;
+      font-size: 12.2px;
+      font-weight: 600;
+    }
+    .skill-group p { margin: 0; }
+
+    .role { margin: 0 0 25px; break-inside: avoid; }
+    .role:last-child, .skill-group:last-child { margin-bottom: 0; }
+    .role h3, .education-item h3, .certificate-item h3 {
+      margin: 0;
+      color: #555555;
+      font-size: 12.3px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .role-company, .education-item p, .certificate-item p {
+      margin: 2px 0 0;
+      color: #787878;
+      font-size: 11.2px;
+      font-weight: 500;
+    }
+    .date, .certificate-item .date {
+      margin: 4px 0 9px;
+      color: var(--accent);
+      font-size: 10.9px;
+      font-weight: 400;
+    }
+    .role ul { margin: 0; padding-left: 16px; }
+    .role li { margin-bottom: 5px; }
+    .role li::marker { color: #555555; font-size: 0.72em; }
+    .role-skills { margin: 10px 0 0; font-size: 11.2px; line-height: 1.55; }
+    .role-skills strong { color: var(--accent); font-weight: 500; }
+    .education-item, .certificate-item { margin-bottom: 14px; break-inside: avoid; }
+    .language-list li { margin-bottom: 5px; }
+    .language-list strong { font-weight: 600; }
+
+    @media (max-width: 640px) {
+      .resume-page { padding: 30px 24px 42px; }
+      h1 { font-size: 30px; }
+    }
+
+    @page { size: A4; margin: 15mm 14.8mm; }
+    @media print {
+      .resume-page { max-width: none; margin: 0; padding: 0; }
+      p, li { orphans: 3; widows: 3; }
+      a { text-decoration: underline; }
+    }
+  </style>
+</head>
+<body>
+  <article class="resume-page">
+    <header class="resume-header">
+      <h1>Renaud Lapoële</h1>
+      <p class="professional-title">Ingénieur logiciel senior — Web &amp; Produit</p>
+      <p class="professional-focus">Applications web | Front-end, API &amp; backend | UX, accessibilité &amp; leadership technique</p>
+    </header>
+
+    <main>
+      <section class="contact-section" aria-labelledby="contact-title">
+        <h2 class="section-heading" id="contact-title">Coordonnées</h2>
+        <ul class="contact-list">
+          <li>
+          <span>Angers, FRANCE</span></li>
+          <li><i class="fa-regular fa-envelope icon" aria-hidden="true"></i><a href="mailto:rlapoele@gmail.com">rlapoele@gmail.com</a></li>
+          <li><i class="fa-brands fa-linkedin icon" aria-hidden="true"></i><a href="https://www.linkedin.com/in/renaud-lapo%C3%ABle-167106/">LinkedIn</a></li>
+          <li><i class="fa-brands fa-github icon" aria-hidden="true"></i><a href="https://github.com/rlapoele">GitHub</a></li>
+          <li><i class="fa-solid fa-earth-americas icon" aria-hidden="true"></i><a href="https://renaudlapoele.me/">https://renaudlapoele.me/</a></li>
+        </ul>
+      </section>
+
+      <section class="summary-section" aria-labelledby="summary-title">
+        <h2 class="section-heading" id="summary-title">
+          <span>Profil</span>
+        </h2>
+        <p class="summary-copy">Ingénieur logiciel avec plus de 25 ans d’expérience en développement web, UX et livraison produit. Je développe des applications web du besoin utilisateur au déploiement, avec une expertise approfondie en front-end et une expérience des services backend, des API et des données. En parallèle du développement, j’ai accompagné des équipes techniques, défini des approches d’architecture et collaboré avec les designers et les parties prenantes pour livrer des logiciels. J’utilise Codex du cadrage au déploiement, en vérifiant les résultats et en gardant la responsabilité des décisions techniques et de la livraison.</p>
+      </section>
+
+      <section class="skills-section" aria-labelledby="skills-title">
+        <h2 class="section-heading" id="skills-title">Compétences</h2>
+        <div class="skill-group">
+          <h3>Front-End</h3>
+          <p>React, TypeScript, JavaScript, Astro, Vue.js / Nuxt, Architecture de composants, Design systems, HTML, CSS, Tailwind CSS, Interfaces responsive</p>
+        </div>
+        <div class="skill-group">
+          <h3>Backend &amp; Données</h3>
+          <p>Node.js, NestJS, API web ; expérience Java / Spring Boot chez Cisco ; expérience antérieure en SQL, PL/SQL et Oracle</p>
+        </div>
+        <div class="skill-group">
+          <h3>Produit &amp; UX</h3>
+          <p>Discovery, UX/UI, Prototypage, Analyse des besoins, Backlog, User Stories</p>
+        </div>
+        <div class="skill-group">
+          <h3>Leadership technique &amp; Collaboration</h3>
+          <p>Coaching d’équipe, Revues de Pull Requests, Pair programming, Animation technique, Estimation des user stories, Alignement des parties prenantes</p>
+        </div>
+        <div class="skill-group">
+          <h3>Livraison &amp; Qualité</h3>
+          <p>Git, CI/CD, Vitest, Playwright, Jest, JUnit, Tests manuels navigateur</p>
+        </div>
+        <div class="skill-group">
+          <h3>Développement assisté par IA</h3>
+          <p>Codex, Consignes agents, Contexte projet, Incréments délimités, Revue et vérification</p>
+        </div>
+        <div class="skill-group">
+          <h3>Accessibilité</h3>
+          <p>Interfaces accessibles, Pratiques WCAG / RGAA, Clavier et gestion du focus</p>
+        </div>
+      </section>
+
+      <section class="experience-section" aria-labelledby="experience-title">
+        <h2 class="section-heading" id="experience-title">
+          <span>Expérience professionnelle</span>
+        </h2>
+
+        <article class="role">
+          <h3>Fondateur - Développement indépendant de logiciels et de produits</h3>
+          <p class="role-company">YunikApps | France</p>
+          <p class="date">05/2024 - Aujourd'hui</p>
+          <ul>
+            <li>Développement et déploiement de <a href="https://web-production-2e0a66.up.railway.app">Video Session Builder</a>, un exercice de recrutement avec React, recherche, intégration API côté serveur et brouillon local persistant.</li>
+            <li>Développement et déploiement d’<a href="https://agentflowfrontend-production.up.railway.app">AgentFlow Live</a>, une simulation de workflows NestJS/RxJS et Astro/React : suivi en temps réel, récupération après reconnexion et tests automatisés.</li>
+            <li>Création de <a href="https://github.com/rlapoele/ai-assisted-project-workflow-skill">workflows réutilisables pour les agents IA</a> : collaboration projet, implémentation front-end, contexte, incréments délimités, revue et vérification.</li>
+            <li>Utilisation de Codex du design au déploiement, avec remise en question des propositions, revue de code et tests manuels dans le navigateur.</li>
+            <li>Poursuite de Product Engineering Workbench, mise en pratique de la formation et certification Access42 et conseil bénévole ponctuel.</li>
+            <li>Développement de pages Astro en rendu côté serveur et d’endpoints API ; tests avec Vitest et Playwright sur les projets indépendants.</li>
+          </ul>
+          <p class="role-skills"><strong>Compétences et technologies :</strong> React, Astro, Rendu côté serveur, NestJS, RxJS, API web, Vitest, Playwright, Codex, Revue de code, Accessibilité</p>
+        </article>
+
+        <article class="role">
+          <h3>Ingénieur Front-End senior / Tech Lead / Product Owner</h3>
+          <p class="role-company">Cisco Systems | France</p>
+          <p class="date">07/2019 - 05/2024</p>
+          <ul>
+            <li>Pilotage du développement front-end de deux plateformes mondiales de recherche de partenaires Cisco, en collaboration avec les designers pour la refonte UX ; encadrement technique d’une équipe de 5 à 6 personnes : développeurs front-end, backend et QA.</li>
+            <li>Définition de l’architecture UI et des pratiques de développement ; réalisation de fonctionnalités React et d’API Java, avec tests Jest et JUnit.</li>
+            <li>Revues régulières de Pull Requests et coaching sur les composants, la lisibilité, la gestion de l’état, la synchronisation UI et les bases de données ; pair programming à distance pour résoudre les difficultés techniques.</li>
+            <li>Animation de points techniques quotidiens et des estimations de user stories, partage des choix d’architecture et accompagnement de l’équipe dans la résolution des blocages.</li>
+            <li>Responsabilité du backlog, des epics, des user stories, des priorités et de l’alignement des parties prenantes en tant que Tech Lead et Product Owner, tout en continuant à développer.</li>
+            <li>Conception et réalisation d’API web évolutives pour la gestion des programmes d’incitation partenaires.</li>
+            <li>Responsabilité produit d’une solution de gestion des contrats juridiques de partenaires dans le cadre d’une migration du portefeuille applicatif vers Salesforce.</li>
+            <li>Accompagnement d’un Product Owner junior sur le backlog, la priorisation, les user stories et la communication avec les parties prenantes.</li>
+          </ul>
+          <p class="role-skills"><strong>Compétences et technologies :</strong> React, JavaScript, HTML, CSS, Tailwind CSS, Java / Spring Boot, API web, Jest, JUnit, Architecture UI, Revue de code, Coaching, Responsabilité produit</p>
+        </article>
+
+        <article class="role">
+          <h3>UX Lead / Ingénieur Front-End</h3>
+          <p class="role-company">Cisco Systems | France</p>
+          <p class="date">08/2016 - 06/2019</p>
+          <ul>
+            <li>Déploiement de pratiques UI et UX centrées utilisateur au sein de plusieurs équipes et sur l'ensemble du cycle de développement.</li>
+            <li>Traduction des besoins métiers et utilisateurs en wireframes, maquettes, prototypes interactifs et parcours clients.</li>
+            <li>Conception d'interfaces AngularJS complexes et contribution à un tableau de bord décisionnel, en conciliant densité des données et utilisabilité.</li>
+            <li>Développement d’interfaces Vue.js, notamment pour une application de documentation d’API, et création de prototypes pour tester des concepts et éclairer les décisions de MVP.</li>
+            <li>Préparation et animation de présentations aux développeurs sur les pratiques front-end, l’architecture de composants, l’organisation des feuilles de style et les design tokens.</li>
+          </ul>
+          <p class="role-skills"><strong>Compétences et technologies :</strong> UX/UI, Wireframes, Prototypage, Parcours clients, AngularJS, Vue.js, Partage de connaissances, Architecture de composants, Design tokens</p>
+        </article>
+
+        <article class="role">
+          <h3>Analyste IT / Tech Lead</h3>
+          <p class="role-company">Cisco Systems | France</p>
+          <p class="date">03/2008 - 07/2016</p>
+          <ul>
+            <li>Animation d'ateliers de recueil des besoins pour Global Deal Registration, initiative mondiale stratégique de gestion des prix et remises, puis traduction des attentes en exigences cadrées.</li>
+            <li>Conception d'interfaces alignées sur les processus métiers et les besoins utilisateurs, améliorant l'utilisabilité et l'alignement entre les métiers et l'IT.</li>
+            <li>Rédaction de spécifications techniques, documentation fonctionnelle et guides utilisateurs, tout en coordonnant de petites équipes en tant que référent technique ou chef de projet.</li>
+          </ul>
+          <p class="role-skills"><strong>Compétences et technologies :</strong> Analyse des besoins, Animation d’ateliers, Conception UI, Spécifications techniques, Documentation, Coordination d’équipe</p>
+        </article>
+
+        <article class="role">
+          <h3>Ingénieur logiciel</h3>
+          <p class="role-company">Cisco Systems | San José, États-Unis</p>
+          <p class="date">02/2007 - 02/2008</p>
+          <ul>
+            <li>Contribution à la plateforme Partner Deal Registration : recueil des besoins, spécifications techniques, conception UI et localisation.</li>
+          </ul>
+          <p class="role-skills"><strong>Compétences et technologies :</strong> Analyse des besoins, Spécifications techniques, Conception UI, Localisation</p>
+        </article>
+
+        <article class="role">
+          <h3>Ingénieur logiciel</h3>
+          <p class="role-company">Cisco Systems | France</p>
+          <p class="date">03/1998 - 01/2007</p>
+          <ul>
+            <li>Développement et maintenance d’applications web front-end et backend avec Java, JavaScript et Oracle pour les équipes métiers de la région EMEA.</li>
+          </ul>
+          <p class="role-skills"><strong>Compétences et technologies :</strong> Java, JavaScript, Oracle, Développement front-end et backend</p>
+        </article>
+
+        <article class="role">
+          <h3>Premières expériences techniques</h3>
+          <p class="role-company">Université de Nantes, Hegler France et Celia | France</p>
+          <p class="date">1994 - 1997</p>
+          <ul>
+            <li>Support technique, création de pages web, administration système, conception de bases de données et développement d'applications Microsoft Access.</li>
+          </ul>
+          <p class="role-skills"><strong>Compétences et technologies :</strong> Support technique, Développement web, Administration système, Conception de bases de données, Microsoft Access</p>
+        </article>
+      </section>
+
+      <section class="education-section" aria-labelledby="education-title">
+        <h2 class="section-heading" id="education-title">
+        <span>Formation</span>
+        </h2>
+        <article class="education-item">
+          <h3>Maîtrise, Informatique et Génie logiciel</h3>
+          <p>Université de Nantes</p>
+        </article>
+        <article class="education-item">
+          <h3>Licence, Informatique et Génie logiciel</h3>
+          <p>Université de Nantes</p>
+        </article>
+        <article class="education-item">
+          <h3>DUT, Informatique et Génie logiciel</h3>
+          <p>Université de Nantes</p>
+        </article>
+      </section>
+
+      <section class="certificates-section" aria-labelledby="certificates-title">
+        <h2 class="section-heading" id="certificates-title">
+        <span>Certifications</span>
+        </h2>
+        <article class="certificate-item">
+          <h3>&OpenCurlyDoubleQuote;Développer des sites web accessibles et conformes au RGAA&CloseCurlyDoubleQuote;</h3>
+          <p>Access42</p>
+          <p class="date">10/2024</p>
+        </article>
+      </section>
+
+      <section class="languages-section" aria-labelledby="languages-title">
+        <h2 class="section-heading" id="languages-title">Langues</h2>
+        <ul class="language-list">
+          <li>
+            <strong>Français</strong> (langue maternelle)
+          </li>
+          <li>
+            <strong>Anglais</strong> (courant)
+          </li>
+          <li>
+            <strong>Espagnol</strong> (notions)
+          </li>
+        </ul>
+      </section>
+    </main>
+  </article>
+</body>
+</html>

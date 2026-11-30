@@ -9,100 +9,19 @@ const productionDateSuffix = productionDate
   .toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "short",
-    year: "numeric"
+    year: "numeric",
+    timeZone: "Europe/Paris"
   })
   .replaceAll(" ", "-");
 
-type PdfVariant = "polished" | "ats";
-
-function getOutputPdfPath(sourceHtmlPath: string, variant: PdfVariant) {
+function getOutputPdfPath(sourceHtmlPath: string) {
   const sourceHtmlBaseName = basename(sourceHtmlPath, extname(sourceHtmlPath));
-  const variantSuffix = variant === "ats" ? "_ats" : "";
 
   return join(
     dirname(sourceHtmlPath),
-    `${sourceHtmlBaseName}${variantSuffix}_${productionDateSuffix}.pdf`
+    `${sourceHtmlBaseName}_${productionDateSuffix}.pdf`
   );
 }
-
-const atsStyles = `
-  @page {
-    size: A4;
-    margin: 15mm 17mm;
-  }
-
-  .resume-page {
-    width: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  .resume-header {
-    margin-bottom: 18px !important;
-  }
-
-  .resume-grid {
-    display: block !important;
-  }
-
-  main {
-    display: block !important;
-  }
-
-  section {
-    margin: 0 0 22px !important;
-  }
-
-  .section-heading {
-    margin: 0 0 8px !important;
-  }
-
-  .summary-copy,
-  .role,
-  .education-item,
-  .certificate-item {
-    margin-left: 0 !important;
-  }
-
-  .role {
-    margin-bottom: 24px !important;
-  }
-
-  .role li::marker {
-    font-size: 0.9em !important;
-  }
-
-  .contact-list li {
-    display: block !important;
-    margin-bottom: 4px !important;
-  }
-
-  .icon,
-  .proficiency,
-  .print-continuation-heading {
-    display: none !important;
-  }
-
-  .print-page-break,
-  .sidebar-page-two {
-    break-before: auto !important;
-    page-break-before: auto !important;
-  }
-
-  .skills-section {
-    break-inside: auto !important;
-    page-break-inside: auto !important;
-  }
-
-  .skill-group {
-    margin-bottom: 10px !important;
-  }
-
-  .language-list li {
-    margin-bottom: 6px !important;
-  }
-`;
 
 async function getSourceHtmlPaths(path: string) {
   const pathStats = await stat(path);
@@ -136,22 +55,24 @@ if (sourceHtmlPaths.length === 0) {
 const browser = await chromium.launch();
 
 const requiredFonts = [
-  "400 10pt Urbanist",
-  "500 10pt Urbanist",
-  "600 10pt Urbanist",
-  "700 10pt Urbanist",
-  "800 10pt Urbanist",
-  "500 10pt Lora",
-  "600 10pt Lora",
-  "700 10pt Lora"
+  "400 10pt Poppins",
+  "500 10pt Poppins",
+  "600 10pt Poppins",
+  "700 10pt Poppins"
 ];
 
 async function waitForRequiredFonts(page: import("playwright").Page) {
   const unavailableFonts = await page.evaluate(async (fonts) => {
     await document.fonts.ready;
-    await Promise.all(fonts.map((font) => document.fonts.load(font, "Renaud Lapoële")));
+    const loadedFaces = await Promise.all(
+      fonts.map((font) => document.fonts.load(font, "Renaud Lapoële"))
+    );
 
-    return fonts.filter((font) => !document.fonts.check(font, "Renaud Lapoële"));
+    // check() alone can succeed for an undeclared font via system fallback.
+    return fonts.filter((font, index) =>
+      loadedFaces[index]?.length === 0 ||
+      !document.fonts.check(font, "Renaud Lapoële")
+    );
   }, requiredFonts);
 
   if (unavailableFonts.length > 0) {
@@ -161,39 +82,10 @@ async function waitForRequiredFonts(page: import("playwright").Page) {
   }
 }
 
-async function prepareAtsLayout(page: import("playwright").Page) {
+async function preparePdf(page: import("playwright").Page) {
+  // Keep the HTML's single-column order; expose contact URLs to text parsers.
   await page.evaluate(() => {
-    const main = document.querySelector("main");
-    const aside = document.querySelector("aside");
-
-    if (!main || !aside) {
-      throw new Error("Expected the resume to contain main and aside elements");
-    }
-
-    const selectors = [
-      ".contact-section",
-      ".summary-section",
-      ".skills-section",
-      ".experience-section",
-      ".education-section",
-      ".certificates-section",
-      ".languages-section"
-    ];
-
-    const orderedSections = selectors.map((selector) => {
-      const section = document.querySelector<HTMLElement>(selector);
-
-      if (!section) {
-        throw new Error(`Expected resume section: ${selector}`);
-      }
-
-      return section;
-    });
-
-    main.replaceChildren(...orderedSections);
-    aside.remove();
-
-    const contactLinks = main.querySelectorAll<HTMLAnchorElement>(
+    const contactLinks = document.querySelectorAll<HTMLAnchorElement>(
       ".contact-section a"
     );
 
@@ -214,43 +106,39 @@ async function prepareAtsLayout(page: import("playwright").Page) {
     }
   });
 
-  await page.addStyleTag({ content: atsStyles });
+  await page.addStyleTag({ content: `
+    /* Decorative icon-font glyphs must not become extracted contact text. */
+    .icon[aria-hidden="true"] { display: none !important; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  ` });
 }
 
 try {
   for (const sourceHtmlPath of sourceHtmlPaths) {
     const page = await browser.newPage();
 
-    await page.goto(pathToFileURL(sourceHtmlPath).href, { waitUntil: "networkidle" });
-    await waitForRequiredFonts(page);
+    try {
+      await page.emulateMedia({ media: "print" });
+      await page.goto(pathToFileURL(sourceHtmlPath).href, { waitUntil: "load" });
+      await preparePdf(page);
+      await waitForRequiredFonts(page);
 
-    const polishedOutputPath = getOutputPdfPath(sourceHtmlPath, "polished");
+      const outputPath = getOutputPdfPath(sourceHtmlPath);
 
-    await page.pdf({
-      path: polishedOutputPath,
-      format: "A4",
-      printBackground: false,
-      tagged: true,
-      outline: true
-    });
+      await page.pdf({
+        path: outputPath,
+        format: "A4",
+        preferCSSPageSize: true,
+        printBackground: false,
+        displayHeaderFooter: false,
+        tagged: true,
+        outline: true
+      });
 
-    console.log(`Generated polished PDF: ${polishedOutputPath}`);
-
-    await prepareAtsLayout(page);
-
-    const atsOutputPath = getOutputPdfPath(sourceHtmlPath, "ats");
-
-    await page.pdf({
-      path: atsOutputPath,
-      format: "A4",
-      printBackground: false,
-      tagged: true,
-      outline: true
-    });
-
-    await page.close();
-
-    console.log(`Generated ATS PDF: ${atsOutputPath}`);
+      console.log(`Generated PDF: ${outputPath}`);
+    } finally {
+      await page.close();
+    }
   }
 } finally {
   await browser.close();
