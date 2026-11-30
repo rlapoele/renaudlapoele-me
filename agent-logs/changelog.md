@@ -317,3 +317,8 @@ Concise history of meaningful agent-made changes.
 
 - Final verification: Astro check passed (99 files; no errors/warnings/hints), production build passed with SITE_URL=https://renaudlapoele.me, and built metadata consistency passed on `/`, `/en` and `/fr` (titles, descriptions, canonical/Open Graph/JSON-LD agreement and language alternatives). Built download PDFs match the latest source copies.
 - Browser checks passed in both languages at 1440px and 390px: four skill cards, updated experience copy in the DOM, no horizontal overflow or runtime errors, and successful PDF/social-image responses. Reviewed final desktop/mobile screenshots. Changes remain local; no deployment performed.
+
+## 2026-11-30 — Release v1.6.0
+
+- Promoted the approved bilingual website positioning, social previews and web/product resumes from dev to releases. Updated all package version fields to 1.6.0; main preserves the previous v1.5.0 production tree.
+- Verification: Astro check passed (99 files; no errors, warnings or hints), production build passed with the existing local environment and public SITE_URL, and git diff --check passed.
