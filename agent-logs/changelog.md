@@ -221,3 +221,39 @@ Concise history of meaningful agent-made changes.
 - Bumped package and lockfile versions to 1.5.0 using npm. Self-review covered the scoped component/type changes and localized content; no blocking finding identified.
 - Verification passed: Astro check (98 files, no errors/warnings/hints), production build with the public www site origin, localized built metadata and JSON-LD, current PDF references, demo links, matching package/lockfile versions, and whitespace checks.
 - Release process: annotated v1.5.0 tag; synchronize the release version back to dev; push the main backup before publishing releases/dev/tag. Railway is configured to deploy the releases branch. Post-deployment checks are recorded in the handoff response.
+
+## 2026-11-28 — Private résumé artifact
+
+- Created a tailored English résumé and editable HTML source in an ignored documentation directory; existing résumés and public website content remain unchanged.
+- Used a single-column layout with standard headings and selectable text. Generated a tagged two-page PDF with a document outline.
+- Verified extracted text, page count and both rendered pages for readable layout and absence of clipping. No application code changed; no build or type check was needed.
+
+- Follow-up: clarified that the résumé’s token-conversion tool was a personal open-source project; regenerated the PDF and verified its two-page layout and extracted wording.
+
+- Created a concise English cover letter and editable HTML in the ignored documentation area, consistent with the résumé. Verified the one-page PDF visually and through text extraction.
+
+## 2026-11-30 — Single-column résumé layout preview
+
+- Reorganized both print HTML résumés into contact, profile, grouped skills, experience, education, certifications, and languages beneath the existing header.
+- Preserved original paragraphs, bullets, links, fonts, and palette; added a compact skills-and-technologies summary after each experience using its existing description.
+- Removed sidebar layout, forced continuation headings, and graphical language bars; kept all sections visible on narrow screens.
+- Verified both in Chromium at desktop and mobile widths, checked original paragraph/list text against pre-edit copies, and reviewed rendered screenshots. Astro check passed for 98 files with no errors, warnings, or hints.
+- Layout awaits user review. PDF conversion script and existing PDFs remain unchanged.
+
+### Single-PDF converter after layout approval
+
+- User approved the single-column HTML layout. Simplified `print/resume_html2pdf.ts` to generate one dated PDF per HTML file, preserving source order and CSS page sizing; removed the alternate ATS layout and output.
+- Retained tags and document outlines, exposed contact URLs as text, omitted decorative icon glyphs, preserved print colors, and replaced obsolete font checks with explicit Poppins loading checks that reject missing font faces.
+- Generated both dated PDFs (four pages each). Verified complete extracted text against the HTML in order, embedded fonts with Unicode mappings, language metadata, structure tags, outlines, and seven links per PDF. Visually inspected every page. No commercial ATS tested.
+- Astro check passed for 98 files with no errors/warnings/hints; whitespace check passed. Older PDFs and public download references were not modified.
+
+### Broader web/product engineering résumé variants
+
+- Created separate English and French `print/rlapoele_resume_web_product_*.html` drafts with the title Senior Software Engineer — Web & Product / Ingénieur logiciel senior — Web & Produit.
+- Broadened the profile and backend/API skills, and made technical leadership concrete through team scope, code reviews, coaching, technical discussions and hands-on implementation. Preserved historical job titles and distinguished earlier database experience.
+- Kept the existing résumés and converter unchanged; reused identical CSS. Contact, education, certification, languages and older experience remain unchanged.
+- Verified desktop/mobile rendering and section visibility in Chromium; reviewed preview screenshots. Astro check passed (98 files; no errors, warnings or hints). Draft content awaits user review; no new PDFs generated.
+
+- Follow-up: added Vue.js / Nuxt to front-end skills in both broader HTML variants and updated the Vue.js experience bullet to cover API documentation interfaces and MVP prototypes. Verified exactly two text replacements per variant and unchanged original front-end résumés. Layout and PDFs unchanged.
+
+- Generated the approved web/product résumé PDFs in English and French (four pages each), including Vue.js / Nuxt after Astro. Verified complete extracted text and reading order against HTML, accents, embedded Unicode-mapped Poppins fonts, document tags, language metadata, bookmarks and seven links per PDF. Reviewed all eight rendered pages: no clipping or split experience blocks. No commercial ATS tested. Existing front-end PDFs unchanged.
