@@ -257,3 +257,11 @@ Concise history of meaningful agent-made changes.
 - Follow-up: added Vue.js / Nuxt to front-end skills in both broader HTML variants and updated the Vue.js experience bullet to cover API documentation interfaces and MVP prototypes. Verified exactly two text replacements per variant and unchanged original front-end résumés. Layout and PDFs unchanged.
 
 - Generated the approved web/product résumé PDFs in English and French (four pages each), including Vue.js / Nuxt after Astro. Verified complete extracted text and reading order against HTML, accents, embedded Unicode-mapped Poppins fonts, document tags, language metadata, bookmarks and seven links per PDF. Reviewed all eight rendered pages: no clipping or split experience blocks. No commercial ATS tested. Existing front-end PDFs unchanged.
+
+- Refined the broader HTML résumé titles to Senior Software Engineer - Web Applications & Product and its French equivalent. Removed technical leadership from the headlines while preserving historical responsibilities and leadership evidence. PDFs require regeneration after these wording changes.
+
+- Added Wireframing before Prototyping / Prototypage in the Product & UX skills of both web/product HTML résumés. Original front-end versions and PDFs unchanged; verified one targeted replacement per language and whitespace checks.
+
+- Updated the 1998–2007 experience bullet in both web/product HTML résumés with approved wording covering design, development and maintenance of full-stack web applications, and the business domains served. Original front-end versions and PDFs unchanged. Verified one targeted replacement per language; whitespace check passed.
+
+- Linked the accessibility certification title to the supplied credential URL in both web/product HTML résumés and regenerated their PDFs. Verified the exact PDF link target, unchanged extracted text and four-page counts; visually reviewed both affected pages. Front-end variants unchanged.
