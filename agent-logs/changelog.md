@@ -360,3 +360,8 @@ Concise history of meaningful agent-made changes.
 
 - Added a concise root `AGENTS.md` pointer to the statistics README and decision checklist, preserving the private `docs/` boundary.
 - Documentation only; reviewed the diff and ran `git diff --check`. No commit.
+
+## 2026-12-01 — Statistics report detail decided
+
+- Recorded D01: totals and hourly breakdowns by event type, without individual timestamped-event listings. Kept event-time/time-zone collection and pending anonymity assessment explicit.
+- Aligned the blueprint and privacy assessment; advanced the decision checklist to D02 retention. Documentation only; `git diff --check` passed. No commit.

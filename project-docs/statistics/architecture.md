@@ -16,10 +16,14 @@ Start with text, counts, and tables:
 - Pages and languages: browser page views by page and language.
 - Color theme: light/dark theme active at the time of each page view. These are page-view counts, not counts of distinct people.
 - Traffic sources: referring hostnames, with direct/unknown explicitly represented. Campaign tags and UTM parameters are excluded. Source attribution rules remain open.
-- Résumé interest: link clicks, visits containing a click, and PDF requests, broken down by résumé/language; a dated recent-activity table whose final granularity remains under privacy assessment.
+- Résumé interest: link clicks, visits containing a click, and PDF requests, broken down by résumé/language; totals and hourly breakdowns by event type, without individual timestamped-event listings.
 - Server requests: public HTML-page and résumé-PDF request counts, kept separate from browser events, with suspected automation distinguished from unclassified requests where feasible.
 
 Visits are approximate sessions, not unique people. The session mechanism and default expiry rules below are agreed; consent/exemption and remaining counting edge cases are still under assessment.
+
+### Report detail
+
+D01 agreed on 1 December 2026: show period/daily totals and hourly breakdowns, including separate counts for each event type. Do not provide an individual event feed or display when a specific event occurred. Event timestamps and reported time zones remain collected as previously agreed; their storage precision and retention remain open. Default reporting uses Europe/Paris. Exact small counts and filter combinations still require privacy assessment.
 
 ### Visitor session lifecycle
 
@@ -38,7 +42,7 @@ Browser events miss clients that do not execute tracking, and automation can exe
 
 Agreed on 1 December 2026: retain event time and the browser-reported time-zone name for browser activity, rather than reducing collection to a local-hour bucket. Store the event instant in UTC; reporting dates and default displayed times remain Europe/Paris. The zone can support interpretation in visitor-local time.
 
-A reported zone is not verified location and must be treated as untrusted input. Use an explicit unknown value when unavailable; server-only requests must not be assigned the server’s zone as the visitor’s zone. Validation, timestamp authority/precision, any propagation to server events, retention, and report presentation remain to be specified. This field decision does not establish a consent exemption.
+A reported zone is not verified location and must be treated as untrusted input. Use an explicit unknown value when unavailable; server-only requests must not be assigned the server’s zone as the visitor’s zone. Validation, timestamp authority/precision, any propagation to server events, retention, and any visitor-local-time presentation remain to be specified. This field decision does not establish a consent exemption.
 
 ### Date filters
 
@@ -144,7 +148,7 @@ The contact event means that the email provider accepted the send request succes
 
 ## Privacy assessment
 
-See [the draft privacy assessment](privacy-assessment.md) for the criterion register, candidate fields, evidence gaps, and staged verification. No consent exemption has been concluded. Exact small counts and timestamped reports remain under assessment; no rounding or report removal has been approved.
+See [the draft privacy assessment](privacy-assessment.md) for the criterion register, candidate fields, evidence gaps, and staged verification. No consent exemption has been concluded. Exact small counts and filter combinations remain under assessment; no rounding has been approved. D01 replaces the mockup’s individual event feed with totals and hourly breakdowns.
 
 ## Decisions to settle before implementation
 

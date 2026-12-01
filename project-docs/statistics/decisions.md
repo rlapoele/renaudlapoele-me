@@ -4,7 +4,7 @@ Last updated: 1 December 2026.
 
 ## Resume here
 
-**Current question: D01 — report detail.** No answer recorded yet.
+**Current question: D02 — retention.** No retention durations agreed yet.
 
 Phase: design decisions only. Tracking, dependencies, infrastructure and deployment are not authorized by this checklist. The privacy assessment is unfinished.
 
@@ -15,8 +15,9 @@ Use this file as the discussion index. Ask one consequential question at a time,
 | Decision | State | Detail |
 | --- | --- | --- |
 | Reporting scope | Agreed | Counts/tables for browser visits/views, pages/languages/themes, referring hosts, résumé clicks/PDF requests, project/demo/source clicks, accepted contact submissions, and separate server requests. Bot classification is approximate. |
+| Report detail | Agreed (D01) | Period/daily totals and hourly breakdowns by event type; no individual event list or exact occurrence-time display. |
 | Date selection | Agreed | Today, last 7/30 days, all retained data, inclusive custom ranges; Europe/Paris boundaries. |
-| Time fields | Agreed | Retain event time and browser-reported zone when available; not local-hour-only collection. Presentation and retention remain open. |
+| Time fields | Agreed | Retain event time and browser-reported zone when available; not local-hour-only collection. Report presentation is settled in D01; storage precision and retention remain open. |
 | Session mechanism | Agreed | Browser UUID in sessionStorage; internal counting, no per-session browsing-history interface. |
 | Session expiry | Agreed | Configurable defaults: 30 minutes without recorded activity and 24 hours absolute; rotate at next event when either is reached. |
 | Campaign tracking | Excluded | No UTM/campaign parameters; referring hostnames remain in scope. |
@@ -30,8 +31,8 @@ These are discussion topics, not implementation tasks. Subquestions within a top
 
 | ID | Status | Question to resolve | Output |
 | --- | --- | --- | --- |
-| D01 | Current | What detail should reports show: daily totals, hourly breakdowns, individual event times? | Presentation proposal; distinguish desired functionality from anonymity validation. |
-| D02 | Open | How long should raw events/session linkage and aggregate reports be retained? | Separate lifetimes, deletion/aggregation behavior, and limits on historical queries. |
+| D01 | Decided | Report detail | Totals and hourly breakdowns by event type; no individual event feed. Anonymity assessment remains D07. |
+| D02 | Current | How long should raw events/session linkage and aggregate reports be retained? | Separate lifetimes, deletion/aggregation behavior, and limits on historical queries. |
 | D03 | Open | How should the owner exclude their own visits? | Browser/device scope and treatment of server requests; avoid skew from testing. |
 | D04 | Open | What counts as a view, visit, résumé request and source? | Reload, cross-midnight, PDF HEAD/range/cache/failure rules, source attribution and bot categories. |
 | D05 | Open | How should session edge cases and configuration work? | Storage failure, cloned/restored tabs, clock handling, bounds and configuration changes. |
@@ -45,13 +46,13 @@ These are discussion topics, not implementation tasks. Subquestions within a top
 
 D07 is a design-stage conclusion; hosting evidence from D11 and implementation verification remain necessary before launch. Reopen earlier items if later evidence changes their assumptions. No fabricated certainty is needed to move between discussion topics: explicitly carry unresolved evidence forward.
 
-## D01 — proposed next question
+## D01 — recorded answer
 
-Recommendation: daily counts plus an optional hourly breakdown, without the individual event feed from the mockup. Keep event time and reported time zone in collection as agreed. Default date boundaries remain Europe/Paris; any visitor-local-hour view must be labeled separately.
+On 1 December 2026 the owner chose totals plus hourly breakdowns and counts for individual event types, without interest in the exact time each event occurred. Keep the previously agreed event-time/time-zone collection. No individual timestamped-event feed. This is a presentation decision, not an exemption conclusion.
 
-Trade-off: this answers when activity happens with less detail about individual events, but removes exact event-by-event inspection. Exact small counts and filter combinations still need anonymity analysis; aggregation alone does not establish an exemption. Neither hourly breakdowns nor removal of the event feed has been approved.
+## D02 — next discussion
 
-Ask: “Would you like daily totals with an optional hourly breakdown, or do you also want the individual timestamped-event list?”
+Decide how long to retain raw events/session linkage and aggregate reports separately. Browser session expiry does not delete database history. Explain the trade-off between historical analysis and data minimization before proposing durations. Logs and backups must also receive retention rules, verified with hosting constraints in D11. No duration is approved yet.
 
 ## Later verification (not started)
 

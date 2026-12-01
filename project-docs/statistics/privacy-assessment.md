@@ -27,7 +27,7 @@ The guidance permits a conditional exemption, not automatic exemption for self-h
 | Data boundaries | Satisfied by design | No contact content or arbitrary URL payloads in analytics. No cross-site tracking or external identity joins. Campaign parameters are removed from scope. |
 | Field minimization | Needs a decision | Finalize the candidate fields below; require an explicit reason for each. |
 | Session identifier | Needs verification; edge cases need specification | Browser UUID in sessionStorage agreed, with configurable defaults of 30-minute inactivity and 24-hour absolute lifetime. Rotate on the next event when either limit is reached; activity never extends absolute lifetime. Specify configuration bounds, storage failure, clock handling, tab duplication/restoration, and daily counting semantics. |
-| Anonymous reports | Needs a decision | Evaluate exact small counts, timestamps, hourly/day groupings, and custom ranges. Removing IP/agent fields is not proof of anonymity. No decision yet to round, suppress, or remove the recent-activity table. |
+| Anonymous reports | Needs assessment | D01 approves totals and hourly breakdowns by event type, with no individual timestamped-event feed. Evaluate exact small counts and custom-range combinations. Removing IP/agent fields is not proof of anonymity; rounding/suppression remains undecided. |
 | Retention | Needs a decision | Choose separate lifetimes for browser ID, raw events/session linkage, aggregates, logs and backups. Determine when session linkage is deleted and whether remaining aggregates are anonymous. |
 | Information and objection | Needs a decision | Draft bilingual notice and decide a durable opt-out, including whether it covers browser and server collection. No tracking preference interface exists yet. |
 | Hosting/processors | Needs verification | Check Railway region, processing terms, subprocessors, access, reuse restrictions, transfers and log/backup retention. Do not equate private networking or an EU region with complete compliance. |
@@ -55,13 +55,13 @@ Proposed exclusions: stored IP addresses, raw browser-agent strings, fingerprint
 
 Recommendation: accepted contact events should be unlinked aggregate counters, without visitor session IDs. Their timestamps could still correlate with messages, so reporting precision requires assessment. This recommendation has not yet been approved.
 
-## Report granularity: first decision to discuss
+## Report granularity: D01 decided; anonymity assessment pending
 
-On 1 December 2026 the owner explicitly chose to keep event time and browser-reported time zone. This settles inclusion of those fields, not retention or dashboard precision. Assess them together with other fields and filters; do not silently replace them with local-hour-only collection.
+On 1 December 2026 the owner explicitly chose to keep event time and browser-reported time zone. This settles inclusion of those fields, not retention or storage precision. D01 subsequently settled presentation as totals and hourly breakdowns by event type, without individual event times. Assess them together with other fields and filters; do not silently replace them with local-hour-only collection.
 
 The accepted mockup included exact daily totals and individual résumé events with timestamps. The owner correctly noted that timestamps alone do not normally reveal identity and that the mockup did not contain campaigns. Neither timestamps nor a count of one are automatically prohibited; nor is every small-count report automatically anonymous.
 
-Recommended starting point for discussion: daily totals and presets/custom date ranges, with no displayed session IDs or per-session histories. Consider hourly activity only if useful. Keep the recent-event listing unresolved rather than silently deleting it. Evaluate possible correlation with known contact messages and successive overlapping range queries; hiding one table cell alone may not prevent deduction from totals.
+Agreed presentation: period/daily totals and hourly breakdowns by event type, with presets/custom date ranges. No displayed session IDs, per-session histories, or individual event feed. This supersedes the timestamped recent-activity table in the mockup. Evaluate possible correlation with known contact messages and successive overlapping range queries; hiding one table cell alone may not prevent deduction from totals.
 
 If exact small counts are retained, document why the complete reporting design provides anonymous outputs or seek targeted clarification. Rounding everything to tens would materially reduce usefulness on this site; it must not be introduced without agreement. Conversely, usefulness alone does not establish an exemption.
 
@@ -73,7 +73,7 @@ If exact small counts are retained, document why the complete reporting design p
 
 ## Completion and pre-launch verification
 
-1. Resolve remaining report granularity, session edge cases, retention, notice/objection and self-exclusion one at a time. Session mechanism and configurable default expiry are agreed; any duration change needs a documented privacy review.
+1. Resolve retention next, then the remaining checklist questions one at a time; assess anonymity for the agreed report granularity. Session mechanism and configurable default expiry are agreed; any duration change needs a documented privacy review.
 2. Finish the field allowlist and map every CNIL criterion to evidence or a documented reason it is inapplicable. Record any alternative to the suggested technical measures explicitly.
 3. Verify processor/logging arrangements and document remaining GDPR considerations.
 4. After separately authorized implementation, inspect storage, network payloads, database records and logs using synthetic activity. Test expiry, deletion, opt-out, filter combinations, administrator access and server-only event rejection. Check backup expiry and restoration behavior too.
