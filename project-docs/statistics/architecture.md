@@ -15,6 +15,7 @@ Start with text, counts, and tables:
 - Overview and daily activity: approximate browser visits, browser page views, résumé link clicks, PDF requests, project/demo/source clicks, and contact submissions accepted by the email provider.
 - Pages and languages: browser page views by page and language.
 - Color theme: light/dark theme active at the time of each page view. These are page-view counts, not counts of distinct people.
+- Reported browser family and device category: browser page-view counts by family and by Desktop/Mobile/Tablet/Unknown, including combined breakdowns such as Chrome/Mobile. These are approximate classifications, not verified devices or human visitor counts.
 - Traffic sources: referring hostnames, with direct/unknown explicitly represented. Campaign tags and UTM parameters are excluded. Source attribution rules remain open.
 - Résumé interest: link clicks, visits containing a click, and PDF requests, broken down by résumé/language; totals and hourly breakdowns by event type, without individual timestamped-event listings.
 - Server requests: public HTML-page and résumé-PDF request counts, kept separate from browser events, with suspected automation distinguished from unclassified requests where feasible.
@@ -37,6 +38,30 @@ Agreed on 1 December 2026:
 Quiet reading can cross the inactivity threshold. Tab duplication and browser restoration mean tab-based sessions remain approximate. Storage-unavailable behavior, clock handling, cross-midnight reporting, and deduplication still need specification. Configuration changes affect visit counts and must be documented and reviewed against the privacy assessment before enabling them; changing a duration does not establish an exemption. Browser expiry is separate from deletion of stored events/session linkage.
 
 Browser events miss clients that do not execute tracking, and automation can execute JavaScript. Unclassified requests must not be labeled human. Résumé clicks indicate intent; PDF requests do not prove a file was saved or read. Do not add clicks and requests together as a download total. Exact handling of failed, cached, HEAD, and partial requests must be specified before implementation. Server request instrumentation is shown conceptually below; its precise collection design remains open.
+
+### Reported browser and device
+
+Agreed on 1 December 2026: derive browser family and device category transiently from the incoming browser User-Agent header on the website server. Forward/store only the normalized fields, not the raw string. Apply owner exclusion before analytics forwarding.
+
+- Browser family: a constrained set of recognized families (for example Chrome, Safari, Firefox and Edge), with Other/Unknown fallbacks; final enumeration/parser selection remains D06/D10.
+- Device category: Desktop, Mobile, Tablet or Unknown. Preserve Unknown for missing or ambiguous information rather than forcing a classification.
+- No raw User-Agent in analytics storage, analytics payloads or application analytics logs. Do not retain browser versions, device models or operating-system versions for this feature, and do not request additional high-entropy device information.
+- Label reports “Reported browser” and “Reported device category”. Spoofing, reduced headers, desktop mode and tablet behavior can cause errors. Browser/device classification is separate from suspected-bot classification and must not imply human traffic.
+- Parse the original website request, not the website server client's User-Agent on its private request to analytics. Define field applicability per event in D06; do not invent browser/device values for background server events. Infrastructure logging remains a separate verification item.
+
+These fields extend the report/filter privacy assessment; they do not establish an exemption or authorize fingerprinting.
+
+### Owner traffic exclusion
+
+D03 agreed on 1 December 2026:
+
+- Provide an “Exclude this browser from statistics” switch and visible status in the private statistics UI on the website.
+- Store a persistent first-party exclusion cookie containing only a boolean flag, not an identity or unique identifier. Its lifetime defaults to one year and is configurable. Cookie scope must cover the website's tracked pages, endpoints and PDFs; exact attributes, configuration bounds and renewal behavior remain implementation details to specify.
+- Apply exclusion to subsequent browser events and website-observed server events from that browser: page views/requests, résumé clicks/PDF requests, project/demo/source clicks and accepted-contact events. Contact delivery continues normally. Discard excluded events before forwarding to analytics; do not rely solely on browser suppression.
+- Keep exclusion independent of administrator login: it remains after logout and browser restarts until disabled, expired or cleared. Enable it separately in each browser/profile/device. Private browsing and clearing site data can remove the preference. It does not remove previously recorded activity.
+- Disable analytics collection in local development and test environments. Do not use an IP allowlist for owner exclusion.
+
+This controls application analytics, not infrastructure access/security logs. Verify that deployed PDF request instrumentation receives and honors the cookie; a cookie cannot exclude traffic in a collection layer that never sees it. Browser suppression, already-open tabs and session reset behavior when toggling remain to be specified/tested. D08 visitor information and objection remains a separate decision; the owner switch does not substitute for a public objection mechanism.
 
 ### Event time and visitor time zone
 
@@ -174,7 +199,7 @@ See [the draft privacy assessment](privacy-assessment.md) for the criterion regi
 The [decision checklist](decisions.md) is the discussion order and resume point.
 
 - Exact event schema and report definitions, including page-view counting and source attribution.
-- Privacy/consent approach, raw-event/session-link retention and cleanup details, self-traffic exclusion, and practical bot filtering. Reportable history defaults to 14 rolling months, configurable.
+- Privacy/consent approach, raw-event/session-link retention and cleanup details, verification of the agreed self-traffic exclusion, and practical bot filtering. Reportable history defaults to 14 rolling months, configurable.
 - Session counting edge cases, configuration interface and bounds, and storage-unavailable behavior; mechanism and default durations are agreed. Unique-visitor estimates remain outside the initial scope.
 - Final login method, administrator provisioning, session policy, website login/callback paths, and cookie/origin configuration.
 - Analytics framework, directory structure, deployment commands, database layout, and migrations.

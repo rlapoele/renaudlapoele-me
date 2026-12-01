@@ -376,3 +376,13 @@ Concise history of meaningful agent-made changes.
 - Updated the statistics blueprint and Mermaid diagram: website hosts login/statistics UI and explicit forwarding routes; private analytics owns authentication, ingestion, reporting and SQLite. No public analytics domain or TCP proxy.
 - Recorded A01 in the checklist, aligned README/privacy verification, and kept D03 as current. Added authorization, cookie/callback, proxy-boundary and failure-isolation requirements; auth library/method details remain open.
 - Documentation only; reviewed consistency and ran `git diff --check`. No implementation, infrastructure change or commit.
+
+## 2026-12-01 — Browser-specific statistics exclusion agreed
+
+- Recorded D03 in the blueprint, privacy assessment and checklist: private-UI browser exclusion switch with a boolean first-party cookie, configurable one-year lifetime, and browser/server event exclusion independent of login.
+- Preserved contact delivery, marked PDF cookie handling for verification, distinguished public objection/infrastructure logs, and advanced to D04 counting rules. Documentation only; `git diff --check` passed. No implementation or commit.
+
+## 2026-12-01 — Browser and device statistics agreed
+
+- Added reported browser-family and device-category counts to the statistics blueprint, decision checklist and privacy field contract. Derive normalized fields transiently on the website server; exclude raw User-Agent storage/payloads/analytics logs, versions and device models.
+- Documented unknown handling, approximate classification, combined-filter assessment and pending parser/event applicability. Preserved existing D03 documentation edits; D04 remains current. Documentation only; `git diff --check` passed. No implementation or commit.

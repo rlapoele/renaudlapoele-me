@@ -4,7 +4,7 @@ Last updated: 1 December 2026.
 
 ## Resume here
 
-**Current question: D03 — self-traffic exclusion.** D02 reporting history is agreed; raw-data and infrastructure retention remain explicit follow-ups.
+**Current question: D04 — counting rules.** D02 reporting history is agreed; raw-data and infrastructure retention remain explicit follow-ups.
 
 Phase: design decisions only. Tracking, dependencies, infrastructure and deployment are not authorized by this checklist. The privacy assessment is unfinished.
 
@@ -14,13 +14,15 @@ Use this file as the discussion index. Ask one consequential question at a time,
 
 | Decision | State | Detail |
 | --- | --- | --- |
-| Reporting scope | Agreed | Counts/tables for browser visits/views, pages/languages/themes, referring hosts, résumé clicks/PDF requests, project/demo/source clicks, accepted contact submissions, and separate server requests. Bot classification is approximate. |
+| Reporting scope | Agreed | Counts/tables for browser visits/views, pages/languages/themes, reported browser families/device categories, referring hosts, résumé clicks/PDF requests, project/demo/source clicks, accepted contact submissions, and separate server requests. Bot classification is approximate. |
 | Report detail | Agreed (D01) | Period/daily totals and hourly breakdowns by event type; no individual event list or exact occurrence-time display. |
 | Report retention | Agreed (D02) | Configurable 14 rolling months, preserving daily/hourly reports and custom ranges. Raw-event/session-link and log/backup lifetimes remain open. |
 | Date selection | Agreed | Today, last 7/30 days, all retained data, inclusive custom ranges; Europe/Paris boundaries. |
 | Time fields | Agreed | Retain event time and browser-reported zone when available; not local-hour-only collection. Report presentation is settled in D01; storage precision and raw-data retention remain open. |
 | Session mechanism | Agreed | Browser UUID in sessionStorage; internal counting, no per-session browsing-history interface. |
 | Session expiry | Agreed | Configurable defaults: 30 minutes without recorded activity and 24 hours absolute; rotate at next event when either is reached. |
+| Owner exclusion | Agreed (D03) | Browser-specific switch in private statistics UI; boolean first-party cookie with configurable one-year lifetime. Covers subsequent browser/server analytics, persists after logout, no retrospective deletion. |
+| Browser/device metrics | Agreed | Derive reported browser family and Desktop/Mobile/Tablet/Unknown transiently on the website server. Store normalized fields only; no raw User-Agent, versions or exact device models. |
 | Campaign tracking | Excluded | No UTM/campaign parameters; referring hostnames remain in scope. |
 | Service topology | Agreed (A01) | Website is sole public entry point with login/statistics UI and explicit auth/report forwarding. Private analytics owns auth backend, ingestion, reporting and SQLite on its own volume; no public domain/TCP proxy. Framework and auth-method details remain open. |
 
@@ -28,7 +30,7 @@ See [architecture](architecture.md) for accepted behavior and [privacy assessmen
 
 ## A01 — architecture revision agreed
 
-On 1 December 2026 the owner adopted website-hosted login and statistics pages with a private-only analytics service. This supersedes direct public access to analytics. Keep auth/session storage with SQLite in analytics; expose only defined website forwarding routes. Enforce service authentication and administrator authorization, verify public-origin cookie/callback handling, and preserve portfolio/contact availability during analytics failures. This decision resolves service placement, not the Better Auth/magic-link choice. D03 remains the current product question.
+On 1 December 2026 the owner adopted website-hosted login and statistics pages with a private-only analytics service. This supersedes direct public access to analytics. Keep auth/session storage with SQLite in analytics; expose only defined website forwarding routes. Enforce service authentication and administrator authorization, verify public-origin cookie/callback handling, and preserve portfolio/contact availability during analytics failures. This decision resolves service placement, not the Better Auth/magic-link choice. The ordered queue below records the current product question.
 
 ## Ordered discussion queue
 
@@ -38,10 +40,10 @@ These are discussion topics, not implementation tasks. Subquestions within a top
 | --- | --- | --- | --- |
 | D01 | Decided | Report detail | Totals and hourly breakdowns by event type; no individual event feed. Anonymity assessment remains D07. |
 | D02 | Reporting window decided; follow-ups open | How long is report history retained? | 14 rolling months, configurable. Raw-event/session-link retention to resolve in D10 schema design; log/backup retention in D11. |
-| D03 | Current | How should the owner exclude their own visits? | Browser/device scope and treatment of server requests; avoid skew from testing. |
-| D04 | Open | What counts as a view, visit, résumé request and source? | Reload, cross-midnight, PDF HEAD/range/cache/failure rules, source attribution and bot categories. |
-| D05 | Open | How should session edge cases and configuration work? | Storage failure, cloned/restored tabs, clock handling, bounds and configuration changes. |
-| D06 | Open | What exact fields should each event carry? | Allowlist, browser/server event split, time-zone availability, contact-event linkage decision. |
+| D03 | Decided; implementation verification pending | Owner traffic exclusion | Browser-specific switch and configurable one-year cookie; honor across browser/server collection, verify PDFs. Local development/test collection disabled. |
+| D04 | Current | What counts as a view, visit, résumé request and source? | Reload, cross-midnight, PDF HEAD/range/cache/failure rules, source attribution and bot categories. |
+| D05 | Open | How should session edge cases and configuration work? | Storage failure, cloned/restored tabs, clock handling, bounds and configuration changes, including exclusion-cookie attributes/renewal and session behavior when toggling. |
+| D06 | Open | What exact fields should each event carry? | Allowlist, browser/server event split, time-zone availability, browser/device applicability and family enumeration, contact-event linkage decision. |
 | D07 | Open | Does the complete reporting design support the consent exemption? | Document filter/small-count analysis, any required changes, and narrowly scoped external clarification if needed. No automatic exemption claim. |
 | D08 | Open | How will visitors be informed and able to object? | Bilingual notice and durable opt-out behavior, or consent flow if required by the assessment. |
 | D09 | Open | Which administrator login and session policy should we use? | Decide Better Auth/magic-link proposal, account provisioning, session limits, website callback URLs, cookie/origin rules and private auth forwarding. |
@@ -61,9 +63,19 @@ On 1 December 2026 the owner confirmed 14 rolling months of reportable history, 
 
 Raw events and session linkage do not necessarily need the same lifetime. Set their duration in D10 after proving aggregation preserves report and visit-count semantics. Resolve logs/backups in D11. These follow-ups are not completed by accepting the report window.
 
-## D03 — next discussion
+## D03 — recorded answer
 
-Decide how the owner excludes their own visits, including browser/device scope and server requests. A browser-local exclusion setting is a proposal, not yet approved. Keep visitor opt-out (D08) distinct from owner testing preferences while considering whether they can share a mechanism.
+On 1 December 2026 the owner adopted an “Exclude this browser from statistics” switch in the private statistics UI, with visible status and a first-party boolean exclusion cookie whose lifetime defaults to one year and is configurable. It excludes subsequent browser events and website-observed server requests/contact-success events before forwarding to analytics, while preserving contact delivery. It survives logout and browser restarts, but must be enabled per browser/profile/device and is lost on expiry or cookie clearing. No retrospective deletion or IP exclusion. Local development/test collection is disabled.
+
+Verify deployed PDF cookie visibility and exclusion behavior. Specify exact cookie attributes, renewal/configuration bounds and session reset behavior in D05; public visitor objection remains D08. This decision does not change infrastructure logging or establish a consent exemption.
+
+## Browser/device metrics — recorded addition
+
+On 1 December 2026 the owner adopted browser-family and device-category counts, including combined breakdowns, without retaining raw User-Agent strings. Derive normalized fields from the incoming browser request on the website; do not classify the private service client as the visitor. Preserve unknown categories and approximate-report labels. Parser selection, event applicability and combined-filter privacy analysis remain follow-ups; D04 stays current.
+
+## D04 — next discussion
+
+Define counting rules one at a time, starting with browser page views: full loads/reloads, language navigation, and restoration from browser history. Then settle visit attribution across midnight/ranges, PDF request semantics, source attribution and suspected-bot classification. Keep résumé link clicks distinct from PDF requests; neither proves reading or a unique person.
 
 ## Later verification (not started)
 
