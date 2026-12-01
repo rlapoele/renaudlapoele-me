@@ -19,7 +19,18 @@ Start with text, counts, and tables:
 - Résumé interest: link clicks, visits containing a click, and PDF requests, broken down by résumé/language; a dated recent-activity table whose final granularity remains under privacy assessment.
 - Server requests: public HTML-page and résumé-PDF request counts, kept separate from browser events, with suspected automation distinguished from unclassified requests where feasible.
 
-Visits are approximate sessions, not unique people. Session counting is part of the desired reports, but the identifier mechanism, expiry, consent/exemption assessment, and deduplication rules are not yet approved. A browser-generated UUID in sessionStorage with an inactivity expiry was discussed, not finalized. Do not infer consent approval from acceptance of these reports.
+Visits are approximate sessions, not unique people. The session mechanism and default expiry rules below are agreed; consent/exemption and remaining counting edge cases are still under assessment.
+
+### Visitor session lifecycle
+
+Agreed on 1 December 2026:
+
+- Generate a random UUID in the browser and keep it in sessionStorage. Reuse it across reloads and language navigation within the same tab.
+- On the next tracking event, start a new session if at least 30 minutes have elapsed since the previous recorded activity, or at least 24 hours have elapsed since session creation. The absolute limit is not extended by activity.
+- Make both durations configurable, with defaults of 30 minutes for inactivity and 24 hours for absolute lifetime. Configuration is an application setting; an administrator settings screen is not part of this decision. The exact configuration interface and validation bounds remain to be specified.
+- Keep visitor IDs internal to counting; do not expose per-session browsing histories. Visitor tracking IDs and administrator authentication sessions are separate concepts.
+
+Quiet reading can cross the inactivity threshold. Tab duplication and browser restoration mean tab-based sessions remain approximate. Storage-unavailable behavior, clock handling, cross-midnight reporting, and deduplication still need specification. Configuration changes affect visit counts and must be documented and reviewed against the privacy assessment before enabling them; changing a duration does not establish an exemption. Browser expiry is separate from deletion of stored events/session linkage.
 
 Browser events miss clients that do not execute tracking, and automation can execute JavaScript. Unclassified requests must not be labeled human. Résumé clicks indicate intent; PDF requests do not prove a file was saved or read. Do not add clicks and requests together as a download total. Exact handling of failed, cached, HEAD, and partial requests must be specified before implementation. Server request instrumentation is additional scope beyond the original browser/contact-only integration; the diagram below is not yet a complete collection design for it.
 
@@ -139,7 +150,7 @@ See [the draft privacy assessment](privacy-assessment.md) for the criterion regi
 
 - Exact event schema and report definitions, including page-view counting and source attribution.
 - Privacy/consent approach, retention period, self-traffic exclusion, and practical bot filtering.
-- Session identifier mechanism, expiry, and counting rules for the agreed visit reports; unique-visitor estimates remain outside the initial scope.
+- Session counting edge cases, configuration interface and bounds, and storage-unavailable behavior; mechanism and default durations are agreed. Unique-visitor estimates remain outside the initial scope.
 - Final login method, administrator provisioning, session policy, and admin hostname.
 - Analytics framework, directory structure, deployment commands, database layout, and migrations.
 - Backup/restore procedure and additional Railway cost; reporting time zone is Europe/Paris.

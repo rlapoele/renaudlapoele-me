@@ -345,3 +345,8 @@ Concise history of meaningful agent-made changes.
 
 - Recorded the agreed event-time and browser-reported time-zone fields in the statistics blueprint and privacy assessment. Kept Europe/Paris reporting boundaries and explicit unknown handling; precision, retention and presentation remain open.
 - Documentation only; existing edits preserved. Verification: `git diff --check` passed. No implementation or commit.
+
+## 2026-12-01 — Configurable visitor session lifecycle
+
+- Recorded browser UUID/sessionStorage sessions with configurable defaults of 30-minute inactivity and 24-hour absolute lifetime in the statistics blueprint and privacy assessment. Kept configuration bounds, counting edge cases, retention and exemption verification open.
+- Documentation only; reviewed the diff and ran `git diff --check`. No implementation or commit.

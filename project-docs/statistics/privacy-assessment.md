@@ -26,7 +26,7 @@ The guidance permits a conditional exemption, not automatic exemption for self-h
 | Purpose | Satisfied by design | Site audience and feature usage only. No advertising, targeting, campaigns, or contact lead profiles. Keep contact counts operational rather than attribution funnels. |
 | Data boundaries | Satisfied by design | No contact content or arbitrary URL payloads in analytics. No cross-site tracking or external identity joins. Campaign parameters are removed from scope. |
 | Field minimization | Needs a decision | Finalize the candidate fields below; require an explicit reason for each. |
-| Session identifier | Needs a decision | A short-lived identifier supports visits and visits with résumé clicks. sessionStorage UUID is a candidate, not an approved implementation. Specify inactivity expiry, absolute lifetime, storage failure, tab duplication/restoration, and daily counting semantics. |
+| Session identifier | Needs verification; edge cases need specification | Browser UUID in sessionStorage agreed, with configurable defaults of 30-minute inactivity and 24-hour absolute lifetime. Rotate on the next event when either limit is reached; activity never extends absolute lifetime. Specify configuration bounds, storage failure, clock handling, tab duplication/restoration, and daily counting semantics. |
 | Anonymous reports | Needs a decision | Evaluate exact small counts, timestamps, hourly/day groupings, and custom ranges. Removing IP/agent fields is not proof of anonymity. No decision yet to round, suppress, or remove the recent-activity table. |
 | Retention | Needs a decision | Choose separate lifetimes for browser ID, raw events/session linkage, aggregates, logs and backups. Determine when session linkage is deleted and whether remaining aggregates are anonymous. |
 | Information and objection | Needs a decision | Draft bilingual notice and decide a durable opt-out, including whether it covers browser and server collection. No tracking preference interface exists yet. |
@@ -48,7 +48,7 @@ The guidance permits a conditional exemption, not automatic exemption for self-h
 | Theme | Theme at page view | Light/dark only; no preference history needed |
 | Résumé/project/link reference | Which resource was used | Known content IDs and action kinds, not arbitrary destination URLs |
 | Referring hostname | Basic source counts | Host only; no path, query or UTM; attribution semantics open |
-| Session ID | Count approximate visits and visits containing a résumé click | Temporary internal linkage only; no dashboard session lookup or cross-site reuse |
+| Session ID — mechanism/defaults agreed | Count approximate visits and visits containing a résumé click | Browser UUID in sessionStorage; configurable 30-minute inactivity and 24-hour absolute limits. Temporary internal linkage only; no dashboard session lookup or cross-site reuse. Database deletion remains a separate retention decision |
 | Request category | Separate server requests and suspected automation | Coarse validated values; request counting semantics open |
 
 Proposed exclusions: stored IP addresses, raw browser-agent strings, fingerprinting, precise location, campaign parameters, names/emails/messages, Resend message IDs and administrator identity in visitor events. Infrastructure may still process network metadata; verify separately rather than claim no IP processing anywhere.
@@ -73,7 +73,7 @@ If exact small counts are retained, document why the complete reporting design p
 
 ## Completion and pre-launch verification
 
-1. Resolve report granularity first, then session lifecycle, retention, notice/objection and self-exclusion one at a time.
+1. Resolve remaining report granularity, session edge cases, retention, notice/objection and self-exclusion one at a time. Session mechanism and configurable default expiry are agreed; any duration change needs a documented privacy review.
 2. Finish the field allowlist and map every CNIL criterion to evidence or a documented reason it is inapplicable. Record any alternative to the suggested technical measures explicitly.
 3. Verify processor/logging arrangements and document remaining GDPR considerations.
 4. After separately authorized implementation, inspect storage, network payloads, database records and logs using synthetic activity. Test expiry, deletion, opt-out, filter combinations, administrator access and server-only event rejection. Check backup expiry and restoration behavior too.
