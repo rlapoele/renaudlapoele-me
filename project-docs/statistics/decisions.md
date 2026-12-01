@@ -1,0 +1,60 @@
+# Statistics decision checklist
+
+Last updated: 1 December 2026.
+
+## Resume here
+
+**Current question: D01 — report detail.** No answer recorded yet.
+
+Phase: design decisions only. Tracking, dependencies, infrastructure and deployment are not authorized by this checklist. The privacy assessment is unfinished.
+
+Use this file as the discussion index. Ask one consequential question at a time, explain the recommendation and trade-offs, record the answer in the owning document, mark the item decided, then move the current-question marker. Keep proposals distinct from accepted decisions. Include a suggested commit message whenever project files change; do not commit automatically.
+
+## Decisions already recorded
+
+| Decision | State | Detail |
+| --- | --- | --- |
+| Reporting scope | Agreed | Counts/tables for browser visits/views, pages/languages/themes, referring hosts, résumé clicks/PDF requests, project/demo/source clicks, accepted contact submissions, and separate server requests. Bot classification is approximate. |
+| Date selection | Agreed | Today, last 7/30 days, all retained data, inclusive custom ranges; Europe/Paris boundaries. |
+| Time fields | Agreed | Retain event time and browser-reported zone when available; not local-hour-only collection. Presentation and retention remain open. |
+| Session mechanism | Agreed | Browser UUID in sessionStorage; internal counting, no per-session browsing-history interface. |
+| Session expiry | Agreed | Configurable defaults: 30 minutes without recorded activity and 24 hours absolute; rotate at next event when either is reached. |
+| Campaign tracking | Excluded | No UTM/campaign parameters; referring hostnames remain in scope. |
+| Infrastructure direction | Blueprint proposal | Separate Node analytics service, SQLite on its persistent Railway volume; implementation/runtime/framework/auth details still need agreement. Normal restarts should not erase persisted statistics. |
+
+See [architecture](architecture.md) for accepted behavior and [privacy assessment](privacy-assessment.md) for evidence and unresolved exemption criteria.
+
+## Ordered discussion queue
+
+These are discussion topics, not implementation tasks. Subquestions within a topic can take separate turns.
+
+| ID | Status | Question to resolve | Output |
+| --- | --- | --- | --- |
+| D01 | Current | What detail should reports show: daily totals, hourly breakdowns, individual event times? | Presentation proposal; distinguish desired functionality from anonymity validation. |
+| D02 | Open | How long should raw events/session linkage and aggregate reports be retained? | Separate lifetimes, deletion/aggregation behavior, and limits on historical queries. |
+| D03 | Open | How should the owner exclude their own visits? | Browser/device scope and treatment of server requests; avoid skew from testing. |
+| D04 | Open | What counts as a view, visit, résumé request and source? | Reload, cross-midnight, PDF HEAD/range/cache/failure rules, source attribution and bot categories. |
+| D05 | Open | How should session edge cases and configuration work? | Storage failure, cloned/restored tabs, clock handling, bounds and configuration changes. |
+| D06 | Open | What exact fields should each event carry? | Allowlist, browser/server event split, time-zone availability, contact-event linkage decision. |
+| D07 | Open | Does the complete reporting design support the consent exemption? | Document filter/small-count analysis, any required changes, and narrowly scoped external clarification if needed. No automatic exemption claim. |
+| D08 | Open | How will visitors be informed and able to object? | Bilingual notice and durable opt-out behavior, or consent flow if required by the assessment. |
+| D09 | Open | Which administrator login and session policy should we use? | Decide Better Auth/magic-link proposal, account provisioning, admin hostname and session limits. |
+| D10 | Open | Which analytics framework and repository layout? | Verify runtime/SQLite/auth compatibility; service boundaries, shared contracts and migrations. |
+| D11 | Open | Which hosting, logging, backup and cost settings? | Read-only verification of Railway constraints, processor/transfer arrangements, log retention, restore policy and cost; no provisioning. |
+| D12 | Open | Is the design ready for implementation? | Reconcile docs, resolve material privacy gaps, prepare bounded implementation plan and seek implementation instruction. |
+
+D07 is a design-stage conclusion; hosting evidence from D11 and implementation verification remain necessary before launch. Reopen earlier items if later evidence changes their assumptions. No fabricated certainty is needed to move between discussion topics: explicitly carry unresolved evidence forward.
+
+## D01 — proposed next question
+
+Recommendation: daily counts plus an optional hourly breakdown, without the individual event feed from the mockup. Keep event time and reported time zone in collection as agreed. Default date boundaries remain Europe/Paris; any visitor-local-hour view must be labeled separately.
+
+Trade-off: this answers when activity happens with less detail about individual events, but removes exact event-by-event inspection. Exact small counts and filter combinations still need anonymity analysis; aggregation alone does not establish an exemption. Neither hourly breakdowns nor removal of the event feed has been approved.
+
+Ask: “Would you like daily totals with an optional hourly breakdown, or do you also want the individual timestamped-event list?”
+
+## Later verification (not started)
+
+- Inspect actual payloads, database contents, logs and browser storage after implementation is separately authorized.
+- Verify expiry, retention cleanup, opt-out, access controls, filter behavior and failure isolation.
+- Reconcile the exemption conclusion with deployed configuration and processor evidence before activating tracking.

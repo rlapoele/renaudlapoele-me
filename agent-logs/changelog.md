@@ -350,3 +350,8 @@ Concise history of meaningful agent-made changes.
 
 - Recorded browser UUID/sessionStorage sessions with configurable defaults of 30-minute inactivity and 24-hour absolute lifetime in the statistics blueprint and privacy assessment. Kept configuration bounds, counting edge cases, retention and exemption verification open.
 - Documentation only; reviewed the diff and ran `git diff --check`. No implementation or commit.
+
+## 2026-12-01 — Statistics decision checklist
+
+- Added `project-docs/statistics/decisions.md` with completed decisions, an ordered open-question queue, and D01 report detail as the current discussion point; linked it from the README and blueprint.
+- Preserved the distinction between proposals, accepted choices and pending privacy/implementation evidence. Documentation only; `git diff --check` passed. No implementation or commit.

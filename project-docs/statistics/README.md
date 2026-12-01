@@ -2,7 +2,9 @@
 
 Version-controlled documentation for the website's statistics and tracking sub-project.
 
-Start with [the architecture blueprint](architecture.md), which records the proposed design, initial scope, boundaries, and decisions still to settle before implementation.
+Resume the discussion from [the decision checklist](decisions.md), which records completed choices, the current question, and the remaining sequence.
+
+Read [the architecture blueprint](architecture.md), which records the proposed design, initial scope, boundaries, and decisions still to settle before implementation.
 
 The [draft privacy assessment](privacy-assessment.md) records the consent-exemption questions, proposed data boundaries, and evidence needed before launch. It does not establish an exemption.
 

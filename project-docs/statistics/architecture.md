@@ -148,6 +148,8 @@ See [the draft privacy assessment](privacy-assessment.md) for the criterion regi
 
 ## Decisions to settle before implementation
 
+The [decision checklist](decisions.md) is the discussion order and resume point.
+
 - Exact event schema and report definitions, including page-view counting and source attribution.
 - Privacy/consent approach, retention period, self-traffic exclusion, and practical bot filtering.
 - Session counting edge cases, configuration interface and bounds, and storage-unavailable behavior; mechanism and default durations are agreed. Unique-visitor estimates remain outside the initial scope.
