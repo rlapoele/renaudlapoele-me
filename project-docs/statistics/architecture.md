@@ -23,7 +23,7 @@ Visits are approximate sessions, not unique people. The session mechanism and de
 
 ### Report detail
 
-D01 agreed on 1 December 2026: show period/daily totals and hourly breakdowns, including separate counts for each event type. Do not provide an individual event feed or display when a specific event occurred. Event timestamps and reported time zones remain collected as previously agreed; their storage precision and retention remain open. Default reporting uses Europe/Paris. Exact small counts and filter combinations still require privacy assessment.
+D01 agreed on 1 December 2026: show period/daily totals and hourly breakdowns, including separate counts for each event type. Do not provide an individual event feed or display when a specific event occurred. Event timestamps and reported time zones remain collected as previously agreed; their storage precision and raw-data retention remain open. Default reporting uses Europe/Paris. Exact small counts and filter combinations still require privacy assessment.
 
 ### Visitor session lifecycle
 
@@ -42,14 +42,15 @@ Browser events miss clients that do not execute tracking, and automation can exe
 
 Agreed on 1 December 2026: retain event time and the browser-reported time-zone name for browser activity, rather than reducing collection to a local-hour bucket. Store the event instant in UTC; reporting dates and default displayed times remain Europe/Paris. The zone can support interpretation in visitor-local time.
 
-A reported zone is not verified location and must be treated as untrusted input. Use an explicit unknown value when unavailable; server-only requests must not be assigned the server’s zone as the visitor’s zone. Validation, timestamp authority/precision, any propagation to server events, retention, and any visitor-local-time presentation remain to be specified. This field decision does not establish a consent exemption.
+A reported zone is not verified location and must be treated as untrusted input. Use an explicit unknown value when unavailable; server-only requests must not be assigned the server’s zone as the visitor’s zone. Validation, timestamp authority/precision, any propagation to server events, raw-data retention, and any visitor-local-time presentation remain to be specified. This field decision does not establish a consent exemption.
 
 ### Date filters
 
 - Presets: today, last 7 days, last 30 days, and all retained data.
 - Custom start and end dates, inclusive, applied consistently to all tables and totals.
 - Europe/Paris defines reporting dates and displayed times. The 7- and 30-day presets include today and the preceding 6 or 29 calendar days respectively.
-- Reports cannot include data older than the agreed retention window; retention duration remains open.
+- D02 agreed: retain 14 rolling months of reportable history by default, configurable. Preserve the agreed daily/hourly breakdowns and custom date/date-range reports throughout that window; do not reduce older history to monthly totals. Automatically remove history outside the configured window. Increasing retention later cannot recover deleted data.
+- Raw events/session linkage may have a shorter lifetime, to be settled during schema design after verifying that aggregation preserves the reports and visit counts correctly across ranges. Raw-data, log and backup lifetimes, cleanup scheduling, and configuration bounds remain open. The 14-month reporting choice alone does not establish a consent exemption.
 
 ### Persistence clarification
 
@@ -155,7 +156,7 @@ See [the draft privacy assessment](privacy-assessment.md) for the criterion regi
 The [decision checklist](decisions.md) is the discussion order and resume point.
 
 - Exact event schema and report definitions, including page-view counting and source attribution.
-- Privacy/consent approach, retention period, self-traffic exclusion, and practical bot filtering.
+- Privacy/consent approach, raw-event/session-link retention and cleanup details, self-traffic exclusion, and practical bot filtering. Reportable history defaults to 14 rolling months, configurable.
 - Session counting edge cases, configuration interface and bounds, and storage-unavailable behavior; mechanism and default durations are agreed. Unique-visitor estimates remain outside the initial scope.
 - Final login method, administrator provisioning, session policy, and admin hostname.
 - Analytics framework, directory structure, deployment commands, database layout, and migrations.

@@ -28,7 +28,7 @@ The guidance permits a conditional exemption, not automatic exemption for self-h
 | Field minimization | Needs a decision | Finalize the candidate fields below; require an explicit reason for each. |
 | Session identifier | Needs verification; edge cases need specification | Browser UUID in sessionStorage agreed, with configurable defaults of 30-minute inactivity and 24-hour absolute lifetime. Rotate on the next event when either limit is reached; activity never extends absolute lifetime. Specify configuration bounds, storage failure, clock handling, tab duplication/restoration, and daily counting semantics. |
 | Anonymous reports | Needs assessment | D01 approves totals and hourly breakdowns by event type, with no individual timestamped-event feed. Evaluate exact small counts and custom-range combinations. Removing IP/agent fields is not proof of anonymity; rounding/suppression remains undecided. |
-| Retention | Needs a decision | Choose separate lifetimes for browser ID, raw events/session linkage, aggregates, logs and backups. Determine when session linkage is deleted and whether remaining aggregates are anonymous. |
+| Retention | Reporting window agreed; internal lifetimes open | D02: configurable 14 rolling months of reportable history, preserving daily/hourly breakdowns and date-range reports. Automatic removal beyond the window. Raw-event/session-link lifetime remains a schema-design decision; verify aggregation preserves report/session semantics. Logs, backups, cleanup scheduling and configuration bounds remain open. Anonymity is not established by retention alone. |
 | Information and objection | Needs a decision | Draft bilingual notice and decide a durable opt-out, including whether it covers browser and server collection. No tracking preference interface exists yet. |
 | Hosting/processors | Needs verification | Check Railway region, processing terms, subprocessors, access, reuse restrictions, transfers and log/backup retention. Do not equate private networking or an EU region with complete compliance. |
 | Logs and correlation | Needs verification | Inspect actual website/analytics/platform logging. Contact records and analytics must remain separate, without shared contact/provider IDs. No production logs have been inspected. |
@@ -57,7 +57,7 @@ Recommendation: accepted contact events should be unlinked aggregate counters, w
 
 ## Report granularity: D01 decided; anonymity assessment pending
 
-On 1 December 2026 the owner explicitly chose to keep event time and browser-reported time zone. This settles inclusion of those fields, not retention or storage precision. D01 subsequently settled presentation as totals and hourly breakdowns by event type, without individual event times. Assess them together with other fields and filters; do not silently replace them with local-hour-only collection.
+On 1 December 2026 the owner explicitly chose to keep event time and browser-reported time zone. This settles inclusion of those fields, not raw-data retention or storage precision. D01 subsequently settled presentation as totals and hourly breakdowns by event type, without individual event times. Assess them together with other fields and filters; do not silently replace them with local-hour-only collection.
 
 The accepted mockup included exact daily totals and individual résumé events with timestamps. The owner correctly noted that timestamps alone do not normally reveal identity and that the mockup did not contain campaigns. Neither timestamps nor a count of one are automatically prohibited; nor is every small-count report automatically anonymous.
 
@@ -73,7 +73,7 @@ If exact small counts are retained, document why the complete reporting design p
 
 ## Completion and pre-launch verification
 
-1. Resolve retention next, then the remaining checklist questions one at a time; assess anonymity for the agreed report granularity. Session mechanism and configurable default expiry are agreed; any duration change needs a documented privacy review.
+1. Continue with D03 self-traffic exclusion, then the remaining checklist questions one at a time; resolve raw-data retention during schema design and log/backup retention with hosting; assess anonymity for the agreed report granularity. Session mechanism and configurable default expiry are agreed; any duration change needs a documented privacy review.
 2. Finish the field allowlist and map every CNIL criterion to evidence or a documented reason it is inapplicable. Record any alternative to the suggested technical measures explicitly.
 3. Verify processor/logging arrangements and document remaining GDPR considerations.
 4. After separately authorized implementation, inspect storage, network payloads, database records and logs using synthetic activity. Test expiry, deletion, opt-out, filter combinations, administrator access and server-only event rejection. Check backup expiry and restoration behavior too.

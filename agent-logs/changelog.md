@@ -365,3 +365,8 @@ Concise history of meaningful agent-made changes.
 
 - Recorded D01: totals and hourly breakdowns by event type, without individual timestamped-event listings. Kept event-time/time-zone collection and pending anonymity assessment explicit.
 - Aligned the blueprint and privacy assessment; advanced the decision checklist to D02 retention. Documentation only; `git diff --check` passed. No commit.
+
+## 2026-12-01 — Statistics report retention agreed
+
+- Recorded configurable 14 rolling months of reportable history, preserving daily/hourly breakdowns and date-range reports, in the blueprint, assessment and checklist.
+- Advanced to D03 self-traffic exclusion; retained explicit D10 raw-event/session-link and D11 log/backup retention follow-ups. Documentation only; `git diff --check` passed. No commit.

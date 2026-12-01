@@ -4,7 +4,7 @@ Last updated: 1 December 2026.
 
 ## Resume here
 
-**Current question: D02 — retention.** No retention durations agreed yet.
+**Current question: D03 — self-traffic exclusion.** D02 reporting history is agreed; raw-data and infrastructure retention remain explicit follow-ups.
 
 Phase: design decisions only. Tracking, dependencies, infrastructure and deployment are not authorized by this checklist. The privacy assessment is unfinished.
 
@@ -16,8 +16,9 @@ Use this file as the discussion index. Ask one consequential question at a time,
 | --- | --- | --- |
 | Reporting scope | Agreed | Counts/tables for browser visits/views, pages/languages/themes, referring hosts, résumé clicks/PDF requests, project/demo/source clicks, accepted contact submissions, and separate server requests. Bot classification is approximate. |
 | Report detail | Agreed (D01) | Period/daily totals and hourly breakdowns by event type; no individual event list or exact occurrence-time display. |
+| Report retention | Agreed (D02) | Configurable 14 rolling months, preserving daily/hourly reports and custom ranges. Raw-event/session-link and log/backup lifetimes remain open. |
 | Date selection | Agreed | Today, last 7/30 days, all retained data, inclusive custom ranges; Europe/Paris boundaries. |
-| Time fields | Agreed | Retain event time and browser-reported zone when available; not local-hour-only collection. Report presentation is settled in D01; storage precision and retention remain open. |
+| Time fields | Agreed | Retain event time and browser-reported zone when available; not local-hour-only collection. Report presentation is settled in D01; storage precision and raw-data retention remain open. |
 | Session mechanism | Agreed | Browser UUID in sessionStorage; internal counting, no per-session browsing-history interface. |
 | Session expiry | Agreed | Configurable defaults: 30 minutes without recorded activity and 24 hours absolute; rotate at next event when either is reached. |
 | Campaign tracking | Excluded | No UTM/campaign parameters; referring hostnames remain in scope. |
@@ -32,15 +33,15 @@ These are discussion topics, not implementation tasks. Subquestions within a top
 | ID | Status | Question to resolve | Output |
 | --- | --- | --- | --- |
 | D01 | Decided | Report detail | Totals and hourly breakdowns by event type; no individual event feed. Anonymity assessment remains D07. |
-| D02 | Current | How long should raw events/session linkage and aggregate reports be retained? | Separate lifetimes, deletion/aggregation behavior, and limits on historical queries. |
-| D03 | Open | How should the owner exclude their own visits? | Browser/device scope and treatment of server requests; avoid skew from testing. |
+| D02 | Reporting window decided; follow-ups open | How long is report history retained? | 14 rolling months, configurable. Raw-event/session-link retention to resolve in D10 schema design; log/backup retention in D11. |
+| D03 | Current | How should the owner exclude their own visits? | Browser/device scope and treatment of server requests; avoid skew from testing. |
 | D04 | Open | What counts as a view, visit, résumé request and source? | Reload, cross-midnight, PDF HEAD/range/cache/failure rules, source attribution and bot categories. |
 | D05 | Open | How should session edge cases and configuration work? | Storage failure, cloned/restored tabs, clock handling, bounds and configuration changes. |
 | D06 | Open | What exact fields should each event carry? | Allowlist, browser/server event split, time-zone availability, contact-event linkage decision. |
 | D07 | Open | Does the complete reporting design support the consent exemption? | Document filter/small-count analysis, any required changes, and narrowly scoped external clarification if needed. No automatic exemption claim. |
 | D08 | Open | How will visitors be informed and able to object? | Bilingual notice and durable opt-out behavior, or consent flow if required by the assessment. |
 | D09 | Open | Which administrator login and session policy should we use? | Decide Better Auth/magic-link proposal, account provisioning, admin hostname and session limits. |
-| D10 | Open | Which analytics framework and repository layout? | Verify runtime/SQLite/auth compatibility; service boundaries, shared contracts and migrations. |
+| D10 | Open | Which analytics framework and repository layout? | Verify runtime/SQLite/auth compatibility; service boundaries, shared contracts, migrations, and raw-event/session-link retention that preserves D02 reports. |
 | D11 | Open | Which hosting, logging, backup and cost settings? | Read-only verification of Railway constraints, processor/transfer arrangements, log retention, restore policy and cost; no provisioning. |
 | D12 | Open | Is the design ready for implementation? | Reconcile docs, resolve material privacy gaps, prepare bounded implementation plan and seek implementation instruction. |
 
@@ -50,9 +51,15 @@ D07 is a design-stage conclusion; hosting evidence from D11 and implementation v
 
 On 1 December 2026 the owner chose totals plus hourly breakdowns and counts for individual event types, without interest in the exact time each event occurred. Keep the previously agreed event-time/time-zone collection. No individual timestamped-event feed. This is a presentation decision, not an exemption conclusion.
 
-## D02 — next discussion
+## D02 — recorded answer
 
-Decide how long to retain raw events/session linkage and aggregate reports separately. Browser session expiry does not delete database history. Explain the trade-off between historical analysis and data minimization before proposing durations. Logs and backups must also receive retention rules, verified with hosting constraints in D11. No duration is approved yet.
+On 1 December 2026 the owner confirmed 14 rolling months of reportable history, configurable, to support complete-month year-over-year comparisons with some margin. This supersedes the briefly considered 12-month choice. Preserve agreed daily/hourly reports and date/date-range filters for the full retained window. Automatically remove history outside it; extending the window cannot recover deleted data.
+
+Raw events and session linkage do not necessarily need the same lifetime. Set their duration in D10 after proving aggregation preserves report and visit-count semantics. Resolve logs/backups in D11. These follow-ups are not completed by accepting the report window.
+
+## D03 — next discussion
+
+Decide how the owner excludes their own visits, including browser/device scope and server requests. A browser-local exclusion setting is a proposal, not yet approved. Keep visitor opt-out (D08) distinct from owner testing preferences while considering whether they can share a mechanism.
 
 ## Later verification (not started)
 
