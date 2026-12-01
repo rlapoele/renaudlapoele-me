@@ -328,3 +328,9 @@ Concise history of meaningful agent-made changes.
 - Added `project-docs/statistics/architecture.md` with the proposed Mermaid architecture, initial counts/table scope, integration boundaries, and outstanding implementation decisions. Documentation only; no tracking enabled or infrastructure changed.
 
 - Moved the statistics blueprint from ignored `docs/statistics/` into Git-visible `project-docs/statistics/` and added a README as the documentation entry point. Existing private documentation ignore rules remain unchanged.
+
+## 2026-12-01 — Statistics reports and date filters agreed
+
+- Updated `project-docs/statistics/architecture.md` with the agreed browser/session, theme, source, résumé, interaction, and server-request reports; added presets and inclusive custom date ranges using Europe/Paris.
+- Kept session implementation, privacy/consent, bot classification, and retention unresolved. Clarified persistent-volume survival across restarts and corrected the contact-event diagram label to provider acceptance.
+- Documentation only; no tracking, dependency, infrastructure, staging, commit, or deployment changes. Verification: reviewed the documentation diff and ran `git diff --check`.

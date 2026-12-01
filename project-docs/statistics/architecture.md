@@ -4,9 +4,37 @@ Status: proposed implementation blueprint, based on the architecture discussed o
 
 ## Purpose and initial scope
 
-Provide a private view of website traffic and interactions, using counts and tables rather than charts. Start with page views by language, referring hostnames and selected campaign parameters, PDF link clicks, project/demo/source link clicks, and successful contact submissions. Support 7-day, 30-day, and all-time views within the retained data.
+Provide a private view of website traffic and interactions, using counts and tables rather than charts. Start with page views by language, referring hostnames and selected campaign parameters, PDF link clicks, project/demo/source link clicks, and successful contact submissions. The reporting scope and date filters below were agreed on 1 December 2026; collection mechanisms and privacy requirements remain to be settled.
 
 Use a separate Node.js analytics service in the same Railway project as the existing Astro website, with SQLite on a persistent volume. Keep both applications in the same repository initially. Better Auth with administrator-only magic-link login is the proposed authentication approach; confirm this choice before implementation.
+
+## Agreed reporting scope — 1 December 2026
+
+Start with text, counts, and tables:
+
+- Overview and daily activity: approximate browser visits, browser page views, résumé link clicks, PDF requests, project/demo/source clicks, and contact submissions accepted by the email provider.
+- Pages and languages: browser page views by page and language.
+- Color theme: light/dark theme active at the time of each page view. These are page-view counts, not counts of distinct people.
+- Traffic sources: referring hostnames and selected campaign tags, with direct/unknown explicitly represented. Exact campaign fields and source attribution rules remain open.
+- Résumé interest: link clicks, visits containing a click, and PDF requests, broken down by résumé/language; a dated recent-activity table.
+- Server requests: public HTML-page and résumé-PDF request counts, kept separate from browser events, with suspected automation distinguished from unclassified requests where feasible.
+
+Visits are approximate sessions, not unique people. Session counting is part of the desired reports, but the identifier mechanism, expiry, consent/exemption assessment, and deduplication rules are not yet approved. A browser-generated UUID in sessionStorage with an inactivity expiry was discussed, not finalized. Do not infer consent approval from acceptance of these reports.
+
+Browser events miss clients that do not execute tracking, and automation can execute JavaScript. Unclassified requests must not be labeled human. Résumé clicks indicate intent; PDF requests do not prove a file was saved or read. Do not add clicks and requests together as a download total. Exact handling of failed, cached, HEAD, and partial requests must be specified before implementation. Server request instrumentation is additional scope beyond the original browser/contact-only integration; the diagram below is not yet a complete collection design for it.
+
+### Date filters
+
+- Presets: today, last 7 days, last 30 days, and all retained data.
+- Custom start and end dates, inclusive, applied consistently to all tables and totals.
+- Europe/Paris defines reporting dates and displayed times. The 7- and 30-day presets include today and the preceding 6 or 29 calendar days respectively.
+- Reports cannot include data older than the agreed retention window; retention duration remains open.
+
+### Persistence clarification
+
+The proposed SQLite database must reside on the analytics service's persistent Railway volume. A normal service restart or redeployment is not intended to clear recorded statistics. In-memory state can be lost, and storage outside the mounted volume is ephemeral. Retention cleanup, explicit deletion, and backup/restore remain separate concerns; occasional loss of events in flight is still acceptable.
+
+Verified against [Railway volumes documentation](https://docs.railway.com/volumes) and [deployment storage documentation](https://docs.railway.com/deployments/reference) on 1 December 2026. No volume or service has been provisioned as part of this decision.
 
 ## Architecture diagram
 
@@ -25,7 +53,7 @@ flowchart TB
 
             Pages --> Client
             Proxy --> Sender
-            Contact -->|"After successful email delivery:<br/>contact_sent"| Sender
+            Contact -->|"After email provider acceptance:<br/>contact_sent"| Sender
         end
 
         subgraph Analytics["New analytics service · Node.js"]
@@ -67,7 +95,7 @@ flowchart TB
 
 The browser tracking module runs in the visitor's browser; its placement inside the website box indicates which service delivers it. The two SQLite boxes describe separate responsibilities, not a requirement for separate database files.
 
-The contact event means that the email provider accepted the send request successfully. It does not prove delivery to an inbox. The diagram's “successful email delivery” label refers to this application-level success.
+The contact event means that the email provider accepted the send request successfully. It does not prove delivery to an inbox.
 
 ## Components to build
 
@@ -101,10 +129,10 @@ The contact event means that the email provider accepted the send request succes
 
 - Exact event schema and report definitions, including page-view counting and campaign fields.
 - Privacy/consent approach, retention period, self-traffic exclusion, and practical bot filtering.
-- Whether visits need an identifier at all; unique-visitor estimates are outside the initial scope.
+- Session identifier mechanism, expiry, and counting rules for the agreed visit reports; unique-visitor estimates remain outside the initial scope.
 - Final login method, administrator provisioning, session policy, and admin hostname.
 - Analytics framework, directory structure, deployment commands, database layout, and migrations.
-- Time zone for daily counts, backup/restore procedure, and additional Railway cost.
+- Backup/restore procedure and additional Railway cost; reporting time zone is Europe/Paris.
 
 Section visibility tracking is deferred. If added, define a visibility threshold and deduplication rule; visibility is not evidence that a section was read. Charts, PostgreSQL, message brokers, and general user management are outside the first version.
 
