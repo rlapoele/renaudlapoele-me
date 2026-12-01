@@ -322,3 +322,9 @@ Concise history of meaningful agent-made changes.
 
 - Promoted the approved bilingual website positioning, social previews and web/product resumes from dev to releases. Updated all package version fields to 1.6.0; main preserves the previous v1.5.0 production tree.
 - Verification: Astro check passed (99 files; no errors, warnings or hints), production build passed with the existing local environment and public SITE_URL, and git diff --check passed.
+
+## 2026-12-01 — Statistics architecture blueprint
+
+- Added `project-docs/statistics/architecture.md` with the proposed Mermaid architecture, initial counts/table scope, integration boundaries, and outstanding implementation decisions. Documentation only; no tracking enabled or infrastructure changed.
+
+- Moved the statistics blueprint from ignored `docs/statistics/` into Git-visible `project-docs/statistics/` and added a README as the documentation entry point. Existing private documentation ignore rules remain unchanged.
