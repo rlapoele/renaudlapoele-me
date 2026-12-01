@@ -334,3 +334,14 @@ Concise history of meaningful agent-made changes.
 - Updated `project-docs/statistics/architecture.md` with the agreed browser/session, theme, source, résumé, interaction, and server-request reports; added presets and inclusive custom date ranges using Europe/Paris.
 - Kept session implementation, privacy/consent, bot classification, and retention unresolved. Clarified persistent-volume survival across restarts and corrected the contact-event diagram label to provider acceptance.
 - Documentation only; no tracking, dependency, infrastructure, staging, commit, or deployment changes. Verification: reviewed the documentation diff and ran `git diff --check`.
+
+## 2026-12-01 — Statistics privacy assessment draft
+
+- Added `project-docs/statistics/privacy-assessment.md` with CNIL sources, a status register, candidate data contract, unresolved reporting/lifecycle choices, and pre-launch verification steps.
+- Linked the draft from the README and blueprint; removed campaign/UTM tracking from scope while preserving unresolved small-count and timestamp granularity decisions. No exemption claimed.
+- Documentation only. Reviewed source logging/redaction behavior and documentation diff; `git diff --check` passed. No implementation, infrastructure, staging, commit, or deployment changes.
+
+## 2026-12-01 — Event time and visitor time zone
+
+- Recorded the agreed event-time and browser-reported time-zone fields in the statistics blueprint and privacy assessment. Kept Europe/Paris reporting boundaries and explicit unknown handling; precision, retention and presentation remain open.
+- Documentation only; existing edits preserved. Verification: `git diff --check` passed. No implementation or commit.

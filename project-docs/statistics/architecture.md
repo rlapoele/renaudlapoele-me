@@ -4,7 +4,7 @@ Status: proposed implementation blueprint, based on the architecture discussed o
 
 ## Purpose and initial scope
 
-Provide a private view of website traffic and interactions, using counts and tables rather than charts. Start with page views by language, referring hostnames and selected campaign parameters, PDF link clicks, project/demo/source link clicks, and successful contact submissions. The reporting scope and date filters below were agreed on 1 December 2026; collection mechanisms and privacy requirements remain to be settled.
+Provide a private view of website traffic and interactions, using counts and tables rather than charts. Start with page views by language, referring hostnames, PDF link clicks, project/demo/source link clicks, and successful contact submissions. The reporting scope and date filters below were agreed on 1 December 2026; collection mechanisms and privacy requirements remain to be settled.
 
 Use a separate Node.js analytics service in the same Railway project as the existing Astro website, with SQLite on a persistent volume. Keep both applications in the same repository initially. Better Auth with administrator-only magic-link login is the proposed authentication approach; confirm this choice before implementation.
 
@@ -15,13 +15,19 @@ Start with text, counts, and tables:
 - Overview and daily activity: approximate browser visits, browser page views, résumé link clicks, PDF requests, project/demo/source clicks, and contact submissions accepted by the email provider.
 - Pages and languages: browser page views by page and language.
 - Color theme: light/dark theme active at the time of each page view. These are page-view counts, not counts of distinct people.
-- Traffic sources: referring hostnames and selected campaign tags, with direct/unknown explicitly represented. Exact campaign fields and source attribution rules remain open.
-- Résumé interest: link clicks, visits containing a click, and PDF requests, broken down by résumé/language; a dated recent-activity table.
+- Traffic sources: referring hostnames, with direct/unknown explicitly represented. Campaign tags and UTM parameters are excluded. Source attribution rules remain open.
+- Résumé interest: link clicks, visits containing a click, and PDF requests, broken down by résumé/language; a dated recent-activity table whose final granularity remains under privacy assessment.
 - Server requests: public HTML-page and résumé-PDF request counts, kept separate from browser events, with suspected automation distinguished from unclassified requests where feasible.
 
 Visits are approximate sessions, not unique people. Session counting is part of the desired reports, but the identifier mechanism, expiry, consent/exemption assessment, and deduplication rules are not yet approved. A browser-generated UUID in sessionStorage with an inactivity expiry was discussed, not finalized. Do not infer consent approval from acceptance of these reports.
 
 Browser events miss clients that do not execute tracking, and automation can execute JavaScript. Unclassified requests must not be labeled human. Résumé clicks indicate intent; PDF requests do not prove a file was saved or read. Do not add clicks and requests together as a download total. Exact handling of failed, cached, HEAD, and partial requests must be specified before implementation. Server request instrumentation is additional scope beyond the original browser/contact-only integration; the diagram below is not yet a complete collection design for it.
+
+### Event time and visitor time zone
+
+Agreed on 1 December 2026: retain event time and the browser-reported time-zone name for browser activity, rather than reducing collection to a local-hour bucket. Store the event instant in UTC; reporting dates and default displayed times remain Europe/Paris. The zone can support interpretation in visitor-local time.
+
+A reported zone is not verified location and must be treated as untrusted input. Use an explicit unknown value when unavailable; server-only requests must not be assigned the server’s zone as the visitor’s zone. Validation, timestamp authority/precision, any propagation to server events, retention, and report presentation remain to be specified. This field decision does not establish a consent exemption.
 
 ### Date filters
 
@@ -125,9 +131,13 @@ The contact event means that the email provider accepted the send request succes
 - Treat PDF clicks as download intent, not proof of reading. Do not label page views as unique visitors.
 - Attach persistent storage only to analytics. Confirm Railway's current volume, deployment, backup, and pricing constraints before provisioning.
 
+## Privacy assessment
+
+See [the draft privacy assessment](privacy-assessment.md) for the criterion register, candidate fields, evidence gaps, and staged verification. No consent exemption has been concluded. Exact small counts and timestamped reports remain under assessment; no rounding or report removal has been approved.
+
 ## Decisions to settle before implementation
 
-- Exact event schema and report definitions, including page-view counting and campaign fields.
+- Exact event schema and report definitions, including page-view counting and source attribution.
 - Privacy/consent approach, retention period, self-traffic exclusion, and practical bot filtering.
 - Session identifier mechanism, expiry, and counting rules for the agreed visit reports; unique-visitor estimates remain outside the initial scope.
 - Final login method, administrator provisioning, session policy, and admin hostname.
