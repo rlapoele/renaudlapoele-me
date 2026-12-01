@@ -10,6 +10,18 @@ Phase: design decisions only. Tracking, dependencies, infrastructure and deploym
 
 Use this file as the discussion index. Ask one consequential question at a time, explain the recommendation and trade-offs, record the answer in the owning document, mark the item decided, then move the current-question marker. Keep proposals distinct from accepted decisions. Include a suggested commit message whenever project files change; do not commit automatically.
 
+## End-of-day handoff — 1 December 2026
+
+The owner stopped for the day after approving D04.2. Resume with D04.3; do not reopen agreed choices unless new evidence warrants it. Start by recommending click-counting rules, then discuss PDF request semantics separately. No D04.3 rules have been approved yet.
+
+At handoff inspection the working tree was clean and HEAD was `06d1e32` (`docs: define active-session counting across reporting periods`). This handoff is a new documentation change; recheck Git status on resumption.
+
+The decision table below and architecture are the source of truth. Today's accepted direction includes private analytics behind the website, totals/hourly reports, event time and reported zone, normalized browser/device metrics without raw User-Agent, configurable session expiry, 14-month reporting history, browser-specific owner exclusion, and D04.1/D04.2 counting rules.
+
+Remaining consequential work: click/PDF rules, source and bot classification, session edge cases, exact schema, privacy exemption/notice/objection, authentication method, framework/runtime compatibility, raw-data retention, hosting/logging/backups/cost. Better Auth/magic links and node:sqlite remain proposals to verify. No tracking implementation, dependency installation, infrastructure provisioning or deployment was performed in this discussion. Approval of documentation is not permission to start those tasks.
+
+Resume by reading this checklist, the [architecture](architecture.md), and the [privacy assessment](privacy-assessment.md). Discuss one consequential decision at a time, maintain these documents, verify current technical/platform guidance, preserve private `docs/`, and provide a commit message after each project edit.
+
 ## Decisions already recorded
 
 | Decision | State | Detail |

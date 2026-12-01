@@ -396,3 +396,8 @@ Concise history of meaningful agent-made changes.
 
 - Recorded D04.2: distinct sessions active through browser views/clicks inside the selected period, non-additive hourly/daily buckets, range-local résumé-click visits, and event-only counts for missing session IDs.
 - Aligned privacy/retention verification and advanced the checklist to D04.3 clicks/PDF requests. Documentation only; `git diff --check` passed. No implementation or commit.
+
+## 2026-12-01 — Statistics end-of-day handoff
+
+- Added a dated resume note to `project-docs/statistics/decisions.md`, recording the clean pre-handoff Git state, D04.3 as next, outstanding decisions and documentation-only authorization.
+- Verification: `git diff --check` passed. No implementation or commit.
