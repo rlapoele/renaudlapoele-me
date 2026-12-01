@@ -386,3 +386,8 @@ Concise history of meaningful agent-made changes.
 
 - Added reported browser-family and device-category counts to the statistics blueprint, decision checklist and privacy field contract. Derive normalized fields transiently on the website server; exclude raw User-Agent storage/payloads/analytics logs, versions and device models.
 - Documented unknown handling, approximate classification, combined-filter assessment and pending parser/event applicability. Preserved existing D03 documentation edits; D04 remains current. Documentation only; `git diff --check` passed. No implementation or commit.
+
+## 2026-12-01 — Browser page-view counting agreed
+
+- Recorded D04.1 public-page display/reload/language/history counting rules, exclusions, display-time language/theme and lifecycle deduplication in the statistics blueprint.
+- Updated privacy verification and split D04 into subquestions; D04.2 visit/session counting is current. Documentation only; `git diff --check` passed. No implementation or commit.

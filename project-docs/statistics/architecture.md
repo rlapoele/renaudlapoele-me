@@ -26,6 +26,27 @@ Visits are approximate sessions, not unique people. The session mechanism and de
 
 D01 agreed on 1 December 2026: show period/daily totals and hourly breakdowns, including separate counts for each event type. Do not provide an individual event feed or display when a specific event occurred. Event timestamps and reported time zones remain collected as previously agreed; their storage precision and raw-data retention remain open. Default reporting uses Europe/Paris. Exact small counts and filter combinations still require privacy assessment.
 
+### Browser page-view counting — D04.1
+
+Agreed on 1 December 2026: count one browser page-view event per qualifying display of a public page.
+
+| Action | Count a browser page view? |
+| --- | --- |
+| Open a public page | Yes |
+| Reload a public page | Yes |
+| Switch between French and English | Yes, for the destination page |
+| Return through Back/Forward navigation, including a restored page | Yes |
+| Open the site in another tab | Yes, for that page display |
+| Change color theme | No |
+| Scroll or jump to a section | No |
+| Switch tabs and return to the same page | No |
+| Open login or statistics pages | No |
+| Browse with exclusion enabled | No |
+
+Capture the page language and active theme at that display. Later theme changes do not revise the recorded page view. Emit only one event for each qualifying display even if several browser lifecycle handlers run; test initial loads and history restoration for duplicate events. The exact browser-hook implementation remains to be specified.
+
+Keep browser page views and server page requests separate; never add them together as a page-view total. These rules do not change session expiry or establish visit counting across reporting boundaries. D04.2 will settle visit/session counting next.
+
 ### Visitor session lifecycle
 
 Agreed on 1 December 2026:
@@ -198,7 +219,7 @@ See [the draft privacy assessment](privacy-assessment.md) for the criterion regi
 
 The [decision checklist](decisions.md) is the discussion order and resume point.
 
-- Exact event schema and report definitions, including page-view counting and source attribution.
+- Exact event schema and report definitions, including visit/session attribution, PDF request semantics and source attribution; browser page-view rules are agreed in D04.1.
 - Privacy/consent approach, raw-event/session-link retention and cleanup details, verification of the agreed self-traffic exclusion, and practical bot filtering. Reportable history defaults to 14 rolling months, configurable.
 - Session counting edge cases, configuration interface and bounds, and storage-unavailable behavior; mechanism and default durations are agreed. Unique-visitor estimates remain outside the initial scope.
 - Final login method, administrator provisioning, session policy, website login/callback paths, and cookie/origin configuration.

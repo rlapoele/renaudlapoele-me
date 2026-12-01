@@ -4,7 +4,7 @@ Last updated: 1 December 2026.
 
 ## Resume here
 
-**Current question: D04 — counting rules.** D02 reporting history is agreed; raw-data and infrastructure retention remain explicit follow-ups.
+**Current question: D04.2 — visit/session counting.** D04.1 browser page-view rules are agreed. D02 reporting history is agreed; raw-data and infrastructure retention remain explicit follow-ups.
 
 Phase: design decisions only. Tracking, dependencies, infrastructure and deployment are not authorized by this checklist. The privacy assessment is unfinished.
 
@@ -15,6 +15,7 @@ Use this file as the discussion index. Ask one consequential question at a time,
 | Decision | State | Detail |
 | --- | --- | --- |
 | Reporting scope | Agreed | Counts/tables for browser visits/views, pages/languages/themes, reported browser families/device categories, referring hosts, résumé clicks/PDF requests, project/demo/source clicks, accepted contact submissions, and separate server requests. Bot classification is approximate. |
+| Browser page views | Agreed (D04.1) | One per public-page display, reload, language navigation or Back/Forward restoration; exclude theme changes, section jumps, tab refocus, admin pages and excluded browsers. |
 | Report detail | Agreed (D01) | Period/daily totals and hourly breakdowns by event type; no individual event list or exact occurrence-time display. |
 | Report retention | Agreed (D02) | Configurable 14 rolling months, preserving daily/hourly reports and custom ranges. Raw-event/session-link and log/backup lifetimes remain open. |
 | Date selection | Agreed | Today, last 7/30 days, all retained data, inclusive custom ranges; Europe/Paris boundaries. |
@@ -41,7 +42,7 @@ These are discussion topics, not implementation tasks. Subquestions within a top
 | D01 | Decided | Report detail | Totals and hourly breakdowns by event type; no individual event feed. Anonymity assessment remains D07. |
 | D02 | Reporting window decided; follow-ups open | How long is report history retained? | 14 rolling months, configurable. Raw-event/session-link retention to resolve in D10 schema design; log/backup retention in D11. |
 | D03 | Decided; implementation verification pending | Owner traffic exclusion | Browser-specific switch and configurable one-year cookie; honor across browser/server collection, verify PDFs. Local development/test collection disabled. |
-| D04 | Current | What counts as a view, visit, résumé request and source? | Reload, cross-midnight, PDF HEAD/range/cache/failure rules, source attribution and bot categories. |
+| D04 | In progress — D04.2 current | What counts as a view, visit, résumé request and source? | D04.1 page views agreed; next visit/session attribution across midnight/ranges, then clicks/PDF requests, sources and bots. |
 | D05 | Open | How should session edge cases and configuration work? | Storage failure, cloned/restored tabs, clock handling, bounds and configuration changes, including exclusion-cookie attributes/renewal and session behavior when toggling. |
 | D06 | Open | What exact fields should each event carry? | Allowlist, browser/server event split, time-zone availability, browser/device applicability and family enumeration, contact-event linkage decision. |
 | D07 | Open | Does the complete reporting design support the consent exemption? | Document filter/small-count analysis, any required changes, and narrowly scoped external clarification if needed. No automatic exemption claim. |
@@ -73,9 +74,13 @@ Verify deployed PDF cookie visibility and exclusion behavior. Specify exact cook
 
 On 1 December 2026 the owner adopted browser-family and device-category counts, including combined breakdowns, without retaining raw User-Agent strings. Derive normalized fields from the incoming browser request on the website; do not classify the private service client as the visitor. Preserve unknown categories and approximate-report labels. Parser selection, event applicability and combined-filter privacy analysis remain follow-ups; D04 stays current.
 
-## D04 — next discussion
+## D04 — counting-rule progress
 
-Define counting rules one at a time, starting with browser page views: full loads/reloads, language navigation, and restoration from browser history. Then settle visit attribution across midnight/ranges, PDF request semantics, source attribution and suspected-bot classification. Keep résumé link clicks distinct from PDF requests; neither proves reading or a unique person.
+- **D04.1 decided:** count one page view for opening/reloading a public page, language navigation, a second tab displaying a page, and Back/Forward restoration. Do not count theme changes, scrolling/section jumps, tab refocus, login/statistics pages or excluded browsers. Capture language/theme at display; deduplicate lifecycle handlers for that display. Server requests remain separate. Full rules are in [architecture](architecture.md#browser-page-view-counting--d041).
+- **D04.2 current:** agree which events establish a visit and how sessions are counted across dates, hours and custom ranges. Do not assume hourly distinct counts can be summed into a period's distinct-session count.
+- **D04.3 open:** résumé/project/demo/source click counts and PDF request rules (HEAD, ranges, caching, failed requests). Keep clicks distinct from requests; neither proves reading or a unique person.
+- **D04.4 open:** referring-host attribution and direct/unknown handling.
+- **D04.5 open:** suspected-bot classification and presentation of server-request counts.
 
 ## Later verification (not started)
 
