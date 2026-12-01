@@ -45,7 +45,23 @@ Agreed on 1 December 2026: count one browser page-view event per qualifying disp
 
 Capture the page language and active theme at that display. Later theme changes do not revise the recorded page view. Emit only one event for each qualifying display even if several browser lifecycle handlers run; test initial loads and history restoration for duplicate events. The exact browser-hook implementation remains to be specified.
 
-Keep browser page views and server page requests separate; never add them together as a page-view total. These rules do not change session expiry or establish visit counting across reporting boundaries. D04.2 will settle visit/session counting next.
+Keep browser page views and server page requests separate; never add them together as a page-view total. These rules do not change session expiry; D04.2 below defines visit counting across reporting boundaries.
+
+### Visit/session counting — D04.2
+
+Agreed on 1 December 2026: reports count **sessions active in the selected period**, not only sessions that started during it. A qualifying browser page view or tracked click with a usable session ID establishes activity. Including clicks allows a visit to count even when its page-view event was lost.
+
+- Count each distinct usable session ID once across qualifying, non-excluded events within the selected period. These are approximate browser sessions, not unique people.
+- For each hourly/daily bucket, count distinct sessions with qualifying events in that bucket. A session can appear in multiple buckets but counts once across the combined period. Do not infer activity in intervening hours with no recorded events.
+- Midnight does not itself create a new session. Report boundaries use Europe/Paris; the agreed inactivity/absolute expiry rules still determine when a new ID is created.
+- “Visits containing a résumé click” counts distinct usable session IDs with a résumé-click event inside the selected period, not clicks elsewhere in the session.
+- Server-only page/PDF requests or contact-success events do not establish browser visits. Count those events separately under their own rules.
+- Otherwise valid events without usable session IDs still contribute to event totals but not visit totals. Do not invent a session ID to count them as visits. Excluded activity contributes to neither.
+- Explain in the interface that hourly/daily visit counts are not additive. Compute distinct sessions across the full selected range instead of summing bucket counts.
+
+Example: one session has a page view Monday at 23:55 and a résumé click Tuesday at 00:05 (Europe/Paris). Monday shows one visit and zero visits with résumé clicks; Tuesday shows one visit and one visit with a résumé click. The combined range shows one visit and one visit with a résumé click.
+
+Schema/retention design must preserve these distinct-session results for the full report-history window. Summed hourly aggregates alone are insufficient; any deletion of raw events/session linkage must retain an adequate reporting representation. The storage design and privacy assessment remain open, not authorization to retain raw records indefinitely.
 
 ### Visitor session lifecycle
 
@@ -56,7 +72,7 @@ Agreed on 1 December 2026:
 - Make both durations configurable, with defaults of 30 minutes for inactivity and 24 hours for absolute lifetime. Configuration is an application setting; an administrator settings screen is not part of this decision. The exact configuration interface and validation bounds remain to be specified.
 - Keep visitor IDs internal to counting; do not expose per-session browsing histories. Visitor tracking IDs and administrator authentication sessions are separate concepts.
 
-Quiet reading can cross the inactivity threshold. Tab duplication and browser restoration mean tab-based sessions remain approximate. Storage-unavailable behavior, clock handling, cross-midnight reporting, and deduplication still need specification. Configuration changes affect visit counts and must be documented and reviewed against the privacy assessment before enabling them; changing a duration does not establish an exemption. Browser expiry is separate from deletion of stored events/session linkage.
+Quiet reading can cross the inactivity threshold. Tab duplication and browser restoration mean tab-based sessions remain approximate. Storage-unavailable client behavior, clock handling, and deduplication still need specification. D04.2 defines cross-midnight reporting and counting of events without usable session IDs. Configuration changes affect visit counts and must be documented and reviewed against the privacy assessment before enabling them; changing a duration does not establish an exemption. Browser expiry is separate from deletion of stored events/session linkage.
 
 Browser events miss clients that do not execute tracking, and automation can execute JavaScript. Unclassified requests must not be labeled human. Résumé clicks indicate intent; PDF requests do not prove a file was saved or read. Do not add clicks and requests together as a download total. Exact handling of failed, cached, HEAD, and partial requests must be specified before implementation. Server request instrumentation is shown conceptually below; its precise collection design remains open.
 
@@ -219,7 +235,7 @@ See [the draft privacy assessment](privacy-assessment.md) for the criterion regi
 
 The [decision checklist](decisions.md) is the discussion order and resume point.
 
-- Exact event schema and report definitions, including visit/session attribution, PDF request semantics and source attribution; browser page-view rules are agreed in D04.1.
+- Exact event schema and report definitions, including click/PDF request semantics and source attribution; browser page-view and active-session rules are agreed in D04.1/D04.2.
 - Privacy/consent approach, raw-event/session-link retention and cleanup details, verification of the agreed self-traffic exclusion, and practical bot filtering. Reportable history defaults to 14 rolling months, configurable.
 - Session counting edge cases, configuration interface and bounds, and storage-unavailable behavior; mechanism and default durations are agreed. Unique-visitor estimates remain outside the initial scope.
 - Final login method, administrator provisioning, session policy, website login/callback paths, and cookie/origin configuration.

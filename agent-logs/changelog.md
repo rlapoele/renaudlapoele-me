@@ -391,3 +391,8 @@ Concise history of meaningful agent-made changes.
 
 - Recorded D04.1 public-page display/reload/language/history counting rules, exclusions, display-time language/theme and lifecycle deduplication in the statistics blueprint.
 - Updated privacy verification and split D04 into subquestions; D04.2 visit/session counting is current. Documentation only; `git diff --check` passed. No implementation or commit.
+
+## 2026-12-01 — Active-session counting agreed
+
+- Recorded D04.2: distinct sessions active through browser views/clicks inside the selected period, non-additive hourly/daily buckets, range-local résumé-click visits, and event-only counts for missing session IDs.
+- Aligned privacy/retention verification and advanced the checklist to D04.3 clicks/PDF requests. Documentation only; `git diff --check` passed. No implementation or commit.
