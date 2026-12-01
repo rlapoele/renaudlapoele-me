@@ -51,6 +51,10 @@ Run commands from the repository root.
 
 Do not edit `dist`, `node_modules`, or generated Astro output.
 
+## Statistics And Tracking Sub-project
+
+For statistics, analytics, or visitor-tracking work, start with [project-docs/statistics/README.md](project-docs/statistics/README.md) and resume from [the decision checklist](project-docs/statistics/decisions.md). Keep sub-project decisions and progress in that directory, following its architecture and privacy assessment. Proposed work is not authorization to implement or deploy. Keep `docs/` ignored; it contains private material.
+
 ## Imports
 
 Prefer the configured path aliases from `tsconfig.json`:

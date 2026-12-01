@@ -355,3 +355,8 @@ Concise history of meaningful agent-made changes.
 
 - Added `project-docs/statistics/decisions.md` with completed decisions, an ordered open-question queue, and D01 report detail as the current discussion point; linked it from the README and blueprint.
 - Preserved the distinction between proposals, accepted choices and pending privacy/implementation evidence. Documentation only; `git diff --check` passed. No implementation or commit.
+
+## 2026-12-01 — Statistics agent entry point
+
+- Added a concise root `AGENTS.md` pointer to the statistics README and decision checklist, preserving the private `docs/` boundary.
+- Documentation only; reviewed the diff and ran `git diff --check`. No commit.
