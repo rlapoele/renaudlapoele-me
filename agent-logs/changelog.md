@@ -370,3 +370,9 @@ Concise history of meaningful agent-made changes.
 
 - Recorded configurable 14 rolling months of reportable history, preserving daily/hourly breakdowns and date-range reports, in the blueprint, assessment and checklist.
 - Advanced to D03 self-traffic exclusion; retained explicit D10 raw-event/session-link and D11 log/backup retention follow-ups. Documentation only; `git diff --check` passed. No commit.
+
+## 2026-12-01 — Private analytics service topology adopted
+
+- Updated the statistics blueprint and Mermaid diagram: website hosts login/statistics UI and explicit forwarding routes; private analytics owns authentication, ingestion, reporting and SQLite. No public analytics domain or TCP proxy.
+- Recorded A01 in the checklist, aligned README/privacy verification, and kept D03 as current. Added authorization, cookie/callback, proxy-boundary and failure-isolation requirements; auth library/method details remain open.
+- Documentation only; reviewed consistency and ran `git diff --check`. No implementation, infrastructure change or commit.

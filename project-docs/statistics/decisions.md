@@ -22,9 +22,13 @@ Use this file as the discussion index. Ask one consequential question at a time,
 | Session mechanism | Agreed | Browser UUID in sessionStorage; internal counting, no per-session browsing-history interface. |
 | Session expiry | Agreed | Configurable defaults: 30 minutes without recorded activity and 24 hours absolute; rotate at next event when either is reached. |
 | Campaign tracking | Excluded | No UTM/campaign parameters; referring hostnames remain in scope. |
-| Infrastructure direction | Blueprint proposal | Separate Node analytics service, SQLite on its persistent Railway volume; implementation/runtime/framework/auth details still need agreement. Normal restarts should not erase persisted statistics. |
+| Service topology | Agreed (A01) | Website is sole public entry point with login/statistics UI and explicit auth/report forwarding. Private analytics owns auth backend, ingestion, reporting and SQLite on its own volume; no public domain/TCP proxy. Framework and auth-method details remain open. |
 
 See [architecture](architecture.md) for accepted behavior and [privacy assessment](privacy-assessment.md) for evidence and unresolved exemption criteria.
+
+## A01 — architecture revision agreed
+
+On 1 December 2026 the owner adopted website-hosted login and statistics pages with a private-only analytics service. This supersedes direct public access to analytics. Keep auth/session storage with SQLite in analytics; expose only defined website forwarding routes. Enforce service authentication and administrator authorization, verify public-origin cookie/callback handling, and preserve portfolio/contact availability during analytics failures. This decision resolves service placement, not the Better Auth/magic-link choice. D03 remains the current product question.
 
 ## Ordered discussion queue
 
@@ -40,9 +44,9 @@ These are discussion topics, not implementation tasks. Subquestions within a top
 | D06 | Open | What exact fields should each event carry? | Allowlist, browser/server event split, time-zone availability, contact-event linkage decision. |
 | D07 | Open | Does the complete reporting design support the consent exemption? | Document filter/small-count analysis, any required changes, and narrowly scoped external clarification if needed. No automatic exemption claim. |
 | D08 | Open | How will visitors be informed and able to object? | Bilingual notice and durable opt-out behavior, or consent flow if required by the assessment. |
-| D09 | Open | Which administrator login and session policy should we use? | Decide Better Auth/magic-link proposal, account provisioning, admin hostname and session limits. |
-| D10 | Open | Which analytics framework and repository layout? | Verify runtime/SQLite/auth compatibility; service boundaries, shared contracts, migrations, and raw-event/session-link retention that preserves D02 reports. |
-| D11 | Open | Which hosting, logging, backup and cost settings? | Read-only verification of Railway constraints, processor/transfer arrangements, log retention, restore policy and cost; no provisioning. |
+| D09 | Open | Which administrator login and session policy should we use? | Decide Better Auth/magic-link proposal, account provisioning, session limits, website callback URLs, cookie/origin rules and private auth forwarding. |
+| D10 | Open | Which analytics framework and repository layout? | Verify runtime/SQLite/auth compatibility; implementation of the agreed A01 boundaries, shared contracts, migrations, and raw-event/session-link retention that preserves D02 reports. |
+| D11 | Open | Which hosting, logging, backup and cost settings? | Read-only verification of Railway constraints, processor/transfer arrangements, log retention, restore policy and cost; verify private-only analytics exposure and website routing; no provisioning. |
 | D12 | Open | Is the design ready for implementation? | Reconcile docs, resolve material privacy gaps, prepare bounded implementation plan and seek implementation instruction. |
 
 D07 is a design-stage conclusion; hosting evidence from D11 and implementation verification remain necessary before launch. Reopen earlier items if later evidence changes their assumptions. No fabricated certainty is needed to move between discussion topics: explicitly carry unresolved evidence forward.

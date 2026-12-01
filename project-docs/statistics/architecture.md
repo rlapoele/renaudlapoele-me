@@ -1,12 +1,12 @@
 # Website statistics architecture
 
-Status: proposed implementation blueprint, based on the architecture discussed on 1 December 2026. Saving this document does not enable tracking or authorize deployment. Keep it updated as implementation decisions are agreed.
+Status: agreed service topology with implementation details still proposed, updated on 1 December 2026. Saving this document does not enable tracking or authorize deployment. Keep it updated as implementation decisions are agreed.
 
 ## Purpose and initial scope
 
 Provide a private view of website traffic and interactions, using counts and tables rather than charts. Start with page views by language, referring hostnames, PDF link clicks, project/demo/source link clicks, and successful contact submissions. The reporting scope and date filters below were agreed on 1 December 2026; collection mechanisms and privacy requirements remain to be settled.
 
-Use a separate Node.js analytics service in the same Railway project as the existing Astro website, with SQLite on a persistent volume. Keep both applications in the same repository initially. Better Auth with administrator-only magic-link login is the proposed authentication approach; confirm this choice before implementation.
+Use a separate Node.js analytics service in the same Railway project as the existing Astro website, with SQLite on a persistent volume. Keep both applications in the same repository initially. The existing website is the sole public entry point and hosts login/statistics pages; analytics is private and owns the authentication backend, reporting, ingestion and storage. Better Auth with administrator-only magic-link login is the proposed authentication approach; confirm this choice before implementation.
 
 ## Agreed reporting scope — 1 December 2026
 
@@ -36,7 +36,7 @@ Agreed on 1 December 2026:
 
 Quiet reading can cross the inactivity threshold. Tab duplication and browser restoration mean tab-based sessions remain approximate. Storage-unavailable behavior, clock handling, cross-midnight reporting, and deduplication still need specification. Configuration changes affect visit counts and must be documented and reviewed against the privacy assessment before enabling them; changing a duration does not establish an exemption. Browser expiry is separate from deletion of stored events/session linkage.
 
-Browser events miss clients that do not execute tracking, and automation can execute JavaScript. Unclassified requests must not be labeled human. Résumé clicks indicate intent; PDF requests do not prove a file was saved or read. Do not add clicks and requests together as a download total. Exact handling of failed, cached, HEAD, and partial requests must be specified before implementation. Server request instrumentation is additional scope beyond the original browser/contact-only integration; the diagram below is not yet a complete collection design for it.
+Browser events miss clients that do not execute tracking, and automation can execute JavaScript. Unclassified requests must not be labeled human. Résumé clicks indicate intent; PDF requests do not prove a file was saved or read. Do not add clicks and requests together as a download total. Exact handling of failed, cached, HEAD, and partial requests must be specified before implementation. Server request instrumentation is shown conceptually below; its precise collection design remains open.
 
 ### Event time and visitor time zone
 
@@ -58,66 +58,84 @@ The proposed SQLite database must reside on the analytics service's persistent R
 
 Verified against [Railway volumes documentation](https://docs.railway.com/volumes) and [deployment storage documentation](https://docs.railway.com/deployments/reference) on 1 December 2026. No volume or service has been provisioned as part of this decision.
 
+## Agreed service topology — 1 December 2026
+
+This replaces the earlier proposal to expose login and statistics pages directly from analytics.
+
+- **Website:** public portfolio, login UI, protected statistics UI, and explicit same-origin authentication/reporting routes. Website server code forwards only defined operations to analytics.
+- **Analytics:** private Node service in the same Railway project/environment. No public domain or TCP proxy. Owns authentication backend/session verification, ingestion, reporting, aggregation, retention and SQLite storage.
+- **Storage:** the persistent volume is attached only to analytics. Website code never opens its SQLite files; no shared filesystem or second auth database is introduced.
+- **Authentication:** the browser uses the website's public origin for login, callbacks and cookies. The website forwards the necessary authentication requests privately. Better Auth and administrator-only magic links through Resend remain proposals; exact integration must be verified before implementation.
+
+Private networking supports internal service communication; public exposure is configured separately. Verify the actual absence of public routes/proxies before launch. Reference: [Railway private networking](https://docs.railway.com/networking/private-networking).
+
 ## Architecture diagram
 
 ```mermaid
 flowchart TB
     Visitor["Website visitor"]
-    Admin["You · Administrator"]
-
-    subgraph Railway["Railway project"]
-        subgraph Website["Existing website service · Astro / Node.js"]
-            Pages["Public pages<br/>data-track attributes"]
-            Client["Browser tracking module<br/>typed track() function"]
-            Proxy["POST /api/track<br/>Validate browser events · Rate limit"]
-            Contact["Existing contact endpoint"]
-            Sender["Server event client<br/>Authenticated requests · Short timeout"]
-
-            Pages --> Client
+    Admin["Administrator browser"]
+    subgraph Railway["Railway project / environment"]
+        subgraph Website["Existing website · Sole public entry point"]
+            Pages["Public pages / browser tracking"]
+            Proxy["Same-origin tracking endpoint<br/>Validate browser events"]
+            Contact["Contact endpoint"]
+            Requests["Public page / PDF request instrumentation<br/>Counting rules pending"]
+            Sender["Server event client<br/>Service credential · Short timeout"]
+            LoginUI["Login page"]
+            AuthRoutes["Explicit auth routes / callbacks<br/>Cookie and redirect handling"]
+            Dashboard["Protected statistics pages<br/>Counts / tables / filters"]
+            ReportRoutes["Explicit reporting routes<br/>Require valid administrator session"]
+            Pages --> Proxy
             Proxy --> Sender
-            Contact -->|"After email provider acceptance:<br/>contact_sent"| Sender
+            Contact -->|"After provider acceptance"| Sender
+            Requests --> Sender
+            LoginUI --> AuthRoutes
+            Dashboard --> ReportRoutes
         end
-
-        subgraph Analytics["New analytics service · Node.js"]
-            Ingest["Internal event endpoint<br/>Verify service credential<br/>Validate event type and payload"]
-            Store["Event storage and queries"]
-            Login["Better Auth<br/>Magic-link login · Admin account only"]
-            Guard["Server-side access checks<br/>Valid session + permitted administrator"]
-            Dashboard["Statistics page<br/>Date filters · Counts · Tables"]
-            Data["Protected statistics queries"]
-
+        subgraph Analytics["Private analytics service · No public domain / TCP proxy"]
+            Ingest["Ingestion<br/>Verify service credential and event contract"]
+            AuthBackend["Authentication backend<br/>Admin-only login / session verification"]
+            Reports["Reporting API<br/>Verify service credential and admin session"]
+            Store["Storage / aggregation / retention"]
             Ingest --> Store
-            Login --> Guard
-            Guard --> Dashboard
-            Dashboard --> Data
-            Data --> Store
+            Reports -->|"Validate administrator session"| AuthBackend
+            Reports --> Store
         end
-
-        subgraph Volume["Persistent volume · Analytics service only"]
-            Events[("SQLite<br/>Analytics events")]
-            Auth[("SQLite<br/>Users · Sessions · Verification tokens")]
+        subgraph Volume["Persistent volume · Analytics only"]
+            Events[("SQLite · Analytics data")]
+            AuthDB[("SQLite · Authentication data")]
         end
-
-        Sender -->|"Railway private network<br/>Server-held credential"| Ingest
+        Sender -->|"Private network"| Ingest
+        AuthRoutes -->|"Private network / service authentication"| AuthBackend
+        ReportRoutes -->|"Private network / service credential + session"| Reports
         Store --> Events
-        Login --> Auth
+        AuthBackend --> AuthDB
     end
-
-    Resend["Resend"]
-    Inbox["Your email inbox"]
-
     Visitor -->|"HTTPS"| Pages
-    Client -->|"Same-origin request"| Proxy
-    Admin -->|"HTTPS · Admin hostname"| Login
-    Admin -->|"Authenticated request"| Guard
-    Login -->|"Send login link"| Resend
+    Admin -->|"HTTPS"| LoginUI
+    Admin -->|"HTTPS"| Dashboard
+    Admin -->|"Same-origin requests"| ReportRoutes
+    Resend["Resend"]
+    Inbox["Administrator inbox"]
+    AuthBackend -->|"Send magic link if selected"| Resend
     Resend --> Inbox
-    Inbox -->|"Open expiring login link"| Login
+    Inbox -->|"Link opens website public callback"| AuthRoutes
 ```
 
-The browser tracking module runs in the visitor's browser; its placement inside the website box indicates which service delivers it. The two SQLite boxes describe separate responsibilities, not a requirement for separate database files.
+Arrows indicate request flow, not unrestricted proxy access. Responses, including session cookies and authorized report data, return through the website. Protected page rendering also validates the administrator session through the private backend before returning sensitive content. Browser scripts never call private Railway hostnames directly.
 
-The contact event means that the email provider accepted the send request successfully. It does not prove delivery to an inbox.
+The SQLite boxes describe separate responsibilities, not a requirement for separate files. The contact event means provider acceptance, not confirmed inbox delivery. Request instrumentation is conceptual until counting rules and deployment behavior are verified.
+
+### Forwarding and authorization contract
+
+- Expose an allowlist of routes, methods and operations, not a general-purpose proxy or caller-supplied upstream URL.
+- The website must gate every statistics page and reporting route using backend-validated session and administrator identity. Analytics independently checks the session/administrator for report queries; a service credential alone must not grant a browser access to reports.
+- Authenticate website-to-analytics requests using server-held credentials, including ingestion. Private networking complements authorization rather than replacing it.
+- Login and callback routes necessarily accept unauthenticated browsers, but the backend restricts account access to the permitted administrator. Do not require an existing administrator session to start login.
+- Define public origin, callback URLs, trusted origins, cookie scope/flags, Set-Cookie forwarding, redirects and CSRF/origin handling explicitly. Forward only required headers; do not blindly trust client-supplied forwarding or identity headers. Verify the chosen auth library supports this arrangement.
+- Auth cookies/tokens must not be logged or included in analytics events. Auth and reporting responses must not be cached publicly.
+- Bound private requests. Auth/report failures deny access or show an unavailable state; tracking failures must not break navigation or contact delivery. The website must start and serve the public portfolio even when analytics is unavailable.
 
 ## Components to build
 
@@ -126,8 +144,8 @@ The contact event means that the email provider accepted the send request succes
 | Shared contract | Typed event names, constrained payloads, runtime validation, and browser/server event distinctions |
 | Website integration | Declarative `data-track` listener, typed `track()` function, forwarding endpoint, and server event client |
 | Analytics service | Authenticated ingestion, SQLite schema, reporting queries, and retention cleanup |
-| Administration | Better Auth integration, account provisioning, administrator checks, and counts/tables interface |
-| Railway setup | Separate service deployment, persistent volume, private connection, admin hostname, secrets, and backups |
+| Administration | Website login/statistics UI and explicit auth/report forwarding; private authentication backend, provisioning, session checks and reporting authorization |
+| Railway setup | Separate service deployment, persistent volume, private-only analytics networking, website public auth URLs, secrets, and backups |
 
 ## Integration principles
 
@@ -140,7 +158,7 @@ The contact event means that the email provider accepted the send request succes
 
 - Protect every statistics page and data endpoint with session validation and an explicit administrator identity check. Do not prerender private statistics or cache private responses publicly.
 - Provision the administrator account and disable public sign-up. If magic links are chosen, restrict them to the permitted account and reuse Resend for sending.
-- Authenticate ingestion using a server-held credential. Private networking alone is not authorization. If the admin and ingestion routes share a public listener, ingestion must still reject unauthenticated requests.
+- Authenticate ingestion using a server-held credential. Private networking alone is not authorization. Do not expose an analytics public listener through a domain or TCP proxy; ingestion still rejects unauthenticated service requests.
 - Validate browser events at the website endpoint and all forwarded events at ingestion. Public browser requests must not be able to create server-only events such as `contact_sent`.
 - Apply request size and rate limits. Do not collect contact-form content or arbitrary URL/query-string payloads.
 - Tracking must not block navigation or turn a successful contact request into a failure. Use bounded requests; occasional event loss is acceptable initially, without a delivery queue.
@@ -158,7 +176,7 @@ The [decision checklist](decisions.md) is the discussion order and resume point.
 - Exact event schema and report definitions, including page-view counting and source attribution.
 - Privacy/consent approach, raw-event/session-link retention and cleanup details, self-traffic exclusion, and practical bot filtering. Reportable history defaults to 14 rolling months, configurable.
 - Session counting edge cases, configuration interface and bounds, and storage-unavailable behavior; mechanism and default durations are agreed. Unique-visitor estimates remain outside the initial scope.
-- Final login method, administrator provisioning, session policy, and admin hostname.
+- Final login method, administrator provisioning, session policy, website login/callback paths, and cookie/origin configuration.
 - Analytics framework, directory structure, deployment commands, database layout, and migrations.
 - Backup/restore procedure and additional Railway cost; reporting time zone is Europe/Paris.
 
@@ -169,5 +187,5 @@ Section visibility tracking is deferred. If added, define a visibility threshold
 1. Agree on the remaining data, privacy, authentication, and hosting decisions.
 2. Implement and test the event contract, SQLite storage, and authenticated ingestion locally.
 3. Add the website integration and verify that failures leave normal website behavior intact.
-4. Add administrator authentication and the counts/tables interface; test access restrictions.
+4. Add the private authentication backend, website auth/report forwarding and counts/tables UI; test session restrictions, cookies/redirects and failure isolation.
 5. Validate both applications and prepare the Railway configuration for review before deployment.
