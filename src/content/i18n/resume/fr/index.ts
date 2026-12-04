@@ -16,17 +16,17 @@ export const resumeFR: ResumeType = {
 
   content: {
     pageMetadata: {
-      title: "Renaud Lapoële | Ingénieur Front-End senior",
-      description: "Ingénieur Front-End senior en France, avec plus de 25 ans d’expérience en développement web, UX et livraison produit. React, TypeScript, accessibilité et développement assisté par IA.",
+      title: "Renaud Lapoële | Ingénieur logiciel senior",
+      description: "Ingénieur logiciel senior en France, avec plus de 25 ans d’expérience. Applications web, front-end, API et backend, avec une attention portée à l’UX, à l’accessibilité et au produit.",
       openGraph: {
         type: "website",
-        title: "Renaud Lapoële | Ingénieur Front-End senior",
-        description: "Ingénieur Front-End senior en France, avec plus de 25 ans d’expérience en développement web, UX et livraison produit. React, TypeScript, accessibilité et développement assisté par IA.",
+        title: "Renaud Lapoële | Ingénieur logiciel senior",
+        description: "Ingénieur logiciel senior en France, avec plus de 25 ans d’expérience. Applications web, front-end, API et backend, avec une attention portée à l’UX, à l’accessibilité et au produit.",
         url: "https://renaudlapoele.me/fr",
         image: {
           url: "https://renaudlapoele.me/images/og/og-image-renaud-lapoele-fr.jpg",
           secureUrl: "https://renaudlapoele.me/images/og/og-image-renaud-lapoele-fr.jpg",
-          alt: "Renaud Lapoële | Ingénieur Front-End senior",
+          alt: "Renaud Lapoële — Ingénieur logiciel senior, Applications web & Produit. Front-end, API, backend, UX et accessibilité.",
           width: "1200",
           height: "630",
           type: "image/jpeg",
@@ -39,7 +39,7 @@ export const resumeFR: ResumeType = {
         "@type": "ProfilePage",
         "@id": "https://renaudlapoele.me/fr#profilepage",
         "url": "https://renaudlapoele.me/fr",
-        "name": "Renaud Lapoële | Ingénieur Front-End senior",
+        "name": "Renaud Lapoële | Ingénieur logiciel senior",
         "inLanguage": "fr-FR",
         "mainEntity": {
           "@type": "Person",
@@ -47,8 +47,8 @@ export const resumeFR: ResumeType = {
           "name": "Renaud Lapoële",
           "url": "https://renaudlapoele.me",
           "image": "https://renaudlapoele.me/images/hero/renaud-hero-desktop.jpg",
-          "jobTitle": "Ingénieur Front-End senior",
-          "description": "Ingénieur Front-End senior en France, avec plus de 25 ans d’expérience en développement web, UX et livraison produit. React, TypeScript, accessibilité et développement assisté par IA.",
+          "jobTitle": "Ingénieur logiciel senior - Applications web & Produit",
+          "description": "Ingénieur logiciel senior en France, avec plus de 25 ans d’expérience. Applications web, front-end, API et backend, avec une attention portée à l’UX, à l’accessibilité et au produit.",
           "address": {
             "@type": "PostalAddress",
             "addressCountry": "FR"
@@ -73,7 +73,12 @@ export const resumeFR: ResumeType = {
             "WCAG",
             "Design Systems",
             "Développement assisté par IA",
-            "Codex"
+            "Codex",
+            "Développement backend",
+            "API web",
+            "Vue.js",
+            "Modélisation de données",
+            "Wireframing"
           ],
           "sameAs": [
             "https://www.linkedin.com/in/renaud-lapo%C3%ABle-167106/",
@@ -83,10 +88,10 @@ export const resumeFR: ResumeType = {
       }
     },
     hero: {
-      title: "Ingénieur Front-End senior",
-      tagline: "React & TypeScript · Produit, UX & Accessibilité",
+      title: "Ingénieur logiciel senior - Applications web & Produit",
+      tagline: "Applications web · Front-end, API & backend · UX & accessibilité",
       summary:
-        "Je développe des applications web claires et accessibles avec React et TypeScript, en associant expertise front-end, UX, responsabilité produit et expérience des API et de la livraison. J’utilise Codex du cadrage au déploiement, avec une revue attentive des réalisations et en gardant la responsabilité du résultat.",
+        "Je développe des applications web claires et accessibles, du besoin utilisateur au déploiement. J’associe une solide expertise front-end avec React et TypeScript à une expérience du développement backend, des API, de l’UX et de la livraison produit. J’utilise Codex du cadrage au déploiement, avec une revue attentive des réalisations et en gardant la responsabilité du résultat.",
       meta: [
         {type: "Basé en", value: "France"}, // "🇫🇷 France"
         {type: "Type de travail", value: "Télétravail ou Hybride"}, // "💻 Télétravail ou Hybride"
@@ -94,7 +99,7 @@ export const resumeFR: ResumeType = {
       ],
       focus: ["Ingénierie Front-End", "Produit", "UX/UI", "Architecture par Composants", "JavaScript", "TypeScript", "React", "SolidJS", "Vue", "Astro", "Design Systems", "Développement assisté par IA"],
       portraitImageAlt: "Portrait de Renaud Lapoële",
-      resumePdfFileUrl: "/pdf/rlapoele_resume_fr_10-Nov-2026.pdf",
+      resumePdfFileUrl: "/pdf/rlapoele_resume_web_product_fr_30-Nov-2026.pdf",
       availability: {
         availableFromText: "",
         availabilityPeriodText: 'Ouvert aux opportunités',
@@ -103,7 +108,7 @@ export const resumeFR: ResumeType = {
     },
     careerOverview: {
       snapshot: {
-        title: "Un profil d’ingénieur avec une forte sensibilité produit et design",
+        title: "Développement web, produit et expérience utilisateur",
         items: [
           {
             label: "25+ ans d’expérience",
@@ -116,14 +121,14 @@ export const resumeFR: ResumeType = {
               "Expérience long terme sur des plateformes à grande échelle",
           },
           {
-            label: "Tech Lead & Product Owner",
+            label: "Collaboration technique",
             description:
-              "Capacité à faire le lien entre delivery, produit et alignement des équipes",
+              "Revues de code, accompagnement des développeurs et priorisation produit",
           },
           {
-            label: "JS/TS · React · UX/UI",
+            label: "React · TypeScript · API",
             description:
-              "Expertise front-end moderne avec une forte attention portée à l’expérience utilisateur",
+              "Expertise front-end et expérience en backend et UX",
           },
         ],
       },
@@ -253,9 +258,11 @@ export const resumeFR: ResumeType = {
               "JavaScript",
               "TypeScript",
               "React",
+              "Astro",
+              "Vue.js",
               "HTML",
               "CSS",
-              "Interfaces réactives",
+              "Interfaces responsive",
             ],
           },
           {
@@ -266,24 +273,29 @@ export const resumeFR: ResumeType = {
               "Analyse des besoins",
               "Architecture de l’information",
               "Spécification logicielle",
+              "Wireframing",
               "Prototypage",
               "Collaboration au design",
               "Accessibilité"
             ],
           },
           {
-            name: "Ingénierie",
+            name: "Backend & Architecture",
             items: [
-              "Architecture",
-              "Conception de systèmes",
-              "APIs",
-              "Responsabilité technique",
-              "Développement assisté par l'IA",
+              "Architecture applicative",
+              "Modélisation de données",
+              "API web",
               "Node.js",
-              "NestJS",
+            ],
+          },
+          {
+            name: "Développement & Qualité",
+            items: [
+              "Revue de code",
               "Tests automatisés",
               "Tests manuels dans le navigateur",
-              "Consignes réutilisables pour les agents IA",
+              "Développement assisté par IA",
+              "Workflows réutilisables pour les agents IA",
             ],
           },
         ],
@@ -320,7 +332,7 @@ export const resumeFR: ResumeType = {
             keyFocus: null,
             skillGroups: [
               {
-                name: "Ingénierie Front-End",
+                name: "Développement web",
                 skills: [
                   "Développement Front-End",
                   "Architecture par Composants",
@@ -329,7 +341,6 @@ export const resumeFR: ResumeType = {
                   "Astro",
                   "Tailwind CSS",
                   "Node.js",
-                  "NestJS",
                   "Tests automatis\u00e9s",
                   "SolidJS"
                 ]
@@ -358,7 +369,7 @@ export const resumeFR: ResumeType = {
           },
           {
             "company": "Cisco Systems",
-            "role": "Senior Front-End Engineer / Tech Lead / Product Owner",
+            "role": "Ingénieur Front-End senior / Tech Lead / Product Owner",
             "location": "France",
             "startDate": {
               "label": "Juillet 2019",
@@ -371,14 +382,15 @@ export const resumeFR: ResumeType = {
               "month": 5
             },
             "duration": null,
-            "summary": "Rôle senior de contributeur individuel associant développement front-end, collaboration UX et responsabilité produit sur les plateformes partenaires mondiales de Cisco.",
+            "summary": "Développement d’interfaces React et d’API Java, associé à la collaboration UX, à l’accompagnement technique et à la responsabilité produit sur des plateformes partenaires mondiales de Cisco.",
             "responsibilities": [
-              "Collaboration avec les designers sur la refonte UX et pilotage du développement front-end de deux plateformes mondiales de recherche de partenaires, pour faciliter la découverte des expertises Cisco pertinentes.",
-              "Définition de l’architecture UI et des pratiques front-end avec React, JavaScript, HTML, CSS et Tailwind CSS.",
-              "Responsabilité du backlog, des epics, des user stories, des priorités et de l’alignement des parties prenantes en tant que Tech Lead et Product Owner, tout en continuant à développer.",
-              "Conception et réalisation d’API web évolutives pour la gestion des programmes d’incitation partenaires.",
-              "Responsabilité produit d’une solution de gestion directe des contrats partenaires dans le cadre d’une migration du portefeuille applicatif vers Salesforce.",
-              "Accompagnement d’une Product Owner junior sur le backlog, la priorisation, les user stories et la communication avec les parties prenantes."
+              "Pilotage du développement front-end de deux plateformes mondiales de recherche de partenaires, en collaboration avec les designers pour la refonte UX ; accompagnement technique d’une équipe de 5 à 6 personnes : développeurs front-end, backend et QA.",
+              "Définition de l’architecture UI et des pratiques de développement ; réalisation de fonctionnalités React et d’API Java, avec tests Jest et JUnit.",
+              "Revues de Pull Requests et accompagnement des développeurs sur la conception des composants, la lisibilité du code, la gestion de l’état et les bases de données, avec du pair programming à distance selon les besoins.",
+              "Gestion du backlog et des priorités, animation des échanges techniques et des estimations de user stories, et coordination avec les parties prenantes, tout en continuant à développer.",
+              "Conception et réalisation d’API web pour la gestion des programmes d’incitation partenaires.",
+              "Responsabilité produit d’une solution de gestion des contrats juridiques de partenaires dans le cadre d’une migration du portefeuille applicatif vers Salesforce.",
+              "Accompagnement d’un Product Owner junior sur le backlog, la priorisation, les user stories et la communication avec les parties prenantes."
             ],
             "keyFocus": null,
             "skillGroups": [
@@ -387,17 +399,21 @@ export const resumeFR: ResumeType = {
                 "skills": [
                   "Développement Front-End",
                   "Architecture par Composants",
-                  "React.js",
+                  "React",
                   "JavaScript",
-                  "TypeScript"
+                  "HTML",
+                  "CSS",
+                  "Tailwind CSS"
                 ]
               },
               {
                 "name": "Back-End & Données",
                 "skills": [
-                  "ElasticSearch",
+                  "Java / Spring Boot",
+                  "API web",
+                  "Elasticsearch",
                   "Solr",
-                  "Kibana",
+                  "Kibana"
                 ]
               },
 
@@ -426,7 +442,7 @@ export const resumeFR: ResumeType = {
           },
           {
             "company": "Cisco Systems",
-            "role": "UX Lead / Front-End Engineer",
+            "role": "UX Lead / Ingénieur Front-End",
             "location": "France",
             "startDate": {
               "label": "Août 2016",
@@ -443,9 +459,9 @@ export const resumeFR: ResumeType = {
             "responsibilities": [
               "Promotion des pratiques UI et UX au sein des équipes afin d’ancrer une approche centrée utilisateur et d’améliorer l’expérience globale des produits.",
               "Conception et refonte d’expériences utilisateur à l’aide de wireframes, maquettes, prototypes et parcours utilisateurs.",
-              "Développement d’interfaces utilisateur complexes avec AngularJS / Angular en s’appuyant sur des approches pilotées par le prototypage.",
+              "Développement d’interfaces utilisateur complexes avec AngularJS en s’appuyant sur des approches pilotées par le prototypage.",
               "Contribution en tant qu’ingénieur Front-End à un tableau de bord de business intelligence, conciliant densité d’information et facilité d’utilisation.",
-              "Réalisation rapide de prototypes Front-End avec Vue.js pour valider des idées et soutenir des initiatives MVP.",
+              "Développement d’interfaces Vue.js, notamment pour une application de documentation d’API, et création de prototypes pour tester des concepts et éclairer les décisions de MVP.",
               "Collaboration étroite avec les Product Owners, analystes et développeurs dans des environnements Lean et Agile."
             ],
             "keyFocus": "Développement Front-End orienté UX, prototypage et collaboration transverse.",
@@ -481,7 +497,7 @@ export const resumeFR: ResumeType = {
           },
           {
             "company": "Cisco Systems",
-            "role": "IT Analyst / Technical Lead",
+            "role": "Analyste IT / Tech Lead",
             "location": "France",
             "startDate": {
               "label": "Mars 2008",
@@ -537,7 +553,7 @@ export const resumeFR: ResumeType = {
           },
           {
             "company": "Cisco Systems",
-            "role": "Software Engineer",
+            "role": "Ingénieur logiciel",
             "location": "San Jose, Californie, États-Unis",
             "startDate": {
               "label": "Février 2007",
@@ -588,7 +604,7 @@ export const resumeFR: ResumeType = {
           },
           {
             "company": "Cisco Systems",
-            "role": "Software Engineer",
+            "role": "Ingénieur logiciel",
             "location": "France",
             "startDate": {
               "label": "Mars 1998",
@@ -603,7 +619,7 @@ export const resumeFR: ResumeType = {
             "duration": null,
             "summary": null,
             "responsibilities": [
-              "Conception, développement et support d’applications web pour les équipes logistique, marketing, e-learning, finance et partenaires de la région EMEA.",
+              "Conception, développement et support d’applications web full-stack pour les équipes logistique, marketing, e-learning, finance et partenaires de la région EMEA.",
               "Intervention sur les couches Front-End et Back-End avec Java, JavaScript, HTML, CSS et les technologies Oracle."
             ],
             "keyFocus": null,
@@ -621,6 +637,7 @@ export const resumeFR: ResumeType = {
                 "name": "Back-End & Données",
                 "skills": [
                   "Développement Back-End",
+                  "Modélisation de données",
                   "SQL",
                   "PL/SQL",
                   "Java",

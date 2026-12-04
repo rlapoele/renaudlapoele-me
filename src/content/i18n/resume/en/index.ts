@@ -16,17 +16,17 @@ export const resumeEN : ResumeType = {
 
   content: {
     pageMetadata: {
-      title: "Renaud Lapoële | Senior Front-End Engineer",
-      description: "Senior Front-End Engineer in France with 25+ years of experience across web engineering, UX and product delivery. React, TypeScript, accessibility and AI-assisted development.",
+      title: "Renaud Lapoële | Senior Software Engineer",
+      description: "Senior Software Engineer in France with 25+ years of experience. Web applications, front-end, APIs and backend, with a focus on UX, accessibility and product delivery.",
       openGraph: {
         type: "website",
-        title: "Renaud Lapoële | Senior Front-End Engineer",
-        description: "Senior Front-End Engineer in France with 25+ years of experience across web engineering, UX and product delivery. React, TypeScript, accessibility and AI-assisted development.",
+        title: "Renaud Lapoële | Senior Software Engineer",
+        description: "Senior Software Engineer in France with 25+ years of experience. Web applications, front-end, APIs and backend, with a focus on UX, accessibility and product delivery.",
         url: "https://renaudlapoele.me/en",
         image: {
           url: "https://renaudlapoele.me/images/og/og-image-renaud-lapoele-en.jpg",
           secureUrl: "https://renaudlapoele.me/images/og/og-image-renaud-lapoele-en.jpg",
-          alt: "Renaud Lapoële | Senior Front-End Engineer",
+          alt: "Renaud Lapoële — Senior Software Engineer, Web Applications & Product. Front-end, APIs, backend, UX and accessibility.",
           width: "1200",
           height: "630",
           type: "image/jpeg",
@@ -39,7 +39,7 @@ export const resumeEN : ResumeType = {
         "@type": "ProfilePage",
         "@id": "https://renaudlapoele.me/en#profilepage",
         "url": "https://renaudlapoele.me/en",
-        "name": "Renaud Lapoële | Senior Front-End Engineer",
+        "name": "Renaud Lapoële | Senior Software Engineer",
         "inLanguage": "en-GB",
         "mainEntity": {
           "@type": "Person",
@@ -47,8 +47,8 @@ export const resumeEN : ResumeType = {
           "name": "Renaud Lapoële",
           "url": "https://renaudlapoele.me",
           "image": "https://renaudlapoele.me/images/hero/renaud-hero-desktop.jpg",
-          "jobTitle": "Senior Front-End Engineer",
-          "description": "Senior Front-End Engineer in France with 25+ years of experience across web engineering, UX and product delivery. React, TypeScript, accessibility and AI-assisted development.",
+          "jobTitle": "Senior Software Engineer - Web Applications & Product",
+          "description": "Senior Software Engineer in France with 25+ years of experience. Web applications, front-end, APIs and backend, with a focus on UX, accessibility and product delivery.",
           "address": {
             "@type": "PostalAddress",
             "addressCountry": "FR"
@@ -73,7 +73,12 @@ export const resumeEN : ResumeType = {
             "WCAG",
             "Design Systems",
             "AI-Assisted Development",
-            "Codex"
+            "Codex",
+            "Backend Development",
+            "Web APIs",
+            "Vue.js",
+            "Data Modeling",
+            "Wireframing"
           ],
           "sameAs": [
             "https://www.linkedin.com/in/renaud-lapo%C3%ABle-167106/",
@@ -83,10 +88,10 @@ export const resumeEN : ResumeType = {
       }
     },
     hero: {
-      title: "Senior Front-End Engineer",
-      tagline: "React & TypeScript · Product, UX & Accessibility",
+      title: "Senior Software Engineer - Web Applications & Product",
+      tagline: "Web applications · Front-end, APIs & backend · UX & accessibility",
       summary:
-        "I build clear, accessible web applications with React and TypeScript, combining front-end expertise with UX, product ownership, and experience across APIs and delivery. I use Codex throughout discovery, design, implementation, testing, and deployment, with hands-on review and responsibility for the result.",
+        "I build clear, accessible web applications, from user needs through implementation and deployment. I combine strong front-end expertise in React and TypeScript with experience in backend development, APIs, UX, and product delivery. I use Codex throughout discovery, design, implementation, testing, and deployment, with hands-on review and responsibility for the result.",
       meta: [
         { type: "Location", value: "France"},
         { type: "Work type", value:"Remote or Hybrid"},
@@ -94,7 +99,7 @@ export const resumeEN : ResumeType = {
       ],
       focus: ["Front-End Engineering", "Product Engineering", "UX/UI", "Component Architecture", "JavaScript", "TypeScript", "React", "SolidJS", "Vue", "Astro", "Design Systems", "AI-Assisted Development"],
       portraitImageAlt: "Portrait of Renaud Lapoële",
-      resumePdfFileUrl: "/pdf/rlapoele_resume_en_10-Nov-2026.pdf",
+      resumePdfFileUrl: "/pdf/rlapoele_resume_web_product_en_30-Nov-2026.pdf",
       availability: {
         availableFromText: "",
         availabilityPeriodText: 'Open to opportunities',
@@ -103,7 +108,7 @@ export const resumeEN : ResumeType = {
     },
     careerOverview: {
       snapshot: {
-        title: "Design-minded engineering leadership",
+        title: "Web engineering, product and user experience",
         items: [
           {
             label: "25+ Years",
@@ -116,14 +121,14 @@ export const resumeEN : ResumeType = {
               "Long-term experience in enterprise-scale environments",
           },
           {
-            label: "Tech Lead + Product Owner",
+            label: "Technical collaboration",
             description:
-              "Bridging delivery, alignment, and product thinking",
+              "Code reviews, developer coaching and product prioritisation",
           },
           {
-            label: "JS/TS · React · UX/UI",
+            label: "React · TypeScript · APIs",
             description:
-              "Modern front-end execution with design sensitivity",
+              "Front-end expertise with backend and UX experience",
           },
         ],
       },
@@ -249,6 +254,8 @@ export const resumeEN : ResumeType = {
               "JavaScript",
               "TypeScript",
               "React",
+              "Astro",
+              "Vue.js",
               "HTML",
               "CSS",
               "Responsive UI",
@@ -262,24 +269,29 @@ export const resumeEN : ResumeType = {
               "Requirements Analysis",
               "Information Architecture",
               "Software Specification",
+              "Wireframing",
               "Prototyping",
               "Design Collaboration",
               "Accessibility"
             ],
           },
           {
-            name: "Engineering",
+            name: "Backend & Architecture",
             items: [
-              "Architecture",
-              "System Design",
-              "APIs",
-              "Tech Leadership",
-              "AI-Assisted Development",
+              "Application Architecture",
+              "Data Modeling",
+              "Web APIs",
               "Node.js",
-              "NestJS",
+            ],
+          },
+          {
+            name: "Development & Quality",
+            items: [
+              "Code Review",
               "Automated Testing",
               "Manual Browser Testing",
-              "Reusable Agent Instructions",
+              "AI-Assisted Development",
+              "Reusable Agent Workflows",
             ],
           },
         ],
@@ -287,7 +299,7 @@ export const resumeEN : ResumeType = {
     },
     careerDetails: {
       experiences: {
-        title: 'A progression through engineering, UX, and product leadership',
+        title: 'A career spanning software engineering, UX and product',
         items: [
           {
             "company": "YunikApps",
@@ -316,7 +328,7 @@ export const resumeEN : ResumeType = {
             keyFocus: null,
             "skillGroups": [
               {
-                name: "Front-End Engineering",
+                name: "Web Engineering",
                 skills: [
                   "Front-End Development",
                   "Component Architecture",
@@ -325,7 +337,6 @@ export const resumeEN : ResumeType = {
                   "Astro",
                   "Tailwind CSS",
                   "Node.js",
-                  "NestJS",
                   "Automated Testing",
                   "SolidJS"
                 ]
@@ -367,13 +378,14 @@ export const resumeEN : ResumeType = {
               "month": 5
             },
             "duration": null,
-            "summary": "Senior individual contributor combining hands-on front-end engineering, UX collaboration, and product ownership on global Cisco partner platforms.",
+            "summary": "Hands-on software engineering across React interfaces and Java APIs, combining UX collaboration, technical guidance, and product ownership on global Cisco partner platforms.",
             "responsibilities": [
-              "Partnered with designers on the UX redesign and led the front-end implementation of two global partner-search platforms, helping customers and partners discover relevant Cisco expertise.",
-              "Defined UI architecture and front-end practices using React, JavaScript, HTML, CSS, and Tailwind CSS.",
-              "Owned backlog, epics, user stories, priorities, and stakeholder alignment as Tech Lead and Product Owner while remaining hands-on with development.",
-              "Designed and delivered scalable web APIs supporting partner incentive program management.",
-              "Acted as Product Owner for a direct partner contract management solution as part of an application portfolio migration to Salesforce.",
+              "Led front-end development for two global partner-search platforms, collaborating with designers on the UX redesign and providing technical guidance to a team of 5–6 front-end and backend developers and QA staff.",
+              "Defined UI architecture and development practices, and implemented React features and Java APIs with Jest and JUnit tests.",
+              "Reviewed pull requests and coached developers on component design, code readability, state management, and database topics, using remote pair programming when needed.",
+              "Managed backlog and priorities, facilitated technical discussions and story estimation, and aligned delivery with stakeholders while remaining hands-on with development.",
+              "Designed and delivered web APIs supporting partner incentive program management.",
+              "Acted as Product Owner for partner legal contract management as part of an application portfolio migration to Salesforce.",
               "Mentored a junior Product Owner on backlog management, prioritisation, user stories, and stakeholder communication."
             ],
             "keyFocus": null,
@@ -383,17 +395,21 @@ export const resumeEN : ResumeType = {
                 "skills": [
                   "Front-End Development",
                   "Component Architecture",
-                  "React.js",
+                  "React",
                   "JavaScript",
-                  "TypeScript"
+                  "HTML",
+                  "CSS",
+                  "Tailwind CSS"
                 ]
               },
               {
                 "name": "Back-End & Data",
                 "skills": [
-                  "ElasticSearch",
+                  "Java / Spring Boot",
+                  "Web APIs",
+                  "Elasticsearch",
                   "Solr",
-                  "Kibana",
+                  "Kibana"
                 ]
               },
               {
@@ -438,9 +454,9 @@ export const resumeEN : ResumeType = {
             "responsibilities": [
               "Promoted UI and UX design practices across teams, helping embed user-centered thinking into delivery and improve overall product usability.",
               "Designed and redesigned user experiences using wireframes, mockups, prototypes, and journey maps.",
-              "Implemented complex user interfaces using AngularJS / Angular, leveraging prototype-driven approaches.",
+              "Implemented complex user interfaces using AngularJS, leveraging prototype-driven approaches.",
               "Contributed as Front-End engineer on a business intelligence dashboard, balancing data density with usability.",
-              "Rapidly prototyped Front-End concepts using Vue.js to validate ideas and support MVP initiatives.",
+              "Developed Vue.js interfaces, including an API documentation application, and built prototypes to test concepts and inform MVP decisions.",
               "Worked closely with product owners, analysts, and developers in Lean and Agile environments."
             ],
             "keyFocus": "UX-driven Front-End development, prototyping, and cross-functional collaboration.",
@@ -598,7 +614,7 @@ export const resumeEN : ResumeType = {
             "duration": null,
             "summary": null,
             "responsibilities": [
-              "Designed, implemented, and supported web applications for logistics, marketing, e-learning, finance, and channel organizations across EMEA.",
+              "Designed, implemented, and supported full-stack web applications for logistics, marketing, e-learning, finance, and channel organizations across EMEA.",
               "Worked across Front-End and Back-End layers using Java, JavaScript, HTML, CSS, and Oracle technologies."
             ],
             "keyFocus": null,
@@ -616,6 +632,7 @@ export const resumeEN : ResumeType = {
                 "name": "Back-End & Data",
                 "skills": [
                   "Back-End Development",
+                  "Data Modeling",
                   "SQL",
                   "PL/SQL",
                   "Java",
@@ -643,7 +660,7 @@ export const resumeEN : ResumeType = {
             "responsibilities": [
               "System administration and support of computer local networks, servers, workstations, and printers.",
               "Designed and implemented a text to Unimarc file format converter. Unimarc is a bibliographic file format.",
-              "Designed, implemented, and maintained library event web pages and prints."
+              "Designed, implemented, and maintained web pages and printed materials for library events."
             ],
             "keyFocus": null,
             "skillGroups": [

@@ -221,3 +221,104 @@ Concise history of meaningful agent-made changes.
 - Bumped package and lockfile versions to 1.5.0 using npm. Self-review covered the scoped component/type changes and localized content; no blocking finding identified.
 - Verification passed: Astro check (98 files, no errors/warnings/hints), production build with the public www site origin, localized built metadata and JSON-LD, current PDF references, demo links, matching package/lockfile versions, and whitespace checks.
 - Release process: annotated v1.5.0 tag; synchronize the release version back to dev; push the main backup before publishing releases/dev/tag. Railway is configured to deploy the releases branch. Post-deployment checks are recorded in the handoff response.
+
+## 2026-11-28 — Private résumé artifact
+
+- Created a tailored English résumé and editable HTML source in an ignored documentation directory; existing résumés and public website content remain unchanged.
+- Used a single-column layout with standard headings and selectable text. Generated a tagged two-page PDF with a document outline.
+- Verified extracted text, page count and both rendered pages for readable layout and absence of clipping. No application code changed; no build or type check was needed.
+
+- Follow-up: clarified that the résumé’s token-conversion tool was a personal open-source project; regenerated the PDF and verified its two-page layout and extracted wording.
+
+- Created a concise English cover letter and editable HTML in the ignored documentation area, consistent with the résumé. Verified the one-page PDF visually and through text extraction.
+
+## 2026-11-30 — Single-column résumé layout preview
+
+- Reorganized both print HTML résumés into contact, profile, grouped skills, experience, education, certifications, and languages beneath the existing header.
+- Preserved original paragraphs, bullets, links, fonts, and palette; added a compact skills-and-technologies summary after each experience using its existing description.
+- Removed sidebar layout, forced continuation headings, and graphical language bars; kept all sections visible on narrow screens.
+- Verified both in Chromium at desktop and mobile widths, checked original paragraph/list text against pre-edit copies, and reviewed rendered screenshots. Astro check passed for 98 files with no errors, warnings, or hints.
+- Layout awaits user review. PDF conversion script and existing PDFs remain unchanged.
+
+### Single-PDF converter after layout approval
+
+- User approved the single-column HTML layout. Simplified `print/resume_html2pdf.ts` to generate one dated PDF per HTML file, preserving source order and CSS page sizing; removed the alternate ATS layout and output.
+- Retained tags and document outlines, exposed contact URLs as text, omitted decorative icon glyphs, preserved print colors, and replaced obsolete font checks with explicit Poppins loading checks that reject missing font faces.
+- Generated both dated PDFs (four pages each). Verified complete extracted text against the HTML in order, embedded fonts with Unicode mappings, language metadata, structure tags, outlines, and seven links per PDF. Visually inspected every page. No commercial ATS tested.
+- Astro check passed for 98 files with no errors/warnings/hints; whitespace check passed. Older PDFs and public download references were not modified.
+
+### Broader web/product engineering résumé variants
+
+- Created separate English and French `print/rlapoele_resume_web_product_*.html` drafts with the title Senior Software Engineer — Web & Product / Ingénieur logiciel senior — Web & Produit.
+- Broadened the profile and backend/API skills, and made technical leadership concrete through team scope, code reviews, coaching, technical discussions and hands-on implementation. Preserved historical job titles and distinguished earlier database experience.
+- Kept the existing résumés and converter unchanged; reused identical CSS. Contact, education, certification, languages and older experience remain unchanged.
+- Verified desktop/mobile rendering and section visibility in Chromium; reviewed preview screenshots. Astro check passed (98 files; no errors, warnings or hints). Draft content awaits user review; no new PDFs generated.
+
+- Follow-up: added Vue.js / Nuxt to front-end skills in both broader HTML variants and updated the Vue.js experience bullet to cover API documentation interfaces and MVP prototypes. Verified exactly two text replacements per variant and unchanged original front-end résumés. Layout and PDFs unchanged.
+
+- Generated the approved web/product résumé PDFs in English and French (four pages each), including Vue.js / Nuxt after Astro. Verified complete extracted text and reading order against HTML, accents, embedded Unicode-mapped Poppins fonts, document tags, language metadata, bookmarks and seven links per PDF. Reviewed all eight rendered pages: no clipping or split experience blocks. No commercial ATS tested. Existing front-end PDFs unchanged.
+
+- Refined the broader HTML résumé titles to Senior Software Engineer - Web Applications & Product and its French equivalent. Removed technical leadership from the headlines while preserving historical responsibilities and leadership evidence. PDFs require regeneration after these wording changes.
+
+- Added Wireframing before Prototyping / Prototypage in the Product & UX skills of both web/product HTML résumés. Original front-end versions and PDFs unchanged; verified one targeted replacement per language and whitespace checks.
+
+- Updated the 1998–2007 experience bullet in both web/product HTML résumés with approved wording covering design, development and maintenance of full-stack web applications, and the business domains served. Original front-end versions and PDFs unchanged. Verified one targeted replacement per language; whitespace check passed.
+
+- Linked the accessibility certification title to the supplied credential URL in both web/product HTML résumés and regenerated their PDFs. Verified the exact PDF link target, unchanged extracted text and four-page counts; visually reviewed both affected pages. Front-end variants unchanged.
+
+## 2026-11-30 — Website positioning, approved title change
+
+- Updated only the English and French hero titles to the approved broader software engineering / web applications and product positioning. Taglines, summaries and metadata remain pending separate review.
+
+- Applied the approved English/French hero taglines covering web applications, front-end, APIs/backend, UX and accessibility. Hero introductions remain unchanged pending review.
+
+- Applied the approved English/French hero introductions: delivery from user needs to deployment, front-end depth, backend/API experience, and responsible use of Codex. Other section copy remains pending review.
+
+- Applied the approved career overview headings in English and French, emphasizing web engineering, product and user experience. Supporting overview cards remain unchanged pending review.
+
+- Applied the approved Technical collaboration / Collaboration technique overview card, describing code reviews, developer coaching and product prioritisation. Other cards remain unchanged pending review.
+
+- Applied the approved React / TypeScript / APIs overview card in both languages, emphasizing front-end expertise alongside backend and UX experience.
+
+- Updated the approved Frontend cards in both languages with Astro and Vue.js, in that order. Corrected the French responsive-interface label to Interfaces responsive. UX/Product and Engineering cards remain pending review.
+
+- Added the approved Wireframing skill immediately before Prototyping / Prototypage in both UX/Product cards. Other skills unchanged.
+
+- Split Engineering into the approved Backend & Architecture and Development & Quality cards in both languages. Existing responsive grid accommodates four cards without CSS changes. Astro check passed (98 files; no errors/warnings/hints); Chromium checks passed at 1440, 768 and 390px in both locales with four visible cards and no section overflow. Reviewed desktop/mobile screenshots.
+
+- Added the approved Data Modeling / Modélisation de données skill after Application Architecture / Architecture applicative in both Backend & Architecture cards, reflecting prior database schema design experience.
+
+- Applied approved metadata titles in both languages: page title, Open Graph title and structured ProfilePage name now use Senior Software Engineer / Ingénieur logiciel senior. Descriptions, Person jobTitle and social-image alt text remain pending separate review.
+
+- Applied approved English/French metadata descriptions to the page description, Open Graph description and structured Person description. Other metadata fields remain unchanged pending review.
+
+- Aligned the structured Person jobTitle with the approved visible hero title in English and French. Other structured-data fields unchanged.
+
+- Added the approved backend development, web APIs, Vue.js, data modeling and wireframing entries to localized structured-data skills. Excluded NestJS at the user’s request because their use was limited to a project with AI-written NestJS code. Visible content unchanged pending separate review.
+
+- Removed NestJS from both visible Backend & Architecture skills cards as approved. Kept project descriptions and other contextual references unchanged.
+
+- Replaced both social preview images with approved concise name/title/scope/tagline/URL compositions, retaining the existing portrait, local Urbanist/Lora fonts, dark palette and grid background. Updated localized Open Graph alt text.
+- Added `scripts/generate-social-previews.mjs` for reproducible 1200×630 JPEG generation using local assets and Chromium. Checked both rendered images for clipping; Astro check passed (99 files; no errors/warnings/hints).
+
+- Replaced the shared layout’s obsolete English-only description fallback with the current locale’s metadata description. Explicit page descriptions, including the 404 description, retain precedence.
+
+- Completed the three approved consistency fixes: broadened the English career heading, removed NestJS from independent-work skill lists and both web/product résumé skill summaries (retaining project technology references), and aligned structured ProfilePage URLs/IDs with canonical URLs including `/en`.
+- Regenerated both four-page web/product PDFs and synchronized their public download copies. Verified full extracted text/order, tags, language, bookmarks, certification links and all eight rendered pages. Optional refinements and Selected Work unchanged.
+- Astro check passed (99 files; no errors/warnings/hints), production build passed with an explicit public SITE_URL, and built canonical/Open Graph/JSON-LD URL agreement passed for `/`, `/en` and `/fr`.
+
+- Corrected both localized Cisco experience sections after user clarification: removed modern Angular from the 2016–2019 entry (retained AngularJS) and TypeScript from 2019–2024 skills, as it was not used in Cisco production projects. Independent-project TypeScript references remain unchanged.
+
+- Applied the approved bilingual Cisco 2019–2024 experience rewrite: hands-on React/Java work, team scope, reviews/coaching, delivery responsibilities and legal-contract clarification. Expanded frontend and backend skill lists without TypeScript; localized the French role title.
+- Used “sur des plateformes partenaires mondiales de Cisco” in the French summary to accurately limit scope to some platforms. Other experience entries and résumé files unchanged.
+
+- Applied approved remaining experience refinements in both languages: renamed the independent-work skill group to Web Engineering / Développement web; expanded the Vue.js bullet to application interfaces and prototypes; made 1998–2007 full-stack work explicit and added data modeling to that role’s skills.
+- Localized the remaining French Cisco role titles to match the résumé and clarified the English university entry’s printed-materials wording. Other responsibilities and résumé files unchanged.
+
+- Final verification: Astro check passed (99 files; no errors/warnings/hints), production build passed with SITE_URL=https://renaudlapoele.me, and built metadata consistency passed on `/`, `/en` and `/fr` (titles, descriptions, canonical/Open Graph/JSON-LD agreement and language alternatives). Built download PDFs match the latest source copies.
+- Browser checks passed in both languages at 1440px and 390px: four skill cards, updated experience copy in the DOM, no horizontal overflow or runtime errors, and successful PDF/social-image responses. Reviewed final desktop/mobile screenshots. Changes remain local; no deployment performed.
+
+## 2026-11-30 — Release v1.6.0
+
+- Promoted the approved bilingual website positioning, social previews and web/product resumes from dev to releases. Updated all package version fields to 1.6.0; main preserves the previous v1.5.0 production tree.
+- Verification: Astro check passed (99 files; no errors, warnings or hints), production build passed with the existing local environment and public SITE_URL, and git diff --check passed.

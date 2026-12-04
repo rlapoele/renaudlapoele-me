@@ -28,7 +28,7 @@ interface Props {
 const {
   locale,
   pageTitle,
-  pageDescription = "Resume landing page for Renaud Lapoele, Senior Front-End Engineer with UX/UI and product leadership experience.",
+  pageDescription: suppliedPageDescription,
   canonicalPath,
   navItemUrlPrefix = "",
   robots = "index, follow",
@@ -36,6 +36,7 @@ const {
 } = Astro.props;
 const resume: ResumeType = getResumeData(locale);
 const pageMetadata = resume.content.pageMetadata;
+const pageDescription = suppliedPageDescription ?? pageMetadata.description;
 const openGraph = pageMetadata.openGraph;
 const siteUrl = normalizeSiteUrl(SITE_URL);
 
@@ -51,7 +52,7 @@ const openGraphDescription = openGraph.description || pageDescription;
 const openGraphUrl = canonicalUrl ?? buildAbsoluteUrl(siteUrl, openGraph.url);
 const openGraphImage = buildAbsoluteUrl(siteUrl, openGraph.image.url);
 const pagePath = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/$/, "");
-const pageUrl = buildAbsoluteUrl(siteUrl, pagePath);
+const pageUrl = canonicalUrl ?? buildAbsoluteUrl(siteUrl, pagePath);
 const profilePageId = `${pageUrl}#profilepage`;
 
 const navItemsData: NavBarItemType[] = config.header.navigation.items.map((item) => ({
