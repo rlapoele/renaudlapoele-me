@@ -2,6 +2,26 @@
 
 Concise history of meaningful agent-made changes.
 
+## 2026-12-04
+
+- Following approval, overwrote both dated résumé PDFs with the chair-free portrait, without additional PDF backups. Verified first-page rendering, identical rendered pages 2–4, unchanged extracted text/order, four-page counts, embedded portraits and PDF tags.
+
+- Replaced `print/images/renaud-portrait.jpg` with the user-approved chair-free image. Kept the existing 20% zoom and centering CSS unchanged; visually verified both HTML previews using a fresh local origin to bypass cached imagery. PDFs remain unchanged pending approval.
+
+- User approved the centred 20% portrait zoom. Regenerated both dated PDFs and visually checked all eight rendered pages: portrait crop and text render correctly. Both remain four pages with embedded portraits and PDF tags; extracted text/order matches the earlier verified extraction after ignoring whitespace and case (allowing the user’s uppercase focus styling).
+
+- Refined portrait centering in both HTML previews with a CSS translation (2% left, 6% down), retaining the 20% zoom and preserving pre-centering backups. Visually checked both previews; PDFs remain unchanged pending approval.
+
+- Added a 20% CSS zoom inside the unchanged circular portrait frame in both HTML résumés, with pre-zoom backups. Preserved the user’s typography edits as found in each file. Visually checked both HTML previews; PDF regeneration is paused pending approval of the closer crop.
+
+- Copied the résumé portrait to `print/images/renaud-portrait.jpg` and updated both active HTML résumés and saved photo variants to reference it, isolating them from future website image changes. Verified the copy is byte-identical and regenerated both PDFs successfully.
+
+- Backed up both standalone HTML résumés in `print/` before adding the existing portrait; also preserved the initial right-side variant. User approved the final circular portrait on the left. Résumé wording and single-column body are unchanged.
+- Updated `print/resume_html2pdf.ts` to decode/check images before printing and exclude `.backup-` HTML files from directory batches. Existing tagged PDF, outline, embedded font and readable contact URL behavior is retained.
+- Generated English and French PDFs dated 04-Dec-2026; kept the previous PDFs. Rendered and visually inspected all eight pages: circular portraits display correctly, with no clipping or overlap. Each résumé remains four pages.
+- Verified extracted text and order match the previous PDFs after whitespace normalization; confirmed embedded fonts, PDF tags and a separate portrait image on page one. These are local parser checks, not certification against every ATS.
+- Verification: production build passed during HTML work; `npm run astro -- check` passed with zero diagnostics after generator changes. Batch generation produced only the two active résumés; a temporary missing-image fixture correctly failed before PDF output.
+
 ## 2026-10-17
 
 - Added bilingual selected-work content for AgentFlow Live, covering its real-time workflow execution, recovery, accessibility, and full-stack implementation.
@@ -322,3 +342,82 @@ Concise history of meaningful agent-made changes.
 
 - Promoted the approved bilingual website positioning, social previews and web/product resumes from dev to releases. Updated all package version fields to 1.6.0; main preserves the previous v1.5.0 production tree.
 - Verification: Astro check passed (99 files; no errors, warnings or hints), production build passed with the existing local environment and public SITE_URL, and git diff --check passed.
+
+## 2026-12-01 — Statistics architecture blueprint
+
+- Added `project-docs/statistics/architecture.md` with the proposed Mermaid architecture, initial counts/table scope, integration boundaries, and outstanding implementation decisions. Documentation only; no tracking enabled or infrastructure changed.
+
+- Moved the statistics blueprint from ignored `docs/statistics/` into Git-visible `project-docs/statistics/` and added a README as the documentation entry point. Existing private documentation ignore rules remain unchanged.
+
+## 2026-12-01 — Statistics reports and date filters agreed
+
+- Updated `project-docs/statistics/architecture.md` with the agreed browser/session, theme, source, résumé, interaction, and server-request reports; added presets and inclusive custom date ranges using Europe/Paris.
+- Kept session implementation, privacy/consent, bot classification, and retention unresolved. Clarified persistent-volume survival across restarts and corrected the contact-event diagram label to provider acceptance.
+- Documentation only; no tracking, dependency, infrastructure, staging, commit, or deployment changes. Verification: reviewed the documentation diff and ran `git diff --check`.
+
+## 2026-12-01 — Statistics privacy assessment draft
+
+- Added `project-docs/statistics/privacy-assessment.md` with CNIL sources, a status register, candidate data contract, unresolved reporting/lifecycle choices, and pre-launch verification steps.
+- Linked the draft from the README and blueprint; removed campaign/UTM tracking from scope while preserving unresolved small-count and timestamp granularity decisions. No exemption claimed.
+- Documentation only. Reviewed source logging/redaction behavior and documentation diff; `git diff --check` passed. No implementation, infrastructure, staging, commit, or deployment changes.
+
+## 2026-12-01 — Event time and visitor time zone
+
+- Recorded the agreed event-time and browser-reported time-zone fields in the statistics blueprint and privacy assessment. Kept Europe/Paris reporting boundaries and explicit unknown handling; precision, retention and presentation remain open.
+- Documentation only; existing edits preserved. Verification: `git diff --check` passed. No implementation or commit.
+
+## 2026-12-01 — Configurable visitor session lifecycle
+
+- Recorded browser UUID/sessionStorage sessions with configurable defaults of 30-minute inactivity and 24-hour absolute lifetime in the statistics blueprint and privacy assessment. Kept configuration bounds, counting edge cases, retention and exemption verification open.
+- Documentation only; reviewed the diff and ran `git diff --check`. No implementation or commit.
+
+## 2026-12-01 — Statistics decision checklist
+
+- Added `project-docs/statistics/decisions.md` with completed decisions, an ordered open-question queue, and D01 report detail as the current discussion point; linked it from the README and blueprint.
+- Preserved the distinction between proposals, accepted choices and pending privacy/implementation evidence. Documentation only; `git diff --check` passed. No implementation or commit.
+
+## 2026-12-01 — Statistics agent entry point
+
+- Added a concise root `AGENTS.md` pointer to the statistics README and decision checklist, preserving the private `docs/` boundary.
+- Documentation only; reviewed the diff and ran `git diff --check`. No commit.
+
+## 2026-12-01 — Statistics report detail decided
+
+- Recorded D01: totals and hourly breakdowns by event type, without individual timestamped-event listings. Kept event-time/time-zone collection and pending anonymity assessment explicit.
+- Aligned the blueprint and privacy assessment; advanced the decision checklist to D02 retention. Documentation only; `git diff --check` passed. No commit.
+
+## 2026-12-01 — Statistics report retention agreed
+
+- Recorded configurable 14 rolling months of reportable history, preserving daily/hourly breakdowns and date-range reports, in the blueprint, assessment and checklist.
+- Advanced to D03 self-traffic exclusion; retained explicit D10 raw-event/session-link and D11 log/backup retention follow-ups. Documentation only; `git diff --check` passed. No commit.
+
+## 2026-12-01 — Private analytics service topology adopted
+
+- Updated the statistics blueprint and Mermaid diagram: website hosts login/statistics UI and explicit forwarding routes; private analytics owns authentication, ingestion, reporting and SQLite. No public analytics domain or TCP proxy.
+- Recorded A01 in the checklist, aligned README/privacy verification, and kept D03 as current. Added authorization, cookie/callback, proxy-boundary and failure-isolation requirements; auth library/method details remain open.
+- Documentation only; reviewed consistency and ran `git diff --check`. No implementation, infrastructure change or commit.
+
+## 2026-12-01 — Browser-specific statistics exclusion agreed
+
+- Recorded D03 in the blueprint, privacy assessment and checklist: private-UI browser exclusion switch with a boolean first-party cookie, configurable one-year lifetime, and browser/server event exclusion independent of login.
+- Preserved contact delivery, marked PDF cookie handling for verification, distinguished public objection/infrastructure logs, and advanced to D04 counting rules. Documentation only; `git diff --check` passed. No implementation or commit.
+
+## 2026-12-01 — Browser and device statistics agreed
+
+- Added reported browser-family and device-category counts to the statistics blueprint, decision checklist and privacy field contract. Derive normalized fields transiently on the website server; exclude raw User-Agent storage/payloads/analytics logs, versions and device models.
+- Documented unknown handling, approximate classification, combined-filter assessment and pending parser/event applicability. Preserved existing D03 documentation edits; D04 remains current. Documentation only; `git diff --check` passed. No implementation or commit.
+
+## 2026-12-01 — Browser page-view counting agreed
+
+- Recorded D04.1 public-page display/reload/language/history counting rules, exclusions, display-time language/theme and lifecycle deduplication in the statistics blueprint.
+- Updated privacy verification and split D04 into subquestions; D04.2 visit/session counting is current. Documentation only; `git diff --check` passed. No implementation or commit.
+
+## 2026-12-01 — Active-session counting agreed
+
+- Recorded D04.2: distinct sessions active through browser views/clicks inside the selected period, non-additive hourly/daily buckets, range-local résumé-click visits, and event-only counts for missing session IDs.
+- Aligned privacy/retention verification and advanced the checklist to D04.3 clicks/PDF requests. Documentation only; `git diff --check` passed. No implementation or commit.
+
+## 2026-12-01 — Statistics end-of-day handoff
+
+- Added a dated resume note to `project-docs/statistics/decisions.md`, recording the clean pre-handoff Git state, D04.3 as next, outstanding decisions and documentation-only authorization.
+- Verification: `git diff --check` passed. No implementation or commit.
