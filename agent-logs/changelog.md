@@ -4,6 +4,10 @@ Concise history of meaningful agent-made changes.
 
 ## 2026-12-04
 
+- Following approval, overwrote both dated résumé PDFs with the chair-free portrait, without additional PDF backups. Verified first-page rendering, identical rendered pages 2–4, unchanged extracted text/order, four-page counts, embedded portraits and PDF tags.
+
+- Replaced `print/images/renaud-portrait.jpg` with the user-approved chair-free image. Kept the existing 20% zoom and centering CSS unchanged; visually verified both HTML previews using a fresh local origin to bypass cached imagery. PDFs remain unchanged pending approval.
+
 - User approved the centred 20% portrait zoom. Regenerated both dated PDFs and visually checked all eight rendered pages: portrait crop and text render correctly. Both remain four pages with embedded portraits and PDF tags; extracted text/order matches the earlier verified extraction after ignoring whitespace and case (allowing the user’s uppercase focus styling).
 
 - Refined portrait centering in both HTML previews with a CSS translation (2% left, 6% down), retaining the 20% zoom and preserving pre-centering backups. Visually checked both previews; PDFs remain unchanged pending approval.
