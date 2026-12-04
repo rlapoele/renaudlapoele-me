@@ -4,6 +4,12 @@ Concise history of meaningful agent-made changes.
 
 ## 2026-12-04
 
+- User approved the centred 20% portrait zoom. Regenerated both dated PDFs and visually checked all eight rendered pages: portrait crop and text render correctly. Both remain four pages with embedded portraits and PDF tags; extracted text/order matches the earlier verified extraction after ignoring whitespace and case (allowing the user’s uppercase focus styling).
+
+- Refined portrait centering in both HTML previews with a CSS translation (2% left, 6% down), retaining the 20% zoom and preserving pre-centering backups. Visually checked both previews; PDFs remain unchanged pending approval.
+
+- Added a 20% CSS zoom inside the unchanged circular portrait frame in both HTML résumés, with pre-zoom backups. Preserved the user’s typography edits as found in each file. Visually checked both HTML previews; PDF regeneration is paused pending approval of the closer crop.
+
 - Copied the résumé portrait to `print/images/renaud-portrait.jpg` and updated both active HTML résumés and saved photo variants to reference it, isolating them from future website image changes. Verified the copy is byte-identical and regenerated both PDFs successfully.
 
 - Backed up both standalone HTML résumés in `print/` before adding the existing portrait; also preserved the initial right-side variant. User approved the final circular portrait on the left. Résumé wording and single-column body are unchanged.
