@@ -4,6 +4,8 @@ Concise history of meaningful agent-made changes.
 
 ## 2026-12-04
 
+- Prepared patch release `v1.6.1`: backed up the `v1.6.0` release tree on `main`, merged `dev` into `releases`, and bumped package metadata. Publishes the approved portrait résumé PDFs and bilingual download links. Verified public PDFs match the approved print artifacts; Astro checks and production build passed. Previous deployment/tag `v1.6.0` remains the rollback point.
+
 - Following approval, overwrote both dated résumé PDFs with the chair-free portrait, without additional PDF backups. Verified first-page rendering, identical rendered pages 2–4, unchanged extracted text/order, four-page counts, embedded portraits and PDF tags.
 
 - Replaced `print/images/renaud-portrait.jpg` with the user-approved chair-free image. Kept the existing 20% zoom and centering CSS unchanged; visually verified both HTML previews using a fresh local origin to bypass cached imagery. PDFs remain unchanged pending approval.
