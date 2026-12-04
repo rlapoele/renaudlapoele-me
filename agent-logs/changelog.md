@@ -2,6 +2,16 @@
 
 Concise history of meaningful agent-made changes.
 
+## 2026-12-04
+
+- Copied the résumé portrait to `print/images/renaud-portrait.jpg` and updated both active HTML résumés and saved photo variants to reference it, isolating them from future website image changes. Verified the copy is byte-identical and regenerated both PDFs successfully.
+
+- Backed up both standalone HTML résumés in `print/` before adding the existing portrait; also preserved the initial right-side variant. User approved the final circular portrait on the left. Résumé wording and single-column body are unchanged.
+- Updated `print/resume_html2pdf.ts` to decode/check images before printing and exclude `.backup-` HTML files from directory batches. Existing tagged PDF, outline, embedded font and readable contact URL behavior is retained.
+- Generated English and French PDFs dated 04-Dec-2026; kept the previous PDFs. Rendered and visually inspected all eight pages: circular portraits display correctly, with no clipping or overlap. Each résumé remains four pages.
+- Verified extracted text and order match the previous PDFs after whitespace normalization; confirmed embedded fonts, PDF tags and a separate portrait image on page one. These are local parser checks, not certification against every ATS.
+- Verification: production build passed during HTML work; `npm run astro -- check` passed with zero diagnostics after generator changes. Batch generation produced only the two active résumés; a temporary missing-image fixture correctly failed before PDF output.
+
 ## 2026-10-17
 
 - Added bilingual selected-work content for AgentFlow Live, covering its real-time workflow execution, recovery, accessibility, and full-stack implementation.
