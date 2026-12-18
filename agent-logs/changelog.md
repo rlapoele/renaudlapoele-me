@@ -4,6 +4,8 @@ Concise history of meaningful agent-made changes.
 
 ## 2026-12-18
 
+- Prepared patch release `v1.6.2` with revised bilingual profile copy, metadata and résumé downloads. Verified the `v1.6.1` backup on `main` before merging `dev` into `releases`.
+
 - Updated both download links and public résumé PDFs to 17 December. Verified local browser downloads against the print originals before removing the previous public copies. Checked links and PDF bytes in the production build.
 
 - Replaced experience counts with product delivery and technical skills in both career overviews, SEO, Open Graph, JSON-LD and the web manifest. Verified both pages after the production build.
