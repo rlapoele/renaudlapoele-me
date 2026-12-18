@@ -41,7 +41,9 @@ async function getSourceHtmlPaths(path: string) {
   const directoryEntries = await readdir(path, { withFileTypes: true });
 
   return directoryEntries
-    .filter((entry) => entry.isFile() && extname(entry.name).toLowerCase() === ".html")
+    .filter((entry) => entry.isFile() &&
+      extname(entry.name).toLowerCase() === ".html" &&
+      !entry.name.toLowerCase().includes(".backup-"))
     .map((entry) => join(path, entry.name))
     .sort();
 }
@@ -79,6 +81,22 @@ async function waitForRequiredFonts(page: import("playwright").Page) {
     throw new Error(
       `Unable to load required PDF fonts: ${unavailableFonts.join(", ")}`
     );
+  }
+}
+
+async function waitForImages(page: import("playwright").Page) {
+  const failedImages = await page.evaluate(async () => {
+    const images = Array.from(document.images);
+    const decoded = await Promise.allSettled(images.map((image) => image.decode()));
+
+    return images
+      .filter((image, index) => decoded[index]?.status === "rejected" ||
+        image.naturalWidth === 0 || image.naturalHeight === 0)
+      .map((image) => image.getAttribute("src") ?? "(missing src)");
+  });
+
+  if (failedImages.length > 0) {
+    throw new Error(`Unable to load PDF images: ${failedImages.join(", ")}`);
   }
 }
 
@@ -122,6 +140,7 @@ try {
       await page.goto(pathToFileURL(sourceHtmlPath).href, { waitUntil: "load" });
       await preparePdf(page);
       await waitForRequiredFonts(page);
+      await waitForImages(page);
 
       const outputPath = getOutputPdfPath(sourceHtmlPath);
 
