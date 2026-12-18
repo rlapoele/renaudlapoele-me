@@ -2,6 +2,14 @@
 
 Concise history of meaningful agent-made changes.
 
+## 2026-12-18
+
+- Updated both download links and public résumé PDFs to 17 December. Verified local browser downloads against the print originals before removing the previous public copies. Checked links and PDF bytes in the production build.
+
+- Replaced experience counts with product delivery and technical skills in both career overviews, SEO, Open Graph, JSON-LD and the web manifest. Verified both pages after the production build.
+
+- Aligned both hero taglines with the printable résumés, keeping the site’s middle dots and existing introductions. Production build passed.
+
 ## 2026-12-04
 
 - Prepared patch release `v1.6.1`: backed up the `v1.6.0` release tree on `main`, merged `dev` into `releases`, and bumped package metadata. Publishes the approved portrait résumé PDFs and bilingual download links. Verified public PDFs match the approved print artifacts; Astro checks and production build passed. Previous deployment/tag `v1.6.0` remains the rollback point.

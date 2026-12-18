@@ -17,11 +17,11 @@ export const resumeEN : ResumeType = {
   content: {
     pageMetadata: {
       title: "Renaud Lapoële | Senior Software Engineer",
-      description: "Senior Software Engineer in France with 25+ years of experience. Web applications, front-end, APIs and backend, with a focus on UX, accessibility and product delivery.",
+      description: "Senior Software Engineer in France building accessible web applications with React and TypeScript. Expertise in UX, front-end development, APIs and backend services.",
       openGraph: {
         type: "website",
         title: "Renaud Lapoële | Senior Software Engineer",
-        description: "Senior Software Engineer in France with 25+ years of experience. Web applications, front-end, APIs and backend, with a focus on UX, accessibility and product delivery.",
+        description: "Senior Software Engineer in France building accessible web applications with React and TypeScript. Expertise in UX, front-end development, APIs and backend services.",
         url: "https://renaudlapoele.me/en",
         image: {
           url: "https://renaudlapoele.me/images/og/og-image-renaud-lapoele-en.jpg",
@@ -48,7 +48,7 @@ export const resumeEN : ResumeType = {
           "url": "https://renaudlapoele.me",
           "image": "https://renaudlapoele.me/images/hero/renaud-hero-desktop.jpg",
           "jobTitle": "Senior Software Engineer - Web Applications & Product",
-          "description": "Senior Software Engineer in France with 25+ years of experience. Web applications, front-end, APIs and backend, with a focus on UX, accessibility and product delivery.",
+          "description": "Senior Software Engineer in France building accessible web applications with React and TypeScript. Expertise in UX, front-end development, APIs and backend services.",
           "address": {
             "@type": "PostalAddress",
             "addressCountry": "FR"
@@ -89,7 +89,7 @@ export const resumeEN : ResumeType = {
     },
     hero: {
       title: "Senior Software Engineer - Web Applications & Product",
-      tagline: "Web applications · Front-end, APIs & backend · UX & accessibility",
+      tagline: "Web applications · Front-end · UX & accessibility · APIs & backend",
       summary:
         "I build clear, accessible web applications, from user needs through implementation and deployment. I combine strong front-end expertise in React and TypeScript with experience in backend development, APIs, UX, and product delivery. I use Codex throughout discovery, design, implementation, testing, and deployment, with hands-on review and responsibility for the result.",
       meta: [
@@ -99,7 +99,7 @@ export const resumeEN : ResumeType = {
       ],
       focus: ["Front-End Engineering", "Product Engineering", "UX/UI", "Component Architecture", "JavaScript", "TypeScript", "React", "SolidJS", "Vue", "Astro", "Design Systems", "AI-Assisted Development"],
       portraitImageAlt: "Portrait of Renaud Lapoële",
-      resumePdfFileUrl: "/pdf/rlapoele_resume_web_product_en_04-Dec-2026.pdf",
+      resumePdfFileUrl: "/pdf/rlapoele_resume_web_product_en_17-Dec-2026.pdf",
       availability: {
         availableFromText: "",
         availabilityPeriodText: 'Open to opportunities',
@@ -111,9 +111,9 @@ export const resumeEN : ResumeType = {
         title: "Web engineering, product and user experience",
         items: [
           {
-            label: "25+ Years",
+            label: "Product delivery",
             description:
-              "Experience across engineering, UX, and product-facing roles",
+              "From understanding user needs to designing, building and deploying web applications",
           },
           {
             label: "Cisco Systems",
