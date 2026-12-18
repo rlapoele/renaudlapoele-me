@@ -17,11 +17,11 @@ export const resumeFR: ResumeType = {
   content: {
     pageMetadata: {
       title: "Renaud Lapoële | Ingénieur logiciel senior",
-      description: "Ingénieur logiciel senior en France, avec plus de 25 ans d’expérience. Applications web, front-end, API et backend, avec une attention portée à l’UX, à l’accessibilité et au produit.",
+      description: "Ingénieur logiciel senior en France, spécialisé en développement web accessible avec React et TypeScript. Expertise en UX, front-end, API et services backend.",
       openGraph: {
         type: "website",
         title: "Renaud Lapoële | Ingénieur logiciel senior",
-        description: "Ingénieur logiciel senior en France, avec plus de 25 ans d’expérience. Applications web, front-end, API et backend, avec une attention portée à l’UX, à l’accessibilité et au produit.",
+        description: "Ingénieur logiciel senior en France, spécialisé en développement web accessible avec React et TypeScript. Expertise en UX, front-end, API et services backend.",
         url: "https://renaudlapoele.me/fr",
         image: {
           url: "https://renaudlapoele.me/images/og/og-image-renaud-lapoele-fr.jpg",
@@ -48,7 +48,7 @@ export const resumeFR: ResumeType = {
           "url": "https://renaudlapoele.me",
           "image": "https://renaudlapoele.me/images/hero/renaud-hero-desktop.jpg",
           "jobTitle": "Ingénieur logiciel senior - Applications web & Produit",
-          "description": "Ingénieur logiciel senior en France, avec plus de 25 ans d’expérience. Applications web, front-end, API et backend, avec une attention portée à l’UX, à l’accessibilité et au produit.",
+          "description": "Ingénieur logiciel senior en France, spécialisé en développement web accessible avec React et TypeScript. Expertise en UX, front-end, API et services backend.",
           "address": {
             "@type": "PostalAddress",
             "addressCountry": "FR"
@@ -89,7 +89,7 @@ export const resumeFR: ResumeType = {
     },
     hero: {
       title: "Ingénieur logiciel senior - Applications web & Produit",
-      tagline: "Applications web · Front-end, API & backend · UX & accessibilité",
+      tagline: "Applications web · Front-end · UX & accessibilité · API & backend",
       summary:
         "Je développe des applications web claires et accessibles, du besoin utilisateur au déploiement. J’associe une solide expertise front-end avec React et TypeScript à une expérience du développement backend, des API, de l’UX et de la livraison produit. J’utilise Codex du cadrage au déploiement, avec une revue attentive des réalisations et en gardant la responsabilité du résultat.",
       meta: [
@@ -99,7 +99,7 @@ export const resumeFR: ResumeType = {
       ],
       focus: ["Ingénierie Front-End", "Produit", "UX/UI", "Architecture par Composants", "JavaScript", "TypeScript", "React", "SolidJS", "Vue", "Astro", "Design Systems", "Développement assisté par IA"],
       portraitImageAlt: "Portrait de Renaud Lapoële",
-      resumePdfFileUrl: "/pdf/rlapoele_resume_web_product_fr_04-Dec-2026.pdf",
+      resumePdfFileUrl: "/pdf/rlapoele_resume_web_product_fr_17-Dec-2026.pdf",
       availability: {
         availableFromText: "",
         availabilityPeriodText: 'Ouvert aux opportunités',
@@ -111,9 +111,9 @@ export const resumeFR: ResumeType = {
         title: "Développement web, produit et expérience utilisateur",
         items: [
           {
-            label: "25+ ans d’expérience",
+            label: "Conception de produits web",
             description:
-              "Expérience couvrant le développement, l’expérience utilisateur et des rôles orientés produit",
+              "De l’analyse des besoins utilisateurs à la conception, au développement et au déploiement",
           },
           {
             label: "Cisco Systems",
