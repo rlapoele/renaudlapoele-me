@@ -54,7 +54,7 @@ const ariaDescribedBy = !!experience.startDate ? `${metaId} ${summaryId}` : summ
     summary={experience.summary as string}
   />
   <ExperienceResponsibilities
-    responsibilities={experience.responsibilities as string[]}
+    responsibilities={experience.responsibilities}
   />
   {
     !!experience.keyFocus &&

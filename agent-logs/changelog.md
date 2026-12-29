@@ -2,6 +2,22 @@
 
 Concise history of meaningful agent-made changes.
 
+## 2026-12-30
+
+- Updated both résumé subtitles, profiles and skills, including the independent project technology list. Verified four-page PDFs and matching website downloads in the production build.
+
+- Updated the 1998–2007 role in both languages and added optional subsections for related projects. Verified the four-page PDFs, 30 December download links, built pages and unchanged neighbouring roles.
+
+## 2026-12-29
+
+- Updated the 2007–2008 role in both languages with three résumé bullets and three website subsections. Verified the other roles, four-page PDFs, built pages and downloads.
+
+- Updated the 2008–2016 role with four print bullets and three website subsections in each language. Verified the other roles, four-page PDFs, built pages and downloads.
+
+- Updated the 2016–2019 entry in both languages and supported paragraph breaks in project descriptions. Verified unchanged neighbouring roles, four-page PDFs, matching downloads, Astro diagnostics and production build.
+
+- Revised the 2019–2024 experience in both print résumés and site locales. Added titled project descriptions alongside the existing plain bullet format. Verified the four-page PDFs, matching build assets, Astro diagnostics and production build.
+
 ## 2026-12-18
 
 - Prepared patch release `v1.6.2` with revised bilingual profile copy, metadata and résumé downloads. Verified the `v1.6.1` backup on `main` before merging `dev` into `releases`.

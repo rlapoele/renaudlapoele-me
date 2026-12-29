@@ -137,7 +137,11 @@ export type ExperienceItemType = {
   endDate: GenericDateType | null;
   duration: string | null;
   summary: string | null;
-  responsibilities: string[];
+  responsibilities: string[] | {
+    title: string;
+    details: string;
+    subsections?: { title: string; details: string }[];
+  }[];
   keyFocus: string | null;
   skillGroups: ExperienceSkillGroupType[];
 };
