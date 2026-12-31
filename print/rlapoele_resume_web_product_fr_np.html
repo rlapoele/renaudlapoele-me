@@ -14,7 +14,7 @@
     :root {
       --paper: #ffffff;
       --ink: #4a4a4a;
-      --body: #666666;
+      --body: #444444;
       --muted: #8a8a8a;
       --accent: #a44b01;
     }
@@ -25,8 +25,8 @@
       background: var(--paper);
       color: var(--body);
       font-family: "Poppins", Arial, sans-serif;
-      font-size: 12.2px;
-      line-height: 1.55;
+      font-size: 10pt;
+      line-height: 1.4;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
@@ -45,7 +45,7 @@
       display: flex;
       align-items: center;
       gap: 24px;
-      margin-bottom: 26px;
+      margin-bottom: 14px;
       break-inside: avoid;
     }
     .resume-heading { flex: 1; min-width: 0; }
@@ -63,7 +63,7 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      transform: translate(-2%, 6%) scale(1.2);
+      transform: translate(-3%, 6%) scale(1.2);
     }
     h1 {
       margin: 0;
@@ -76,28 +76,34 @@
     .professional-title {
       margin: 5px 0 0;
       color: var(--accent);
-      font-size: 16px;
+      font-size: 13pt;
       font-weight: 600;
       line-height: 1.35;
     }
     .professional-focus {
       margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 11px;
+      color: var(--body);
+      font-size: 9.5pt;
       font-weight: 500;
       line-height: 1.5;
     }
-
-    section { margin: 0 0 28px; }
+    .separator {
+      color: var(--muted);
+    }
+    section { margin: 0 0 14px; }
+    .skills-section, .education-section, .certificates-section, .languages-section { margin-top: 29px; }
     .section-heading {
-      margin: 0 0 12px;
+      margin: 0 0 6px;
+      border-bottom: 1px solid #d6d6d6;
+      padding-bottom: 3px;
       color: var(--ink);
-      font-size: 15px;
+      font-size: 12pt;
       font-weight: 600;
       line-height: 1.25;
       text-transform: uppercase;
       break-after: avoid;
     }
+    .summary-section { margin-bottom: 30px; }
     .summary-copy { margin: 0; }
     a {
       color: inherit;
@@ -107,7 +113,7 @@
       overflow-wrap: anywhere;
     }
     .contact-list, .language-list { margin: 0; padding: 0; list-style: none; }
-    .contact-list li { margin-bottom: 4px; font-size: 11.2px; }
+    .contact-list li { margin-bottom: 4px; font-size: 9.5pt; }
     .contact-list .icon {
       width: 14px;
       margin-right: 7px;
@@ -115,43 +121,49 @@
       font-size: 10px;
       text-align: center;
     }
-    .skill-group { margin-bottom: 12px; break-inside: avoid; }
+    .skill-group { margin-bottom: 11px; break-inside: avoid; font-size: 9.5pt; }
     .skill-group h3 {
       margin: 0 0 2px;
       color: #5b5b5b;
-      font-size: 12.2px;
       font-weight: 600;
+      font-size: 9.5pt;
     }
     .skill-group p { margin: 0; }
 
-    .role { margin: 0 0 25px; break-inside: avoid; }
+    .role:first-of-type { margin-bottom: 34px; }
+    .role { margin: 0 0 16px; break-inside: avoid; }
     .role:last-child, .skill-group:last-child { margin-bottom: 0; }
     .role h3, .education-item h3, .certificate-item h3 {
       margin: 0;
       color: #555555;
-      font-size: 12.3px;
+      font-size: 10.5pt;
       font-weight: 600;
       line-height: 1.45;
     }
     .role-company, .education-item p, .certificate-item p {
       margin: 2px 0 0;
-      color: #787878;
-      font-size: 11.2px;
+      color: #555555;
+      font-size: 9.5pt;
       font-weight: 500;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .date, .certificate-item .date {
-      margin: 4px 0 9px;
+    .role-company { margin-bottom: 4px; }
+    .date {
+      white-space: nowrap;
       color: var(--accent);
-      font-size: 10.9px;
+      font-size: 9.5pt;
       font-weight: 400;
     }
     .role ul { margin: 0; padding-left: 16px; }
-    .role li { margin-bottom: 5px; }
-    .role li::marker { color: #555555; font-size: 0.72em; }
-    .role-skills { margin: 10px 0 0; font-size: 11.2px; line-height: 1.55; }
+    .role li { margin-bottom: 4px; }
+    .role li::marker { color: var(--accent); font-size: 0.72em; }
+    .role-skills { margin: 5px 0 0; font-size: 9.5pt; line-height: 1.4; color: #555555}
     .role-skills strong { color: var(--accent); font-weight: 500; }
-    .education-item, .certificate-item { margin-bottom: 14px; break-inside: avoid; }
-    .language-list li { margin-bottom: 5px; }
+    .education-item, .certificate-item { margin-bottom: 16px; break-inside: avoid; }
+    .language-list li { margin-bottom: 3px; }
     .language-list strong { font-weight: 600; }
 
     @media (max-width: 640px) {
@@ -162,13 +174,26 @@
     }
 
     @media screen and (max-width: 420px) {
-      .resume-header { align-items: flex-start; }
       .resume-portrait { width: 60px; height: 60px; }
       h1 { font-size: 26px; }
     }
 
-    @page { size: A4; margin: 15mm 14.8mm; }
+    .contact-section { margin: 10px 0 0; }
+    h1 { letter-spacing: normal; }
+    .contact-list { display: flex; flex-wrap: wrap; column-gap: 12px; }
+    .contact-list li { margin: 0; }
+    .language-list li { display: inline-block; margin: 0 12px 0 0; }
+    .contact-list + .contact-list { margin-top: 2px; }
+    .skill-group h3, .skill-group p { display: inline; }
+    .skill-group h3 { color: var(--ink); }
+    .role-company strong { font-weight: 600; color: var(--ink); }
+    @page { size: A4; margin: 13mm 14mm; }
     @media print {
+      html { line-height: 1.38; }
+      .role:nth-of-type(n+3):nth-of-type(-n+5) { line-height: 1.52; margin-bottom: 30px; }
+      .role:nth-of-type(n+3):nth-of-type(-n+5) li { margin-bottom: 8px; }
+      .role:nth-of-type(3), .role:nth-of-type(6) { break-before: page; }
+      .contact-list li a { overflow-wrap: normal; }
       .resume-page { max-width: none; margin: 0; padding: 0; }
       p, li { orphans: 3; widows: 3; }
       a { text-decoration: underline; }
@@ -184,60 +209,27 @@
       <div class="resume-heading">
         <h1>Renaud Lapoële</h1>
         <p class="professional-title">Ingénieur logiciel senior - Applications web &amp; Produit</p>
-        <p class="professional-focus">Front-end | UX &amp; accessibilité | API &amp; backend | Leadership technique</p>
+        <p class="professional-focus">Front-end <span class="separator">|</span> UX et accessibilité <span class="separator">|</span> API et back-end <span class="separator">|</span> Leadership technique</p>
+        <section class="contact-section" aria-label="Coordonnées">
+          <ul class="contact-list">
+            <li><span>Angers, France</span></li>
+            <li><i class="fa-regular fa-envelope icon" aria-hidden="true"></i>email: <a href="mailto:rlapoele@gmail.com">rlapoele@gmail.com</a></li>
+          </ul>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-earth-americas icon" aria-hidden="true"></i><a href="https://renaudlapoele.me/">renaudlapoele.me</a></li>
+            <li><i class="fa-brands fa-linkedin icon" aria-hidden="true"></i><a href="https://www.linkedin.com/in/renaud-lapo%C3%ABle-167106/">linkedin.com/in/renaud-lapoële-167106/</a></li>
+            <li><i class="fa-brands fa-github icon" aria-hidden="true"></i><a href="https://github.com/rlapoele">github.com/rlapoele</a></li>
+          </ul>
+        </section>
       </div>
     </header>
 
     <main>
-      <section class="contact-section" aria-labelledby="contact-title">
-        <h2 class="section-heading" id="contact-title">Coordonnées</h2>
-        <ul class="contact-list">
-          <li>
-          <span>Angers, FRANCE</span></li>
-          <li><i class="fa-regular fa-envelope icon" aria-hidden="true"></i><a href="mailto:rlapoele@gmail.com">rlapoele@gmail.com</a></li>
-          <li><i class="fa-brands fa-linkedin icon" aria-hidden="true"></i><a href="https://www.linkedin.com/in/renaud-lapo%C3%ABle-167106/">LinkedIn</a></li>
-          <li><i class="fa-brands fa-github icon" aria-hidden="true"></i><a href="https://github.com/rlapoele">GitHub</a></li>
-          <li><i class="fa-solid fa-earth-americas icon" aria-hidden="true"></i><a href="https://renaudlapoele.me/">https://renaudlapoele.me/</a></li>
-        </ul>
-      </section>
-
       <section class="summary-section" aria-labelledby="summary-title">
         <h2 class="section-heading" id="summary-title">
           <span>Profil</span>
         </h2>
-        <p class="summary-copy">Je conçois et développe des applications web en associant une expertise front-end à une expérience en développement backend, UX, accessibilité et pilotage produit. J’aime traduire des besoins métier complexes en interfaces claires et faciles à utiliser. Chez Cisco, j’ai piloté le développement d’applications destinées à un réseau mondial de partenaires, tout en restant activement impliqué dans le développement logiciel. Aujourd’hui, j’intègre l’IA à mon processus de développement, en gardant la maîtrise des choix techniques, de la qualité du code et des tests.</p>
-      </section>
-
-      <section class="skills-section" aria-labelledby="skills-title">
-        <h2 class="section-heading" id="skills-title">Compétences</h2>
-        <div class="skill-group">
-          <h3>Développement front-end</h3>
-          <p>React, Redux, TypeScript, JavaScript, Astro, Vue.js, Angular, HTML, CSS, Tailwind CSS, Architecture de composants, Design systems</p>
-        </div>
-        <div class="skill-group">
-          <h3>Backend et données</h3>
-          <p>Node.js, NestJS, API REST, expérience Java et Spring Boot chez Cisco, SQL, PL/SQL, Oracle, Intégration ERP</p>
-        </div>
-        <div class="skill-group">
-          <h3>Produit, UX et analyse métier</h3>
-          <p>Product Ownership, Découverte produit, UX/UI Design, Prototypage, Analyse des besoins, Modélisation des règles métier, Spécifications fonctionnelles, Priorisation</p>
-        </div>
-        <div class="skill-group">
-          <h3>Leadership technique</h3>
-          <p>Choix techniques, Mentorat, Revues de code, Programmation en binôme, Animation d’ateliers, Gestion des parties prenantes</p>
-        </div>
-        <div class="skill-group">
-          <h3>Livraison et qualité</h3>
-          <p>Git, CI/CD, Jenkins, Maven, Vitest, Playwright, Jest, JUnit, Tests fonctionnels</p>
-        </div>
-        <div class="skill-group">
-          <h3>Développement assisté par IA</h3>
-          <p>Codex, Instructions aux agents, Gestion du contexte, Développement incrémental, Revue et vérification du code</p>
-        </div>
-        <div class="skill-group">
-          <h3>Accessibilité</h3>
-          <p>Interfaces accessibles, Pratiques WCAG / RGAA, Navigation au clavier, Gestion du focus</p>
-        </div>
+        <p class="summary-copy">Je conçois et développe des applications web qui traduisent des besoins métier complexes en interfaces intuitives et accessibles. Chez Cisco, j’ai associé développement logiciel, leadership technique et pilotage produit au service d’un réseau mondial de partenaires.</p>
       </section>
 
       <section class="experience-section" aria-labelledby="experience-title">
@@ -247,23 +239,19 @@
 
         <article class="role">
           <h3>Fondateur - Développement indépendant de logiciels et de produits</h3>
-          <p class="role-company">YunikApps | France</p>
-          <p class="date">05/2024 - Aujourd'hui</p>
+          <p class="role-company"><span><strong>YunikApps</strong> | France</span> <span class="date">05/2024 - Aujourd'hui</span></p>
           <ul>
-            <li>Développement et déploiement de <a href="https://web-production-2e0a66.up.railway.app">Video Session Builder</a>, un exercice de recrutement avec React, recherche, intégration API côté serveur et brouillon local persistant.</li>
-            <li>Développement et déploiement d’<a href="https://agentflowfrontend-production.up.railway.app">AgentFlow Live</a>, une simulation de workflows NestJS/RxJS et Astro/React : suivi en temps réel, récupération après reconnexion et tests automatisés.</li>
-            <li>Création de <a href="https://github.com/rlapoele/ai-assisted-project-workflow-skill">workflows réutilisables pour les agents IA</a> : collaboration projet, implémentation front-end, contexte, incréments délimités, revue et vérification.</li>
-            <li>Utilisation de Codex du design au déploiement, avec remise en question des propositions, revue de code et tests manuels dans le navigateur.</li>
-            <li>Poursuite de Product Engineering Workbench, mise en pratique de la formation et certification Access42 et conseil bénévole ponctuel.</li>
-            <li>Développement de pages Astro en rendu côté serveur et d’endpoints API ; tests avec Vitest et Playwright sur les projets indépendants.</li>
+            <li>Conception et développement de <strong>YunikFlow</strong>, un ensemble d’outils permettant aux équipes de préserver les exigences, les décisions techniques et les connaissances projet entre les sessions de développement assisté par IA, indépendamment du fournisseur d’IA utilisé.</li>
+            <li>Développement et déploiement d’<a href="https://agentflowfrontend-production.up.railway.app"><strong>AgentFlow Live</strong></a>, une application full-stack de simulation de workflows automatisés, avec suivi des exécutions en temps réel, gestion des reconnexions et tests automatisés, basée sur NestJS, RxJS, Astro et React.</li>
+            <li>Conception et déploiement de <a href="https://web-production-2e0a66.up.railway.app"><strong>Video Session Builder</strong></a>, un exercice de recrutement permettant de rechercher des vidéos, de composer des sessions et de conserver des brouillons localement, avec React et une intégration API côté serveur.</li>
+            <li>Mise en place de <a href="https://github.com/rlapoele/ai-assisted-project-workflow-skill"><strong>pratiques d’ingénierie assistée par IA</strong></a> couvrant les spécifications, l’implémentation, la revue de code et les tests, tout en conservant la maîtrise des décisions techniques, de la qualité et de la livraison.</li>
           </ul>
-          <p class="role-skills"><strong>Compétences et technologies :</strong> React, TypeScript, Astro, NestJS, Rendu côté serveur, RxJS, API web, Vitest, Playwright, Codex, Revue de code, Accessibilité</p>
+          <p class="role-skills"><strong>Technologies :</strong> React, TypeScript, Astro, NestJS, RxJS, Vitest, Playwright, Codex</p>
         </article>
 
         <article class="role">
           <h3>Ingénieur Front-End senior / Tech Lead / Product Owner</h3>
-          <p class="role-company">Cisco Systems | France</p>
-          <p class="date">07/2019 - 05/2024</p>
+          <p class="role-company"><span><strong>Cisco Systems</strong> | France</span> <span class="date">07/2019 - 05/2024</span></p>
           <ul>
             <li>Pilotage du développement front-end de deux plateformes mondiales de recherche de partenaires, adoption de React et encadrement technique d’une équipe allant jusqu’à six développeurs.</li>
             <li>Refonte de Cisco Partner Locator avec des spécialistes UX pour faciliter la comparaison des partenaires par services, expertises et zone géographique. Les enquêtes menées après la refonte ont révélé une nette amélioration de la satisfaction des clients et partenaires.</li>
@@ -272,13 +260,12 @@
             <li>Priorisation des développements selon les besoins métier et accompagnement des développeurs par des revues de code et du travail en binôme.</li>
             <li>Pilotage produit de plusieurs versions d’une application Salesforce mondiale reliant les contrats des partenaires directs à leur classification. Accompagnement d’un Product Owner métier débutant.</li>
           </ul>
-          <p class="role-skills"><strong>Compétences et technologies :</strong> React, Redux, JavaScript, HTML, CSS, Tailwind CSS, Java, API REST, Jest, JUnit, Maven, Jenkins, Architecture UI, UX, Leadership technique, Responsabilité produit</p>
+          <p class="role-skills"><strong>Technologies :</strong> React, Redux, JavaScript, Tailwind CSS, Java, API REST, Jest, JUnit, Maven, Jenkins</p>
         </article>
 
         <article class="role">
           <h3>UX Lead / Ingénieur Front-End</h3>
-          <p class="role-company">Cisco Systems | France</p>
-          <p class="date">08/2016 - 06/2019</p>
+          <p class="role-company"><span><strong>Cisco Systems</strong> | France</span> <span class="date">08/2016 - 06/2019</span></p>
           <ul>
             <li>Contribution à la refonte de Partner Self Service, plateforme mondiale de Cisco, et introduction d’AngularJS. Les partenaires ont notamment souligné la facilité de mise à jour des informations de leur entreprise.</li>
             <li>Conception et participation au développement de tableaux de bord décisionnels interactifs permettant aux responsables de comptes d’analyser les performances des partenaires et de préparer leurs revues commerciales trimestrielles.</li>
@@ -286,55 +273,74 @@
             <li>Introduction de pratiques de conception centrées utilisateur au sein de plusieurs équipes, à travers la réalisation de maquettes, de prototypes interactifs et de parcours utilisateurs. Animation de présentations techniques sur l’architecture et les pratiques de développement front-end.</li>
             <li>Développement, à mon initiative, d’un framework CSS modulaire explorant les styles utilitaires, les mises en page responsive, les design tokens et la génération automatisée de guides de styles.</li>
           </ul>
-          <p class="role-skills"><strong>Compétences et technologies :</strong> JavaScript, ES6, AngularJS, Angular, Vue.js, HTML, CSS, LESS, Sass, Gulp, Webpack, UX/UI Design, Prototypage, Architecture de composants, Design tokens</p>
+          <p class="role-skills"><strong>Technologies :</strong> JavaScript (ES6), AngularJS, Angular, Vue.js, LESS, Sass, Gulp, Webpack</p>
         </article>
 
         <article class="role">
           <h3>Analyste IT / Tech Lead</h3>
-          <p class="role-company">Cisco Systems | France</p>
-          <p class="date">03/2008 - 07/2016</p>
+          <p class="role-company"><span><strong>Cisco Systems</strong> | France</span> <span class="date">03/2008 - 07/2016</span></p>
           <ul>
             <li>Représentation de la région EMEA et consolidation des besoins de quatre régions du monde pour Global Deal Registration, initiative stratégique de refonte du modèle mondial de tarification et de remise des partenaires Cisco.</li>
             <li>Animation d’ateliers internationaux auprès de dirigeants métier et de responsables de programmes. Traduction de règles complexes d’éligibilité, de tarification et de cumul des remises en spécifications fonctionnelles.</li>
             <li>Contribution à l’analyse des besoins, à la conception des interfaces et aux tests fonctionnels des modules de gestion des opportunités commerciales et des devis de Cisco Commerce Workspace.</li>
             <li>Expertise métier et coordination technique sur plusieurs applications de gestion des partenaires, d’adhésion et d’administration des programmes.</li>
           </ul>
-          <p class="role-skills"><strong>Compétences et technologies :</strong> Analyse métier, Ingénierie des exigences, Modélisation des règles métier, Spécifications fonctionnelles, Gestion des parties prenantes, Animation d’ateliers, UX/UI Design, Tests fonctionnels, Leadership technique</p>
+          <p class="role-skills"><strong>Compétences :</strong> Analyse métier, Ingénierie des exigences, Modélisation des règles métier, Spécifications fonctionnelles, Gestion des parties prenantes, Animation d’ateliers, Conception UX/UI, Tests fonctionnels</p>
         </article>
 
         <article class="role">
           <h3>Ingénieur logiciel</h3>
-          <p class="role-company">Cisco Systems | San José, Californie, États-Unis</p>
-          <p class="date">02/2007 - 02/2008</p>
+          <p class="role-company"><span><strong>Cisco Systems</strong> | San José, Californie, États-Unis</span> <span class="date">02/2007 - 02/2008</span></p>
           <ul>
             <li>Mission d’un an au siège de Cisco pour apporter mon expertise des règles d’éligibilité et de remise des partenaires au développement de la plateforme mondiale Partner Deal Registration.</li>
             <li>Contribution à l’analyse des besoins, aux spécifications fonctionnelles, à la conception UX/UI et au développement Oracle PL/SQL.</li>
             <li>Pilotage de la localisation de l’application, accompagnement d’une équipe de traducteurs sur la terminologie métier et coordination des tests de localisation.</li>
           </ul>
-          <p class="role-skills"><strong>Compétences et technologies :</strong> Oracle, SQL, PL/SQL, Analyse des besoins, Spécifications fonctionnelles, UX/UI Design, Localisation d’applications, Tests fonctionnels</p>
+          <p class="role-skills"><strong>Technologies :</strong> Oracle, SQL, PL/SQL</p>
         </article>
 
         <article class="role">
           <h3>Ingénieur logiciel</h3>
-          <p class="role-company">Cisco Systems | France</p>
-          <p class="date">03/1998 - 01/2007</p>
+          <p class="role-company"><span><strong>Cisco Systems</strong> | France</span> <span class="date">03/1998 - 01/2007</span></p>
           <ul>
             <li>Conception et développement d’applications web full-stack pour les équipes métier de la région EMEA, avec une prise en charge autonome de plusieurs applications, du recueil des besoins et de la conception UX/UI jusqu’au déploiement, à la maintenance et au support.</li>
             <li>Automatisation de processus métier liés aux prêts de matériel de démonstration et à la régularisation des taxes sur les factures, avec intégration à Oracle ERP et autonomisation des équipes financières.</li>
             <li>Développement d’une application de gestion des devis partenaires en Java et Oracle, intégrant plusieurs devises, des grilles tarifaires régionales et le calcul automatique des remises selon les qualifications des partenaires et l’éligibilité des produits.</li>
           </ul>
-          <p class="role-skills"><strong>Compétences et technologies :</strong> Java, JSP, JavaScript, HTML, CSS, Oracle Database, SQL, PL/SQL, Oracle Web Application, Intégration ERP, Développement full-stack, Analyse des besoins, UX/UI Design</p>
+          <p class="role-skills"><strong>Technologies :</strong> Java, JSP, JavaScript, HTML, CSS, Oracle Database, PL/SQL, Oracle Web Application</p>
         </article>
+      </section>
 
-        <article class="role">
-          <h3>Premières expériences techniques</h3>
-          <p class="role-company">Université de Nantes, Hegler France et Celia | France</p>
-          <p class="date">1994 - 1997</p>
-          <ul>
-            <li>Support technique, création de pages web, administration système, conception de bases de données et développement d'applications Microsoft Access.</li>
-          </ul>
-          <p class="role-skills"><strong>Compétences et technologies :</strong> Support technique, Développement web, Administration système, Conception de bases de données, Microsoft Access</p>
-        </article>
+      <section class="skills-section" aria-labelledby="skills-title">
+        <h2 class="section-heading" id="skills-title">Compétences</h2>
+        <div class="skill-group">
+          <h3>Développement front-end:</h3>
+          <p>React, Redux, TypeScript, JavaScript, Astro, Vue.js, Angular, HTML, CSS, Tailwind CSS, Architecture de composants, Design systems</p>
+        </div>
+        <div class="skill-group">
+          <h3>Backend et données:</h3>
+          <p>Node.js, NestJS, API REST, expérience Java et Spring Boot chez Cisco, SQL, PL/SQL, Oracle, Intégration ERP</p>
+        </div>
+        <div class="skill-group">
+          <h3>Produit, UX et analyse métier:</h3>
+          <p>Product Ownership, Découverte produit, UX/UI Design, Prototypage, Analyse des besoins, Modélisation des règles métier, Spécifications fonctionnelles, Priorisation</p>
+        </div>
+        <div class="skill-group">
+          <h3>Leadership technique:</h3>
+          <p>Choix techniques, Mentorat, Revues de code, Programmation en binôme, Animation d’ateliers, Gestion des parties prenantes</p>
+        </div>
+        <div class="skill-group">
+          <h3>Livraison et qualité:</h3>
+          <p>Git, CI/CD, Jenkins, Maven, Vitest, Playwright, Jest, JUnit, Tests fonctionnels</p>
+        </div>
+        <div class="skill-group">
+          <h3>Développement assisté par IA:</h3>
+          <p>Codex, Instructions aux agents, Gestion du contexte, Développement incrémental, Revue et vérification du code</p>
+        </div>
+        <div class="skill-group">
+          <h3>Accessibilité:</h3>
+          <p>Interfaces accessibles, Pratiques WCAG / RGAA, Navigation au clavier, Gestion du focus</p>
+        </div>
       </section>
 
       <section class="education-section" aria-labelledby="education-title">
@@ -343,15 +349,15 @@
         </h2>
         <article class="education-item">
           <h3>Maîtrise, Informatique et Génie logiciel</h3>
-          <p>Université de Nantes</p>
+          <p><span>Université de Nantes</span> <span class="date">1996</span></p>
         </article>
         <article class="education-item">
           <h3>Licence, Informatique et Génie logiciel</h3>
-          <p>Université de Nantes</p>
+          <p><span>Université de Nantes</span> <span class="date">1995</span></p>
         </article>
         <article class="education-item">
           <h3>DUT, Informatique et Génie logiciel</h3>
-          <p>Université de Nantes</p>
+          <p><span>Université de Nantes</span> <span class="date">1992 - 1994</span></p>
         </article>
       </section>
 
@@ -361,8 +367,7 @@
         </h2>
         <article class="certificate-item">
           <h3><a href="https://certificate.bcdiploma.com/check/A5B83C3A8F1FAC493938BB27FBB0F509A0D418B9803F5D6D00BB736DDAED0EFAVEpoSTBnMjNUY0c2TUNtWEZ5MkxsWm1pU250YlVma2RpelZkdWRMTzkwU0dvcFBZ">&OpenCurlyDoubleQuote;Développer des sites web accessibles et conformes au RGAA&CloseCurlyDoubleQuote;</a></h3>
-          <p>Access42</p>
-          <p class="date">10/2024</p>
+          <p><span>Access42</span> <span class="date">10/2024</span></p>
         </article>
       </section>
 
@@ -370,13 +375,13 @@
         <h2 class="section-heading" id="languages-title">Langues</h2>
         <ul class="language-list">
           <li>
-            <strong>Français</strong> (langue maternelle)
+            <strong>Français</strong> (Langue maternelle)
           </li>
           <li>
-            <strong>Anglais</strong> (courant)
+            <strong>Anglais</strong> (Courant, C1)
           </li>
           <li>
-            <strong>Espagnol</strong> (notions)
+            <strong>Espagnol</strong> (Notions, A1)
           </li>
         </ul>
       </section>

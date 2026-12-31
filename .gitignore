@@ -42,3 +42,9 @@ Thumbs.db
 # Project notes and archived drafts
 docs/
 .archives/
+
+# Application résumés are private. Only the no-phone (_np) variants belong in Git.
+/print/rlapoele_resume_web_product_*.html
+/print/rlapoele_resume_web_product_*.pdf
+!/print/rlapoele_resume_web_product_*_np.html
+!/print/rlapoele_resume_web_product_*_np_*.pdf

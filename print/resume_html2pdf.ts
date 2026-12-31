@@ -101,29 +101,6 @@ async function waitForImages(page: import("playwright").Page) {
 }
 
 async function preparePdf(page: import("playwright").Page) {
-  // Keep the HTML's single-column order; expose contact URLs to text parsers.
-  await page.evaluate(() => {
-    const contactLinks = document.querySelectorAll<HTMLAnchorElement>(
-      ".contact-section a"
-    );
-
-    for (const link of contactLinks) {
-      const href = link.href;
-
-      if (href.startsWith("mailto:")) {
-        link.textContent = href.slice("mailto:".length);
-      } else if (href.includes("linkedin.com")) {
-        const url = new URL(href);
-        const displayUrl = `${url.hostname.replace(/^www\./, "")}${decodeURI(url.pathname)}`;
-        link.textContent = `LinkedIn: ${displayUrl}`;
-      } else if (href.includes("github.com")) {
-        const url = new URL(href);
-        const displayUrl = `${url.hostname.replace(/^www\./, "")}${decodeURI(url.pathname)}`;
-        link.textContent = `GitHub: ${displayUrl}`;
-      }
-    }
-  });
-
   await page.addStyleTag({ content: `
     /* Decorative icon-font glyphs must not become extracted contact text. */
     .icon[aria-hidden="true"] { display: none !important; }

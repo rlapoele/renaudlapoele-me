@@ -2,6 +2,10 @@
 
 Concise history of meaningful agent-made changes.
 
+## 2027-01-01
+
+- Updated the bilingual three-page résumé templates and website downloads. Verified the production build, PDF contents and links. Only no-phone variants are tracked.
+
 ## 2026-12-30
 
 - Updated both résumé subtitles, profiles and skills, including the independent project technology list. Verified four-page PDFs and matching website downloads in the production build.
