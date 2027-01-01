@@ -1,4 +1,12 @@
+import { linkedInUrl } from "@content/config";
 import type { ResumeType } from "@content/i18n/resume/Types.ts";
+
+const sectionLabels = {
+  profile: "Profil",
+  overview: "Aperçu",
+  career: "Parcours",
+  contact: "Contact"
+};
 
 export const resumeFR: ResumeType = {
   data: {
@@ -26,7 +34,7 @@ export const resumeFR: ResumeType = {
         image: {
           url: "https://renaudlapoele.me/images/og/og-image-renaud-lapoele-fr.jpg",
           secureUrl: "https://renaudlapoele.me/images/og/og-image-renaud-lapoele-fr.jpg",
-          alt: "Renaud Lapoële — Ingénieur logiciel senior, Applications web & Produit. Front-end, API, backend, UX et accessibilité.",
+          alt: "Renaud Lapoële - Ingénieur logiciel senior, Applications web & Produit. Front-end, API, backend, UX et accessibilité.",
           width: "1200",
           height: "630",
           type: "image/jpeg",
@@ -81,7 +89,7 @@ export const resumeFR: ResumeType = {
             "Wireframing"
           ],
           "sameAs": [
-            "https://www.linkedin.com/in/renaud-lapo%C3%ABle-167106/",
+            linkedInUrl,
             "https://github.com/rlapoele"
           ]
         }
@@ -107,7 +115,7 @@ export const resumeFR: ResumeType = {
         title: "Contributions marquantes",
         items: [
           {
-            title: "Cisco Partner Locator — Simplifier la recherche de partenaires",
+            title: "Cisco Partner Locator - Simplifier la recherche de partenaires",
             description: "Une première refonte avait réduit une interface de recherche complexe à un seul champ. Les clients devaient toutefois connaître les qualifications de Cisco. Avec les designers UX, j’ai recentré la recherche sur les rôles et les compétences des partenaires, une refonte qui s’est accompagnée d’une satisfaction accrue des clients et des partenaires, selon les enquêtes réalisées par Cisco.",
             detailsTitle: "Intégrer React à une application Java existante",
             details: [
@@ -471,11 +479,10 @@ export const resumeFR: ResumeType = {
       },
     },
     contact: {
-      title:
-        "Construisons de meilleurs produits numériques",
-      description:
-        "Que ce soit pour un poste permanent, une mission freelance ou un besoin spécifique en ingénierie orienté produit, n’hésitez pas à me contacter.",
-      note: "Réponse généralement sous 24 à 48 heures.",
+      title: "Faisons connaissance",
+      description: "Vous recherchez un ingénieur logiciel senior pour rejoindre votre équipe ou vous accompagner dans un projet d’application web ? Je serais ravi d’en discuter avec vous.",
+      availability: "Je suis ouvert aux CDI, aux CDD et aux missions freelance.",
+      note: "Je réponds généralement sous 24 à 48 heures.",
     },
 
     footer: {
@@ -493,9 +500,9 @@ export const resumeFR: ResumeType = {
           closeTriggerLabel: "Fermer le menu de navigation",
         },
         navItems: {
-          about: { label: "Profil" },
+          about: { label: sectionLabels.profile },
           careerOverview: {
-            label: "Aperçu",
+            label: sectionLabels.overview,
             items: {
               impacts: { label: "Contributions" },
               works: { label: "Projets" },
@@ -503,7 +510,7 @@ export const resumeFR: ResumeType = {
             },
           },
           careerDetails: {
-            label: "Parcours",
+            label: sectionLabels.career,
             items: {
               experiences: { label: "Expérience" },
               education: { label: "Formation" },
@@ -511,7 +518,7 @@ export const resumeFR: ResumeType = {
               languages: { label: "Langues" },
             },
           },
-          contact: { label: "Contact" }
+          contact: { label: sectionLabels.contact }
         }
       },
       settings: {
@@ -542,27 +549,27 @@ export const resumeFR: ResumeType = {
 
     sections: {
       hero: {
+        label: sectionLabels.profile,
         links: {
           toContactForm: "Me contacter",
           resumeDownload: "Télécharger mon CV",
         }
       },
       careerOverview: {
-        label: "Aperçu de la carrière",
+        label: sectionLabels.overview,
         selectedImpact: { label: "Cisco Systems" },
         selectedWork: { label: "YunikApps" },
         skills: { label: "Compétences" },
       },
       careerDetails: {
-        label: "Informations complémentaires",
-        experiences: { label: "Parcours" },
+        label: sectionLabels.career,
         certifications: { label: "Certifications" },
         education: { label: "Formation" },
         languages: { label: "Langues" },
       },
       contact: {
-        label: "Contact",
-        cardLabel: "Contactez-moi",
+        label: sectionLabels.contact,
+        linkedInLabel: "Me retrouver sur LinkedIn",
         form: {
           ariaLabel: "Formulaire de contact",
           inputs: {
@@ -573,30 +580,28 @@ export const resumeFR: ResumeType = {
             },
             name: {
               label: "Nom",
-              placeholder: "Votre nom",
               errorMessages: {
-                required: "Votre nom est requis",
-                min: "{MIN} caractères minimum sont requis",
-                max: "{MAX} caractères maximum sont acceptés",
+                required: "Indiquez votre nom.",
+                min: "Saisissez au moins {MIN} caractères.",
+                max: "Saisissez au maximum {MAX} caractères.",
               }
             },
             email: {
-              label: "Email",
-              placeholder: "vous@entreprise.com",
+              label: "Adresse e-mail",
               errorMessages: {
-                required: "Votre email est nécessaire",
-                email: "Merci d'indiquer une adresse mail valide",
-                min: "{MIN} caractères minimum sont requis",
-                max: "{MAX} caractères maximum sont acceptés",
+                required: "Indiquez votre adresse e-mail.",
+                email: "Indiquez une adresse e-mail valide.",
+                min: "Saisissez au moins {MIN} caractères.",
+                max: "Saisissez au maximum {MAX} caractères.",
               }
             },
             message: {
               label: "Message",
-              placeholder: "Décrivez brièvement le contexte, le poste ou le projet.",
+              placeholder: "Parlez-moi brièvement du poste ou du projet.",
               errorMessages: {
-                required: "Un message est obligatoire",
-                min: "{MIN} caractères minimum sont requis",
-                max: "{MAX} caractères maximum sont acceptés"
+                required: "Saisissez un message.",
+                min: "Saisissez au moins {MIN} caractères.",
+                max: "Saisissez au maximum {MAX} caractères."
               }
             },
             subject: {
@@ -607,9 +612,9 @@ export const resumeFR: ResumeType = {
               }
             }
           },
-          requiredFieldMessage: "Information requise",
+          requiredFieldMessage: "Tous les champs sont obligatoires.",
           notifications: {
-            success: "Votre message a bien été envoyé. Merci de m'avoir contacté!",
+            success: "Merci ! Votre message a bien été envoyé.",
             validation: "Certains champs demandent votre attention. Vérifiez le formulaire puis réessayez.",
             sessionExpired: "Cette session de formulaire a expiré. Merci de renvoyer votre message.",
             rateLimited: "Trop de tentatives en peu de temps. Merci d'attendre quelques minutes avant de réessayer.",
@@ -620,9 +625,9 @@ export const resumeFR: ResumeType = {
           controls: {
             submitButton: {
               labels: {
-                send: "Envoyer votre message",
-                sending: "Envoi en cours...",
-                done: "Message envoyé!",
+                send: "Envoyer le message",
+                sending: "Envoi en cours…",
+                done: "Message envoyé !",
               }
             }
           }
@@ -631,7 +636,7 @@ export const resumeFR: ResumeType = {
     },
     misc: {
       poweredBy: "Propulsé par ",
-      responseTime: "Réponse sous 24 à 48 heures",
+      skipToMainContent: "Aller au contenu principal",
       scrollToTopA11yLabel: "Retour en haut de la page",
     },
     footer: {

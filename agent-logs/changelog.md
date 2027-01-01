@@ -4,6 +4,14 @@ Concise history of meaningful agent-made changes.
 
 ## 2027-01-01
 
+- Matched English and French section labels to the navigation and kept the three Career cards visible. Preserved the previous fragment links and simplified mobile navigation. Addressed form and skip-link accessibility, contrast, reduced motion, text resizing and back-to-top placement. Verified both languages with Astro checks, production build, Playwright, axe and Pa11y, including keyboard navigation and simulated form responses.
+
+- Removed the three Additional Information heading icons and aligned each card’s content with its heading. Verified both languages at 320, 390 and 1440 px, Astro diagnostics and the production build.
+
+- Shared the Additional Information heading typography across Career Overview and Contact through `c-section-group-heading`. Verified matching styles in both languages and themes at four widths, keyboard disclosure behaviour, Astro diagnostics and the production build.
+
+- Revised the bilingual Contact card, LinkedIn link, field layout and validation feedback. Fixed delayed form resets and retry labels. Verified desktop and mobile layouts, enlarged text, sampled contrast, keyboard and emulated touch input, mocked failure and success responses, Astro diagnostics and the production build. No email was sent.
+
 - Replaced six bilingual Additional Information cards with three, using the Access42 certificate title, grouped qualifications and CEFR levels. Verified responsive layouts in both themes, keyboard and emulated touch navigation, Astro diagnostics and the production build. All 12 production preview deep-link checks passed. Initial scrolling was intermittent on the dev server.
 
 - Made Professional Experience visible by default and grouped certifications, education and languages under a bilingual disclosure. Preserved navigation anchors and used the Heroicons outline map-pin. Verified responsive layouts, disclosure controls, direct links, keyboard and touch navigation, sampled contrast, Astro diagnostics and the production build.

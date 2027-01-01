@@ -148,9 +148,14 @@ const jsonLdSchema = {
   <body>
     <div class="relative min-h-full">
       <div class="c-grid-overlay"></div>
-      <div class="relative w-full">
-        <a href="#main-content" class="c-skip-link">Skip to main content</a>
-        <Header locale={locale} siteUrl={siteUrl} navItemsData={navItemsData} navItemLabels={resume.ui.header.navigation} settings={resume.ui.header.settings} />
+      <div class="relative w-full @container">
+        <a href="#main-content" class="c-skip-link">{resume.ui.misc.skipToMainContent}</a>
+        <Header locale={locale}
+                siteUrl={siteUrl}
+                navItemsData={navItemsData}
+                navItemLabels={resume.ui.header.navigation}
+                settings={resume.ui.header.settings}
+                scrollToTopLabel={resume.ui.misc.scrollToTopA11yLabel} />
         <main id="main-content" tabindex="-1" role="main">
           <slot />
         </main>

@@ -1,14 +1,16 @@
 ---
-import type { ContactType, ContactUIType} from "@content/i18n/resume/Types";
+import type { ContactType, ContactUIType } from "@content/i18n/resume/Types";
+import { linkedInUrl } from "@content/config";
 
 import { combineCssClasses } from "@scripts/shared/combineCssClasses.ts";
 import { DOM_ELEMENT_IDS } from "@scripts/shared/contactForm/domElementIds.ts";
 import { CONTACT_FORM_INPUT_MIN_MAX_LENGTHS } from "@scripts/shared/contactForm/validation.ts";
-import {objectKeyValueArrayToString} from "@scripts/shared/objectKeyValueArrayToString.ts";
-import {objectToObjectArray} from "@scripts/shared/objectToObjectArray.ts";
+import { objectKeyValueArrayToString } from "@scripts/shared/objectKeyValueArrayToString.ts";
+import { objectToObjectArray } from "@scripts/shared/objectToObjectArray.ts";
 
 import Container from "@components/layout/Container.astro";
-import SectionHeading from "@components/ui/SectionHeading.astro";
+import Icon from "@components/ui/Icon.astro";
+import IconLinkedIn from "@components/ui/brand/IconLinkedIn.astro";
 import Card from "@components/ui/Card.astro";
 import Spinner from "@components/ui/Spinner.astro";
 import FormField from "@components/ui/FormField.astro";
@@ -27,7 +29,7 @@ const {
   class: className = ''
 } = Astro.props as Props;
 
-const baseCssClasses = 'l-section print:hidden';
+const baseCssClasses = 'print:hidden';
 const classes = combineCssClasses(baseCssClasses, className);
 
 const minLengthName = CONTACT_FORM_INPUT_MIN_MAX_LENGTHS.NAME.MIN;
@@ -37,39 +39,38 @@ const maxLengthEmail = CONTACT_FORM_INPUT_MIN_MAX_LENGTHS.EMAIL.MAX;
 const minLengthMessage = CONTACT_FORM_INPUT_MIN_MAX_LENGTHS.MESSAGE.MIN;
 const maxLengthMessage = CONTACT_FORM_INPUT_MIN_MAX_LENGTHS.MESSAGE.MAX;
 
-const initialSubmitButtonTextLabel = contentLabels. form.controls.submitButton.labels.send;
+const initialSubmitButtonTextLabel = contentLabels.form.controls.submitButton.labels.send;
 ---
-<div>
-  <Container><h2 id="contact" tabindex="-1" class="c-section-group-heading mbe-10">{contentLabels.label}</h2></Container>
-
 <section class={classes} aria-labelledby="contact">
   <Container>
-    <Card
-      as="section"
-      variant="section"
-      padding="xl"
-      aria-labelledby="contact-card-title"
-      aria-describedby="contact-card-description contact-card-note">
-      <div class="grid gap-10 lg:gap-20 lg:grid-cols-[0.95fr_1.35fr]">
+    <h2 id="contact" tabindex="-1" class="c-section-group-heading mb-6">{contentLabels.label}</h2>
+
+    <Card as="div" variant="section" padding="md" class="@container sm:p-8">
+      <div class="grid gap-3 @2xl:grid-cols-[1fr_1.35fr] @2xl:gap-12">
         <div>
-          <SectionHeading
-            sectionId="contact-card"
-            title={content.title}
-            label={contentLabels.cardLabel}
-            isHeaderStatic={true}/>
-          <p id="contact-card-description" class="mt-4 max-w-lg leading-relaxed text-ink-secondary">{content.description}</p>
-          <p id="contact-card-note" class="mt-6 text-sm text-ink-tertiary">{content.note}</p>
+          <h3 id="contact-card-title" class="font-serif text-2xl leading-snug text-balance wrap-anywhere sm:text-3xl">{content.title}</h3>
+          <p class="mt-3 leading-normal text-pretty text-ink-secondary">{content.description}</p>
+          <p class="mt-3 font-semibold text-pretty">{content.availability}</p>
+          <p class="mt-3 flex items-start gap-2 text-sm text-pretty text-ink-secondary @2xl:mt-4">
+            <Icon type="clock" class="mt-0.5 size-4 shrink-0" strokeWidth={2} />
+            {content.note}
+          </p>
+          <a class="c-text-link mt-1 inline-flex items-center gap-2 py-2 text-sm font-semibold" href={linkedInUrl} target="_blank" rel="noopener">
+            <IconLinkedIn class="size-4 shrink-0" aria-hidden="true" />
+            {contentLabels.linkedInLabel}
+            <Icon type="external-link" class="size-3.5 shrink-0" strokeWidth={2} />
+          </a>
         </div>
 
         <form
           novalidate
+          class="@container min-w-0 border-line-subtle @max-2xl:border-t @max-2xl:pt-4"
           id={DOM_ELEMENT_IDS.CONTACT_FORM}
           aria-label={contentLabels.form.ariaLabel}
           data-notification-messages={objectKeyValueArrayToString(objectToObjectArray(contentLabels.form.notifications))}
         >
-          <fieldset id={DOM_ELEMENT_IDS.CONTACT_FORM_FIELDSET} class="grid gap-8">
-
-            <p class="flex items-center justify-end gap-1 text-xs text-ink-tertiary"><span aria-hidden="true" class="c-required-field-indicator">*</span>{contentLabels.form.requiredFieldMessage}</p>
+          <fieldset id={DOM_ELEMENT_IDS.CONTACT_FORM_FIELDSET} class="grid min-w-0">
+            <legend class="mb-3 text-sm text-ink-secondary sm:mb-4">{contentLabels.form.requiredFieldMessage}</legend>
 
             <input
               id={DOM_ELEMENT_IDS.CONTACT_FORM_INPUT_TOKEN}
@@ -88,7 +89,7 @@ const initialSubmitButtonTextLabel = contentLabels. form.controls.submitButton.l
             />
             <span id={DOM_ELEMENT_IDS.CONTACT_FORM_ERROR_MESSAGE_LOCALE} class="hidden"></span>
 
-            <div class="grid gap-x-4 gap-y-8 2xl:grid-cols-2">
+            <div class="grid items-start gap-x-4 @sm:grid-cols-2">
 
               <FormField
                 id={DOM_ELEMENT_IDS.CONTACT_FORM_INPUT_NAME}
@@ -96,7 +97,6 @@ const initialSubmitButtonTextLabel = contentLabels. form.controls.submitButton.l
                 label={contentLabels.form.inputs.name.label}
                 inputType="text"
                 autocomplete="name"
-                placeholder={contentLabels.form.inputs.name.placeholder}
                 errorMessages={objectKeyValueArrayToString(objectToObjectArray(contentLabels.form.inputs.name.errorMessages))}
                 errorMessageId={DOM_ELEMENT_IDS.CONTACT_FORM_ERROR_MESSAGE_NAME}
                 minlength={minLengthName}
@@ -110,7 +110,6 @@ const initialSubmitButtonTextLabel = contentLabels. form.controls.submitButton.l
                 label={contentLabels.form.inputs.email.label}
                 inputType="email"
                 autocomplete="email"
-                placeholder={contentLabels.form.inputs.email.placeholder}
                 errorMessages={objectKeyValueArrayToString(objectToObjectArray(contentLabels.form.inputs.email.errorMessages))}
                 errorMessageId={DOM_ELEMENT_IDS.CONTACT_FORM_ERROR_MESSAGE_EMAIL}
                 minlength={minLengthEmail}
@@ -138,7 +137,7 @@ const initialSubmitButtonTextLabel = contentLabels. form.controls.submitButton.l
               name="message"
               label={contentLabels.form.inputs.message.label}
               fieldType="textarea"
-              rows={7}
+              rows={5}
               autocomplete="off"
               placeholder={contentLabels.form.inputs.message.placeholder}
               errorMessages={objectKeyValueArrayToString(objectToObjectArray(contentLabels.form.inputs.message.errorMessages))}
@@ -148,20 +147,19 @@ const initialSubmitButtonTextLabel = contentLabels. form.controls.submitButton.l
               required
             />
 
-            <div class="flex flex-wrap items-center gap-4 pt-2">
-              <button id={DOM_ELEMENT_IDS.CONTACT_FORM_BUTTON_SUBMIT}
-                      type="submit"
-                      class="c-button gap-x-2"
-                      data-text-labels={objectKeyValueArrayToString(objectToObjectArray(contentLabels.form.controls.submitButton.labels))}>
-                <Spinner dataSize="md"/><span id={DOM_ELEMENT_IDS.CONTACT_FORM_SUBMIT_BUTTON_TEXT_LABEL}>{initialSubmitButtonTextLabel}</span>
-              </button>
-            </div>
+            <button
+              id={DOM_ELEMENT_IDS.CONTACT_FORM_BUTTON_SUBMIT}
+              type="submit"
+              class="c-button group w-full sm:w-fit"
+              data-text-labels={objectKeyValueArrayToString(objectToObjectArray(contentLabels.form.controls.submitButton.labels))}
+            >
+              <Spinner dataSize="md" />
+              <span id={DOM_ELEMENT_IDS.CONTACT_FORM_SUBMIT_BUTTON_TEXT_LABEL}>{initialSubmitButtonTextLabel}</span>
+              <Icon type="paper-airplane" class="size-4 shrink-0 group-disabled:hidden" />
+            </button>
           </fieldset>
         </form>
-
       </div>
     </Card>
-
   </Container>
 </section>
-</div>

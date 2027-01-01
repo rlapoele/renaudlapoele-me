@@ -1,7 +1,7 @@
 import { createColorThemeManager } from "@scripts/client/colorThemeManagement.ts";
 import { createContactFormManager } from "@scripts/client/contactFormManagement.ts";
 import { createNotificationManager } from "@scripts/client/notificationManagement.ts";
-import {createNavigationManager} from "@scripts/client/navigationManagement.ts";
+import { setupNavigation } from "@scripts/client/navigationManagement.ts";
 import { defineIconElement } from "@components/wc/Icon.ts";
 
 function setup(): void {
@@ -9,8 +9,10 @@ function setup(): void {
 
   const ctm = createColorThemeManager();
   const nm = createNotificationManager();
-  const cfm = createContactFormManager({ disabledElementIDsOnProcessing: ['rl-site-link', 'rl-settings-bar-language-selector'], notificationManager: nm });
-  const navm = createNavigationManager();
+  const cfm = createContactFormManager({
+    disabledElementIDsOnProcessing: ['rl-site-link', 'rl-settings-bar-language-selector', 'rl-settings-menu-language-selector'],
+    notificationManager: nm
+  });
 
   ctm.setup();
   ctm.init();
@@ -21,8 +23,7 @@ function setup(): void {
   cfm.setup();
   cfm.init();
 
-  navm.setup();
-  navm.init();
+  setupNavigation();
 }
 
 export function setupInteractions(): void {

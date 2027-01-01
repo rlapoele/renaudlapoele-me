@@ -5,7 +5,7 @@ import { combineCssClasses } from "@scripts/shared/combineCssClasses.ts";
 
 type Props = {
   id: string;
-  label: string;
+  label?: string;
   title: string;
   class?: string;
   containerClass?: string;
@@ -25,9 +25,9 @@ const {
   isHeadingStatic = false
 } = Astro.props as Props;
 
-const sectionClasses = combineCssClasses("l-section", className);
+const sectionClasses = combineCssClasses("l-section @container", className);
 const containerClasses = combineCssClasses(
-  "grid gap-8 lg:grid-cols-[0.95fr_2fr] items-start",
+  "grid w-full min-w-0 gap-8 lg:@3xl:grid-cols-[0.95fr_2fr] items-start",
   containerClass
 );
 ---

@@ -120,7 +120,7 @@
   --rl-color-line-subtle:  var(--rl-color-neutral-450);
 
   /* ===== ACCENT ===== */
-  --rl-color-accent-primary:      var(--rl-color-accent-600);
+  --rl-color-accent-primary:      color-mix(in srgb, var(--rl-color-accent-600) 90%, black);
   --rl-color-accent-primary-soft: var(--rl-color-accent-200);
   --rl-color-accent-primary-inverted: var(--rl-color-accent-300);
 
@@ -138,13 +138,13 @@
   --rl-color-success-toast: var(--rl-color-green-50);
   --rl-color-success-paint: var(--rl-color-green-50);
   --rl-color-success-ink:   var(--rl-color-green-500);
-  --rl-color-success-line:  var(--rl-color-green-200);
+  --rl-color-success-line:  var(--rl-color-green-400);
   --rl-color-success-outline: var(--rl-color-green-100);
 
   /* ===== ERROR ===== */
   --rl-color-error-toast: var(--rl-color-red-100);
   --rl-color-error-paint: var(--rl-color-red-100);
-  --rl-color-error-ink:   var(--rl-color-red-600);
+  --rl-color-error-ink:   var(--rl-color-red-800);
   --rl-color-error-line:  var(--rl-color-red-600);
   --rl-color-error-outline: var(--rl-color-red-400);
 
@@ -212,8 +212,8 @@
     /* ===== ERROR ===== */
     --rl-color-error-toast: var(--rl-color-red-900);
     --rl-color-error-paint: var(--rl-color-red-950);
-    --rl-color-error-ink:   var(--rl-color-red-600);
-    --rl-color-error-line:  var(--rl-color-red-600);
+    --rl-color-error-ink:   var(--rl-color-red-300);
+    --rl-color-error-line:  var(--rl-color-red-500);
     --rl-color-error-outline: var(--rl-color-red-400);
 
   }
@@ -228,6 +228,9 @@
    ================================ */
 
 @theme {
+  /* Leave room for the floating button outside the 64rem content column. */
+  --container-wide: 69rem;
+
   /* Fonts */
   --font-sans: "Urbanist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Lora", "Georgia", serif;
@@ -324,7 +327,9 @@
 @layer base {
   html {
     font-size: var(--rl-root-font-size);
-    scroll-behavior: smooth;
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
     scroll-padding-block-start: var(--rl-header-height);
   }
 
@@ -442,7 +447,7 @@
       color: var(--color-accent-primary);
       text-decoration-color: var(--color-accent-primary);
     }
-    &[data-original-href] {
+    &[inert] {
       opacity: 0.4;
       cursor: not-allowed;
       pointer-events: none;
@@ -561,7 +566,7 @@
       scale: 0.99;
     }
 
-    &[inert], &:disabled, &[aria-disabled="true"], &[aria-pressed="true"], &[data-original-href] {
+    &[inert], &:disabled, &[aria-disabled="true"], &[aria-pressed="true"] {
       opacity: 0.4;
       cursor: not-allowed;
       pointer-events: none;
@@ -776,19 +781,12 @@
   -------------------------------------------------------------------------------
   */
   .c-section__heading {
-    @media screen and (min-width: 64rem) {
-      &.c-section__heading--dynamic {
-        position: sticky;
-        top: calc(var(--rl-header-height) + 1ch);
-      }
-    }
-
     & .c-section__heading__label {
       font-size: var(--text-base);
       font-weight: var(--font-weight-medium);
       text-transform: uppercase;
       letter-spacing: var(--tracking-wider);
-      color: var(--color-ink-tertiary);
+      @apply text-ink-secondary dark:text-ink-tertiary;
       margin-block-end: calc(var(--spacing) * 3);
     }
 
@@ -812,56 +810,39 @@
     gap: calc(var(--spacing) * 0.5);
     font-size: var(--text-sm);
     font-weight: var(--font-weight-medium);
-    padding-block-end: calc(var(--spacing) * 1);
-
-    & .c-form-field__label {
-      display: inline-flex;
-      align-items: center;
-      gap: calc(var(--spacing) * 1);
-      font-weight: var(--font-weight-semibold);
-      color: var(--color-ink-primary);
-
-      > span:not(.c-required-field-indicator) {
-        display: inline-block;
-      }
-    }
 
     & .c-form-field__input-wrapper {
       position: relative;
-      display: inline-flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
       align-items: center;
-      width: 100%;
-
-      &:has(textarea) {
-        align-items: flex-start;
-      }
     }
 
     & .c-form-field__success-indicator {
-      display:none;
+      display: none;
+      grid-row: 1 / 2;
       width: calc(var(--spacing) * 5);
       height: calc(var(--spacing) * 5);
       color: var(--color-success-line);
     }
 
     & .c-form-field__error-message {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      padding-block: calc(var(--spacing) * 1);
+      /* Keep the next control in place when validation runs on blur. */
+      min-height: calc(var(--spacing) * 6);
+      padding-block: var(--spacing);
       color: var(--color-error-ink);
       font-size: var(--text-xs);
       font-weight: var(--font-weight-bold);
+      line-height: 1.25;
     }
 
-
     & .c-form-field__input {
-      display: inline-flex;
       border-radius: var(--radius-sm);
-      border: 2px solid var(--color-line-subtle);
+      border: 2px solid --alpha(var(--color-ink-tertiary) / 85%);
+      @apply dark:border-ink-tertiary/55;
       outline: none;
       background: var(--color-paint-base);
+      font-size: max(var(--text-base), 16px);
       width: 100%;
       padding-inline-start: calc(var(--spacing) * 4);
       padding-inline-end: calc(var(--spacing) * 9);
@@ -870,20 +851,18 @@
       transition: border-color 0.2s ease-in-out;
 
       &::placeholder {
-        color: --alpha(var(--color-ink-tertiary) / 80%);
+        color: var(--color-ink-secondary);
+        font-size: var(--text-sm);
       }
 
       &:focus-visible {
-        border-color: var(--color-focus-ring);
+        outline: 2px solid var(--color-focus-ring);
+        outline-offset: 2px;
       }
 
       &[data-is-valid="true"] {
         border-color: var(--color-success-line);
         background: --alpha(var(--color-success-line)/8%);
-
-        &:focus-visible {
-          outline: 2px solid var(--color-success-outline);
-        }
 
         & + * + .c-form-field__success-indicator {
           display: inline-block;
@@ -893,16 +872,7 @@
       &[data-is-valid="false"] {
         border-color: var(--color-error-line);
         background-color: var(--color-error-paint);
-
-        & + .c-form-field__error-message {
-          display: inline-block;
-        }
-
-        &:focus-visible {
-          outline: 2px solid var(--color-error-outline);
-        }
       }
-
     }
 
     &:has([id$="subject"]) {
@@ -912,21 +882,6 @@
       height: 1px;
       overflow: hidden;
     }
-
-  }
-
-
-
-  /*
-  -------------------------------------------------------------------------------
-     C-REQUIRED-FIELD-INDICATOR
-  -------------------------------------------------------------------------------
-  */
-  .c-required-field-indicator {
-    display: inline-block;
-    color: var(--color-accent-primary);
-    font-size: var(--text-lg);
-    font-weight: var(--font-weight-medium);
   }
 
   rl-icon {
@@ -1033,105 +988,22 @@
     }
   }
 
-  .c-career-details {
-    margin-block-end: calc(var(--spacing) * 19);
-
-    &::details-content {
-      opacity: 0;
-      /*overflow: hidden;*/
-      transition:
-        opacity 150ms ease,
-        content-visibility 300ms ease allow-discrete;
-    }
-
-    &[open] {
-
-      &::details-content {
-        /*overflow: auto;*/
-        opacity: 1;
-      }
-    }
-  }
-
-  .c-career-details-summary {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    cursor: pointer;
-
-    &::marker, &::-webkit-details-marker  {
-      display: none;
-    }
-  }
-
-  .c-career-details-icon {
-    rotate: 0;
-    transition: rotate 150ms ease;
-  }
-
-  .c-career-details[open] .c-career-details-icon {
-    rotate: 90deg;
-  }
-
   .c-section-group-heading {
     font-family: var(--font-sans);
     font-size: var(--text-3xl);
-    font-weight: var(--font-weight-extralight);
+    font-weight: var(--font-weight-light);
     letter-spacing: var(--tracking-wide);
     color: var(--color-accent-primary);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
     text-transform: uppercase;
-
-    @media (min-width: 40rem) {
-      font-size: var(--text-4xl);
-    }
-
-    &.c-section-group-heading--interactive {
-      outline: 2px dashed --alpha(var(--color-line-subtle)/75%);
-      outline-offset: .5rem;
-
-      transition: outline-color 150ms ease;
-
-      @media(min-width: 40rem) {
-        outline-offset: 1rem;
-      }
-
-      &:hover, &:focus {
-        outline-color: var(--color-line-default);
-      }
-    }
-  }
-
-  .dark .c-section-group-heading {
-    font-weight: var(--font-weight-thin);
-  }
-
-  .c-career-details[open] .c-section-group-heading--interactive {
-    outline-color: transparent;
-  }
-
-  .c-scroll-to-top {
-    position: fixed;
-    /*z-index: var(--rl-z-index-scroll-to-top);*/
-    right: calc(var(--spacing) * 4);
-    bottom: calc(var(--spacing) * 4);
-    display: grid;
-    place-items: center;
-    opacity: 1;
-    pointer-events: auto;
-
-    @media (min-width: 80rem) {
-      right: calc(var(--spacing) * 6);
-      bottom: calc(var(--spacing) * 6);
-    }
+    @apply sm:text-3xl lg:text-4xl;
   }
 
   /* Progressive enhancement */
   @supports (animation-timeline: scroll()) and (animation-range: 0 1px) {
-    .c-scroll-to-top {
-      opacity: 0;
-      pointer-events: none;
+    .c-scroll-to-top:not(:focus-visible) {
+      visibility: hidden;
       animation-name: reveal-scroll-to-top;
       animation-duration: 1ms; /* required for some engines */
       animation-timing-function: linear;
@@ -1141,13 +1013,27 @@
     }
     @keyframes reveal-scroll-to-top {
       from {
+        visibility: hidden;
         opacity: 0;
-        pointer-events: none;
       }
       to {
+        visibility: visible;
         opacity: 1;
-        pointer-events: auto;
       }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog, dialog::backdrop, .c-skip-link, .c-button, .c-card, .c-toast-container .c-toast {
+      transition: none;
+    }
+
+    .c-button:hover, .c-button:active, .c-button.c-button--icon:hover, .c-card.c-card--interactive:hover {
+      scale: none;
+    }
+
+    .c-button.c-button--processing > .c-spinner {
+      animation: none;
     }
   }
 

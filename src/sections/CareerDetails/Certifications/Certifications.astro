@@ -9,7 +9,7 @@ type Props = {
 
 const { content, sectionLabel } = Astro.props as Props;
 ---
-<section id="certifications" tabindex="-1" aria-label={sectionLabel} class="space-y-5 md:col-span-2">
+<section id="certifications" tabindex="-1" aria-label={sectionLabel} class="space-y-5 col-span-full">
   {content.items.map((certification) => (
     <Certification certification={certification} />
   ))}

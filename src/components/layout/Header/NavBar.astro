@@ -20,7 +20,7 @@ const {
   class: className = ""
 } = Astro.props as Props;
 
-const baseCssClasses = "hidden xl:flex flex-nowrap items-center justify-center";
+const baseCssClasses = "hidden xl:@wide:flex flex-nowrap items-center justify-center";
 const classes = combineCssClasses(baseCssClasses, className);
 
 const navItemLabelLookup = {
@@ -47,7 +47,7 @@ const navItemLabelLookup = {
             <div class="relative group">
               <a href={item.url} class="uppercase c-nav-link text-sm font-semibold dark:font-medium pbs-6 pbe-6 inline-flex items-center gap-0.5">
                 <span>{navItemLabelLookup[item.key].label}</span>
-                <Icon isDecorative={true} type="chevron-right" class="transition-[rotate] duration-150 group-hover:rotate-90 group-focus-within:rotate-90 size-2.5 opacity-60" strokeWidth={2.5}/>
+                <Icon isDecorative={true} type="chevron-right" class="motion-safe:transition-[rotate] duration-150 group-hover:rotate-90 group-focus-within:rotate-90 size-2.5 opacity-60" strokeWidth={2.5}/>
               </a>
 
               <Card as="div" variant="menu" padding="sm" class="hidden group-hover:block group-focus-within:block absolute top-14 left-1/2 -translate-x-1/2">

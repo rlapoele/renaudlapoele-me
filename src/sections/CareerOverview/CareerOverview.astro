@@ -18,7 +18,7 @@ const {
 const baseCssClasses = "pbs-10";
 const classes = combineCssClasses(baseCssClasses, className);
 ---
-<div class={classes}>
+<section class={classes} aria-labelledby="career-overview">
   <Container><h2 id="career-overview" tabindex="-1" class="c-section-group-heading mbe-10">{contentLabels.label}</h2></Container>
   <div class="space-y-28">
     <!-- Keep existing links to #snapshot pointing to the contributions. -->
@@ -28,4 +28,4 @@ const classes = combineCssClasses(baseCssClasses, className);
     <Projects content={content.selectedWork} sectionLabel={contentLabels.selectedWork.label}/>
     <Skills content={content.skills} sectionLabel={contentLabels.skills.label}  />
   </div>
-</div>
+</section>

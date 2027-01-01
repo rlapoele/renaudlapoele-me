@@ -50,24 +50,21 @@ const navItemLabelLookup = {
             navItem.items.length > 0
               ?
                 <a id={`rl-navmenu-link-${navItem.key}`}
-                   class="c-nav-link block py-1 uppercase text-ink-tertiary hover:text-accent-primary"
-                   href={navItem.url}
-                   data-dialog-id={MENU_ELEMENT_IDS.MENU_NAV}>{navItemLabelLookup[navItem.key].label}</a>
+                   class="c-nav-link block py-1 uppercase text-ink-secondary dark:text-ink-tertiary hover:text-accent-primary"
+                   href={navItem.url}>{navItemLabelLookup[navItem.key].label}</a>
                 <ul class="pbs-0.5 mbe-2">
                   {navItem.items.map((subItem) => (
                     <li>
                       <a id={`rl-navmenu-link-${subItem.key}`}
                          class="c-nav-link block py-1 text-sm leading-relaxed uppercase"
-                         href={subItem.url}
-                         data-dialog-id={MENU_ELEMENT_IDS.MENU_NAV}>{navItemLabelLookup[subItem.key].label}</a>
+                         href={subItem.url}>{navItemLabelLookup[subItem.key].label}</a>
                     </li>
                   ))}
                 </ul>
               :
                 <a id={`rl-navmenu-link-${navItem.key}`}
-                   class="c-nav-link block py-1 uppercase text-ink-tertiary hover:text-accent-primary"
-                   href={navItem.url}
-                   data-dialog-id={MENU_ELEMENT_IDS.MENU_NAV}>{navItemLabelLookup[navItem.key].label}</a>
+                   class="c-nav-link block py-1 uppercase text-ink-secondary dark:text-ink-tertiary hover:text-accent-primary"
+                   href={navItem.url}>{navItemLabelLookup[navItem.key].label}</a>
           }
         </li>
       ))}

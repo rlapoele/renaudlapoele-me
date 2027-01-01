@@ -1,7 +1,7 @@
 ---
 import type { ExperienceItemType } from "@content/i18n/resume/Types";
 import Icon from "@components/ui/Icon.astro";
-import TechnicalDetails from "@sections/CareerOverview/TechnicalDetails.astro";
+import TechnicalDetails from "@sections/shared/TechnicalDetails.astro";
 
 type Props = { experience: ExperienceItemType };
 const { experience } = Astro.props as Props;
@@ -17,9 +17,9 @@ const { id, role, startDate, endDate, location, summary, projectsLinkLabel, exam
     ]}
   ></span>
 
-  <h6 id={`${id}-title`} class="text-lg font-semibold leading-6 text-balance">{role}</h6>
+  <h5 id={`${id}-title`} class="text-lg font-semibold leading-6 text-balance">{role}</h5>
   <p id={`${id}-meta`} class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
-    <span class="font-semibold text-accent-primary brightness-90 dark:brightness-100">
+    <span class="font-semibold text-accent-primary">
       <time datetime={startDate.dateTime}>{startDate.label}</time> –
       {endDate.dateTime ? <time datetime={endDate.dateTime}>{endDate.label}</time> : endDate.label}
     </span>

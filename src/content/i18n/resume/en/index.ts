@@ -1,4 +1,12 @@
+import { linkedInUrl } from "@content/config";
 import type { ResumeType } from "@content/i18n/resume/Types.ts";
+
+const sectionLabels = {
+  profile: "Profile",
+  overview: "Overview",
+  career: "Career",
+  contact: "Contact"
+};
 
 export const resumeEN : ResumeType = {
   data: {
@@ -26,7 +34,7 @@ export const resumeEN : ResumeType = {
         image: {
           url: "https://renaudlapoele.me/images/og/og-image-renaud-lapoele-en.jpg",
           secureUrl: "https://renaudlapoele.me/images/og/og-image-renaud-lapoele-en.jpg",
-          alt: "Renaud Lapoële — Senior Software Engineer, Web Applications & Product. Front-end, APIs, backend, UX and accessibility.",
+          alt: "Renaud Lapoële - Senior Software Engineer, Web Applications & Product. Front-end, APIs, backend, UX and accessibility.",
           width: "1200",
           height: "630",
           type: "image/jpeg",
@@ -81,7 +89,7 @@ export const resumeEN : ResumeType = {
             "Wireframing"
           ],
           "sameAs": [
-            "https://www.linkedin.com/in/renaud-lapo%C3%ABle-167106/",
+            linkedInUrl,
             "https://github.com/rlapoele"
           ]
         }
@@ -107,7 +115,7 @@ export const resumeEN : ResumeType = {
         title: "Selected contributions",
         items: [
           {
-            title: "Cisco Partner Locator — Simplifying partner search",
+            title: "Cisco Partner Locator - Simplifying partner search",
             description: "Our first redesign reduced a complex search interface to a single field. Customers still needed to understand Cisco’s qualifications. Working with UX designers, I refocused the search on partner roles and capabilities, with subsequent Cisco surveys showing greater satisfaction among customers and partners.",
             detailsTitle: "How I integrated React into an existing Java application",
             details: [
@@ -471,10 +479,10 @@ export const resumeEN : ResumeType = {
       },
     },
     contact: {
-      title: "Let’s build better digital products",
-      description:
-        "Whether you are hiring for a permanent role, looking for contract support, or exploring a product-facing engineering need, feel free to get in touch.",
-      note: "Usually replies within 24–48 hours.",
+      title: "Let’s talk",
+      description: "Are you looking for a senior software engineer to join your team or help with a web application project? I’d be happy to discuss how I could contribute.",
+      availability: "I’m open to permanent, fixed-term and freelance opportunities.",
+      note: "I usually reply within 24–48 hours.",
     },
 
     footer: {
@@ -492,9 +500,9 @@ export const resumeEN : ResumeType = {
           closeTriggerLabel: "Close navigation menu",
         },
         navItems: {
-          about: { label: "Profile" },
+          about: { label: sectionLabels.profile },
           careerOverview: {
-            label: "Overview",
+            label: sectionLabels.overview,
             items: {
               impacts: { label: "Contributions" },
               works: { label: "Projects" },
@@ -502,7 +510,7 @@ export const resumeEN : ResumeType = {
             },
           },
           careerDetails: {
-            label: "Career",
+            label: sectionLabels.career,
             items: {
               experiences: { label: "Experience" },
               certifications: { label: "Certifications" },
@@ -510,7 +518,7 @@ export const resumeEN : ResumeType = {
               languages: { label: "Languages" },
             },
           },
-          contact: { label: "Contact" }
+          contact: { label: sectionLabels.contact }
         }
       },
       settings: {
@@ -541,27 +549,27 @@ export const resumeEN : ResumeType = {
 
     sections: {
       hero: {
+        label: sectionLabels.profile,
         links: {
           toContactForm: "Get in touch",
           resumeDownload: "Download CV",
         }
       },
       careerOverview: {
-        label: "Career overview",
+        label: sectionLabels.overview,
         selectedImpact: { label: "Cisco Systems" },
         selectedWork: { label: "YunikApps" },
         skills: { label: "Skills" },
       },
       careerDetails: {
-        label: "Additional information",
-        experiences: { label: "Career" },
+        label: sectionLabels.career,
         education: { label: "Education" },
         certifications: { label: "Certifications" },
         languages: { label: "Languages" },
       },
       contact: {
-        label: "Contact",
-        cardLabel: "Get in touch",
+        label: sectionLabels.contact,
+        linkedInLabel: "Connect on LinkedIn",
         form: {
           ariaLabel: "Contact form",
           inputs: {
@@ -572,30 +580,28 @@ export const resumeEN : ResumeType = {
             },
             name: {
               label: "Name",
-              placeholder: "Your name",
               errorMessages: {
-                required: "Your name is required",
-                min: "{MIN} characters minimum required",
-                max: "{MAX} characters maximum allowed",
+                required: "Enter your name.",
+                min: "Use at least {MIN} characters.",
+                max: "Use no more than {MAX} characters.",
               }
             },
             email: {
-              label: "Email",
-              placeholder: "you@company.com",
+              label: "Email address",
               errorMessages: {
-                required: "Your email is required",
-                email: "Please enter a valid email address",
-                min: "{MIN} characters minimum required",
-                max: "{MAX} characters maximum allowed",
+                required: "Enter your email address.",
+                email: "Enter a valid email address.",
+                min: "Use at least {MIN} characters.",
+                max: "Use no more than {MAX} characters.",
               }
             },
             message: {
               label: "Message",
-              placeholder: "Tell me a bit about the role, project, or context.",
+              placeholder: "Tell me a little about the role or project.",
               errorMessages: {
-                required: "A message is required",
-                min: "{MIN} characters minimum required",
-                max: "{MAX} characters maximum allowed",
+                required: "Enter a message.",
+                min: "Use at least {MIN} characters.",
+                max: "Use no more than {MAX} characters.",
               }
             },
             subject: {
@@ -606,9 +612,9 @@ export const resumeEN : ResumeType = {
               }
             }
           },
-          requiredFieldMessage: "Required information",
+          requiredFieldMessage: "All fields are required.",
           notifications: {
-            success: "Your message has been sent successfully. Thank you for contacting me!",
+            success: "Thank you! Your message has been sent.",
             validation: "Some fields need attention. Please review the form and try again.",
             sessionExpired: "This form session expired. Please try sending your message again.",
             rateLimited: "Too many attempts in a short time. Please wait a few minutes before retrying.",
@@ -620,7 +626,7 @@ export const resumeEN : ResumeType = {
             submitButton: {
               labels: {
                 send: "Send message",
-                sending: "Sending message...",
+                sending: "Sending…",
                 done: "Message sent!",
               }
             }
@@ -630,7 +636,7 @@ export const resumeEN : ResumeType = {
     },
     misc: {
       poweredBy: "Powered by ",
-      responseTime: "Usually replies within 24–48 hours",
+      skipToMainContent: "Skip to main content",
       scrollToTopA11yLabel: "Scroll to top",
     },
     footer: {

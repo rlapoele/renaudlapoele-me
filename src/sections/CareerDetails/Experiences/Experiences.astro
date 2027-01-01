@@ -5,23 +5,20 @@ import Section from "@components/layout/Section.astro";
 
 type Props = {
   content: ExperienceType;
-  sectionLabel: string;
 };
 
-const { content, sectionLabel } = Astro.props as Props;
+const { content } = Astro.props as Props;
 ---
 <Section
   id="experience"
-  label={sectionLabel}
   title={content.title}
-  headingClass="[&>h3]:text-ink-secondary"
   bodyClass="space-y-12"
 >
   {content.employers.map((employer) => (
     <div>
-      <h5 class="flex items-center gap-4 font-sans text-2xl font-bold"> <!-- after:h-px after:grow after:bg-line-default -->
+      <h4 class="flex items-center gap-4 font-sans text-2xl font-bold"> <!-- after:h-px after:grow after:bg-line-default -->
         {employer.name}
-      </h5>
+      </h4>
       <ol role="list" class="mt-4">
         {employer.roles.map((experience) => (
           <Experience experience={experience} />

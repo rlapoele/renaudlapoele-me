@@ -154,6 +154,7 @@ export type LanguageItemType = {
 export type ContactType = {
   title: string;
   description: string;
+  availability: string;
   note: string;
 };
 
@@ -305,7 +306,6 @@ export type FormUIType = {
     },
     name: {
       label: string,
-      placeholder: string,
       errorMessages: {
         required: string,
         min: string,
@@ -314,7 +314,6 @@ export type FormUIType = {
     },
     email: {
       label: string,
-      placeholder: string,
       errorMessages: {
         required: string,
         min: string,
@@ -362,11 +361,12 @@ export type FormUIType = {
 
 export type MiscUIType = {
   poweredBy: string;
-  responseTime: string;
+  skipToMainContent: string;
   scrollToTopA11yLabel: string;
 };
 
 export type HeroUIType = {
+  label: string;
   links: {
     toContactForm: string,
     resumeDownload: string,
@@ -382,7 +382,6 @@ export type CareerOverviewUIType = {
 
 export type CareerDetailsUIType = {
   label: string;
-  experiences: { label: string };
   education: { label: string };
   certifications: { label: string };
   languages: { label: string };
@@ -390,7 +389,7 @@ export type CareerDetailsUIType = {
 
 export type ContactUIType = {
   label: string;
-  cardLabel: string,
+  linkedInLabel: string;
   form: FormUIType;
 };
 

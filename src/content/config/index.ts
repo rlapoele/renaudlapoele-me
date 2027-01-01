@@ -1,5 +1,7 @@
 import type {ConfigType} from "@content/config/Types";
 
+export const linkedInUrl = "https://www.linkedin.com/in/renaud-lapo%C3%ABle-167106/";
+
 export const config: ConfigType = {
   header: {
     rl: {

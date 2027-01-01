@@ -1,14 +1,12 @@
 export function enableLinkElement(element: HTMLAnchorElement): void {
   if (element) {
-    element.href = element.dataset.originalHref ?? '#';;
-    delete element.dataset.originalHref;
+    element.inert = false;
   }
 }
 
 export function disableLinkElement(element: HTMLAnchorElement): void {
   if (element) {
-    element.dataset.originalHref = element.href;
-    element.href = '';
+    element.inert = true;
   }
 }
 

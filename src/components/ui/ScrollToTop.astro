@@ -1,0 +1,15 @@
+---
+import Icon from "@components/ui/Icon.astro";
+import { combineCssClasses } from "@scripts/shared/combineCssClasses.ts";
+
+type Props = {
+  label: string;
+  class?: string;
+};
+
+const { label, class: className } = Astro.props as Props;
+const classes = combineCssClasses("c-button c-button--icon c-scroll-to-top", className);
+---
+<a class={classes} href="#hero" title={label} aria-label={label}>
+  <Icon type="chevron-up" class="size-5 lg:size-4" isDecorative={true} />
+</a>

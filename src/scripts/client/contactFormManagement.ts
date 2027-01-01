@@ -191,6 +191,7 @@ export function createContactFormManager(options: CreateContactFormManagerOption
 
   let contactFormInputToken: HTMLInputElement | null = null;
   let tokenPromise: Promise<ContactFormTokenResult> | null = null;
+  let resetButtonLabelTimer: number | undefined;
 
   function showFieldErrorMessage(input: HTMLInputElement, errorMessageElement: HTMLElement, errorMessage: string): void {
     input.setAttribute('aria-invalid', 'true');
@@ -212,7 +213,7 @@ export function createContactFormManager(options: CreateContactFormManagerOption
     input.value = input.defaultValue;
   }
   function resetTokenField(input: HTMLInputElement): void {
-    input.value = input.defaultValue;
+    input.value = '';
     tokenPromise = null;
   }
 
@@ -431,13 +432,13 @@ export function createContactFormManager(options: CreateContactFormManagerOption
     notificationMessages: ContactFormNotificationMessagesType,
     notificationManager: CreateNotificationManagerType,
   ): void {
+    formInputs.forEach((formInput) => {
+      resetField(formInput, errorMessageElements[formInput.name]);
+    });
+    resetTokenField(tokenFormInput);
     submitButtonTextLabelElement.textContent = submitButtonLabels.done;
     notificationManager.notifySuccess(notificationMessages.success);
-    window.setTimeout(() => {
-      formInputs.forEach((formInput) => {
-        resetField(formInput, errorMessageElements[formInput.name]);
-      });
-      resetTokenField(tokenFormInput);
+    resetButtonLabelTimer = window.setTimeout(() => {
       submitButtonTextLabelElement.textContent = submitButtonLabels.send;
     }, 3000);
   }
@@ -450,11 +451,8 @@ export function createContactFormManager(options: CreateContactFormManagerOption
     notificationManager: CreateNotificationManagerType,
   ): void {
     logContactFormSubmitFailure(result);
+    submitButtonTextLabelElement.textContent = submitButtonLabels.send;
     notificationManager.notifyError(getContactFormFailureMessage(result, notificationMessages));
-
-    window.setTimeout(() => {
-      submitButtonTextLabelElement.textContent = submitButtonLabels.send;
-    }, 3000);
   }
 
   // Call the contact token endpoint to obtain a token with a server timestamp which
@@ -493,6 +491,8 @@ export function createContactFormManager(options: CreateContactFormManagerOption
         return;
       }
 
+      window.clearTimeout(resetButtonLabelTimer);
+      const hadFocus = submitButton.form?.contains(document.activeElement);
       setProcessing(true, submitButton, submitButtonTextLabelElement, submitButtonLabels, disabledElementsOnProcessing);
 
       const submitResult = await submitContactForm(formInputs, tokenFormInput);
@@ -505,6 +505,9 @@ export function createContactFormManager(options: CreateContactFormManagerOption
       }
 
       setProcessing(false, submitButton, submitButtonTextLabelElement, submitButtonLabels, disabledElementsOnProcessing);
+      if (hadFocus && document.activeElement === document.body) {
+        submitButton.focus({ preventScroll: true });
+      }
     }
   }
 

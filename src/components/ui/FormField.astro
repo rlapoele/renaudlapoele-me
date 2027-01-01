@@ -89,10 +89,7 @@ else {
 }
 ---
 <div class={classes} {...extendedFormFieldAttributes}>
-  <label for={id} class="c-form-field__label">
-    <span class="inline-block">{label}</span>
-    {required && <span aria-hidden="true" class="c-required-field-indicator">*</span>}
-  </label>
+  <label for={id} class="font-semibold text-ink-primary">{label}</label>
   <div class="c-form-field__input-wrapper">
     {
       fieldType === "textarea" ? (

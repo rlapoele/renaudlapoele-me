@@ -1,7 +1,6 @@
 ---
 import type { EducationDegreeType } from "@content/i18n/resume/Types";
 import Card from "@components/ui/Card.astro";
-import Icon from "@components/ui/Icon.astro";
 
 type Props = {
   content: EducationDegreeType;
@@ -11,18 +10,15 @@ type Props = {
 const { content, sectionLabel } = Astro.props as Props;
 ---
 <section id="education" tabindex="-1" aria-labelledby="education-title">
-  <Card as="div" padding="md" class="h-full sm:p-6 max-md:pe-8">
-    <h3 id="education-title" class="flex items-center gap-3 font-serif text-xl leading-snug sm:text-2xl">
-      <Icon type="academic-cap" class="size-6 shrink-0 text-accent-primary" strokeWidth={1.5} />
-      {sectionLabel}
-    </h3>
+  <Card as="div" padding="md" class="h-full sm:p-6">
+    <h3 id="education-title" class="font-serif text-2xl leading-snug text-balance wrap-anywhere sm:text-3xl">{sectionLabel}</h3>
     <p class="mt-4 font-semibold text-pretty">{content.fieldOfStudy}</p>
     <p class="mt-1 text-sm text-ink-secondary">{content.institution}</p>
     <dl class="mt-4 divide-y divide-line-subtle">
       {content.items.map(({ degree, years }) => (
         <div class="flex items-baseline justify-between gap-3 py-2 last:pb-0">
           <dt lang="fr">{degree}</dt>
-          <dd class="text-sm font-semibold text-accent-primary tabular-nums brightness-90 dark:brightness-100">{years}</dd>
+          <dd class="text-sm font-semibold text-accent-primary tabular-nums">{years}</dd>
         </div>
       ))}
     </dl>

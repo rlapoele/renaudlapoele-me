@@ -26,11 +26,11 @@ const arrowClasses = "c-button c-button--secondary c-button--icon motion-reduce:
     <figcaption class="mt-2 flex flex-col items-start gap-1 text-sm sm:flex-row sm:justify-between sm:gap-5">
       <span class="relative z-10 text-pretty text-ink-secondary">{preview.caption}</span>
       <a class={triggerClasses} href={preview.src} target="_blank" rel="noopener noreferrer">
-        <span>{labels.fullSize}<span class="sr-only"> — {projectName} ({labels.newTab})</span></span>
+        <span>{labels.fullSize}<span class="sr-only"> - {projectName} ({labels.newTab})</span></span>
         <Icon type="external-link" class="size-4 shrink-0"/>
       </a>
       <button type="button" class={`${triggerClasses} cursor-pointer`} aria-haspopup="dialog" aria-controls={id} hidden>
-        {labels.open} ({screenshots.length})<span class="sr-only"> — {projectName}</span>
+        {labels.open} ({screenshots.length})<span class="sr-only"> - {projectName}</span>
       </button>
     </figcaption>
   </figure>

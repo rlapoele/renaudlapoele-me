@@ -4,7 +4,7 @@ import type {HTMLTag} from "astro/types";
 
 type Props = {
   sectionId: string;
-  label: string;
+  label?: string;
   title: string;
   class?: string;
   isHeaderStatic?: boolean
@@ -21,14 +21,14 @@ const {
   isHeaderStatic = false,
   tag: SectionHeadingTagElement= "header",
   headingLabelTag: SectionHeadingLabelTagElement= "h3",
-  headingTitleTag: SectionHeadingTitleTagElement= "h4"
+  headingTitleTag: SectionHeadingTitleTagElement = label ? "h4" : "h3"
 
 } = Astro.props as Props;
-const baseCssClasses = isHeaderStatic ? "c-section__heading" : "c-section__heading c-section__heading--dynamic";
+const baseCssClasses = isHeaderStatic ? "c-section__heading" : "c-section__heading lg:@3xl:sticky lg:@3xl:top-[calc(var(--rl-header-height)+1ch)]";
 const classes = combineCssClasses(baseCssClasses, className);
 ---
 <SectionHeadingTagElement class={classes}>
-  <SectionHeadingLabelTagElement id={`${sectionId}-label`} class="c-section__heading__label">{label}</SectionHeadingLabelTagElement>
+  {label && <SectionHeadingLabelTagElement id={`${sectionId}-label`} class="c-section__heading__label">{label}</SectionHeadingLabelTagElement>}
   <SectionHeadingTitleTagElement id={`${sectionId}-title`} class="c-section__heading__title">{title}</SectionHeadingTitleTagElement>
 </SectionHeadingTagElement>
 
