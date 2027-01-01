@@ -486,8 +486,7 @@ export const resumeFR: ResumeType = {
     },
 
     footer: {
-      tagline:
-        "Concevoir des produits numériques utiles, utilisables et durables",
+      tagline: "Concevoir des produits numériques utiles, accessibles et durables.",
     },
   },
 
@@ -636,6 +635,8 @@ export const resumeFR: ResumeType = {
     },
     misc: {
       poweredBy: "Propulsé par ",
+      linkedInProfileLabel: "Profil LinkedIn",
+      gitHubProfileLabel: "Profil GitHub",
       skipToMainContent: "Aller au contenu principal",
       scrollToTopA11yLabel: "Retour en haut de la page",
     },

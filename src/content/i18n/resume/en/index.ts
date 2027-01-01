@@ -486,8 +486,7 @@ export const resumeEN : ResumeType = {
     },
 
     footer: {
-      tagline:
-        "Crafting usable, scalable, and thoughtful digital products",
+      tagline: "Building useful, accessible and lasting digital products.",
     },
   },
 
@@ -636,6 +635,8 @@ export const resumeEN : ResumeType = {
     },
     misc: {
       poweredBy: "Powered by ",
+      linkedInProfileLabel: "LinkedIn profile",
+      gitHubProfileLabel: "GitHub profile",
       skipToMainContent: "Skip to main content",
       scrollToTopA11yLabel: "Scroll to top",
     },

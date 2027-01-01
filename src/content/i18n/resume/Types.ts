@@ -361,6 +361,8 @@ export type FormUIType = {
 
 export type MiscUIType = {
   poweredBy: string;
+  linkedInProfileLabel: string;
+  gitHubProfileLabel: string;
   skipToMainContent: string;
   scrollToTopA11yLabel: string;
 };

@@ -4,6 +4,8 @@ Concise history of meaningful agent-made changes.
 
 ## 2027-01-01
 
+- Updated both footer taglines, localised the profile link names and left-aligned the technology credits with less bottom padding on stacked layouts. Verified the accessible names, both themes at seven widths from 320 to 1440 px, Astro diagnostics and the production build.
+
 - Matched English and French section labels to the navigation and kept the three Career cards visible. Preserved the previous fragment links and simplified mobile navigation. Addressed form and skip-link accessibility, contrast, reduced motion, text resizing and back-to-top placement. Verified both languages with Astro checks, production build, Playwright, axe and Pa11y, including keyboard navigation and simulated form responses.
 
 - Removed the three Additional Information heading icons and aligned each card’s content with its heading. Verified both languages at 320, 390 and 1440 px, Astro diagnostics and the production build.
