@@ -442,100 +442,31 @@ export const resumeFR: ResumeType = {
         ]
       },
       educationDegrees: {
-        title: 'Des bases solides en informatique et en génie logiciel',
+        fieldOfStudy: "Informatique et génie logiciel",
+        institution: "Université de Nantes, France",
         items: [
-          {
-            institution: "Université de Nantes",
-            degree: "Maîtrise",
-            location: "France",
-            fieldOfStudy: "Informatique et Génie Logiciel",
-            startDate: null,
-            endDate: {
-              label: "1996",
-              year: 1996,
-              month: null
-            },
-            duration: "1 an",
-            summary: null
-          },
-          {
-            institution: "Université de Nantes",
-            degree: "Licence",
-            location: "France",
-            fieldOfStudy: "Informatique et Génie Logiciel",
-            startDate: null,
-            endDate: {
-              label: "1995",
-              year: 1995,
-              month: null
-            },
-            duration: "1 an",
-            summary: null
-          },
-          {
-            institution: "Université de Nantes",
-            degree: "Diplôme Universitaire de Technologie (DUT)",
-            location: "France",
-            fieldOfStudy: "Informatique et Génie Logiciel",
-            startDate: null,
-            endDate: {
-              label: "1994",
-              year: 1994,
-              month: null
-            },
-            duration: "2 ans",
-            summary: null
-          },
-          {
-            institution: "Université de Nantes",
-            degree: "Baccalauréat",
-            location: "France",
-            fieldOfStudy: "Biologie et Mathématiques",
-            startDate: null,
-            endDate: {
-              label: "1992",
-              year: 1992,
-              month: null
-            },
-            duration: null,
-            summary: null
-          }
+          { degree: "Maîtrise", years: "1996" },
+          { degree: "Licence", years: "1995" },
+          { degree: "DUT", years: "1992–1994" }
         ]
       },
       certifications: {
-        title: 'Une démarche d’apprentissage continu tournée vers l’accessibilité',
         items: [
           {
-            name: "Développer des sites et des applications web accessibles",
+            name: "Développer des sites web accessibles (RGAA 4)",
             institution: "Access42",
-            fieldOfStudy: "Accessibilité",
-            startDate: null,
-            endDate: {
-              label: "Octobre 2024",
-              year: 2024,
-              month: 10
-            },
-            duration: null,
-            summary: null,
+            fieldOfStudy: "Accessibilité numérique",
+            date: { label: "Octobre 2024", dateTime: "2024-10" },
+            linkLabel: "Voir le certificat",
             certificateURL: "https://certificate.bcdiploma.com/check/A5B83C3A8F1FAC493938BB27FBB0F509A0D418B9803F5D6D00BB736DDAED0EFAVEpoSTBnMjNUY0c2TUNtWEZ5MkxsWm1pU250YlVma2RpelZkdWRMTzkwU0dvcFBZ"
           }
         ]
       },
       languages: {
-        title: 'Collaborer efficacement dans des environnements internationaux',
         items: [
-          {
-            name: "Français",
-            level: "Natif"
-          },
-          {
-            name: "Anglais",
-            level: "Courant"
-          },
-          {
-            name: "Espagnol",
-            level: "Notions"
-          }
+          { name: "Français", level: "Langue maternelle" },
+          { name: "Anglais", level: "Courant (C1)" },
+          { name: "Espagnol", level: "Notions (A1)" }
         ]
       },
     },

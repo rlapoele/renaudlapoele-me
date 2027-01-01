@@ -442,100 +442,31 @@ export const resumeEN : ResumeType = {
         ]
       },
       educationDegrees: {
-        title: 'Strong technical foundations in computer science',
+        fieldOfStudy: "Computer Science & Software Engineering",
+        institution: "Nantes University, France",
         items: [
-          {
-            institution: "Nantes University",
-            degree: "Master's Degree (Maîtrise)",
-            location: "France",
-            fieldOfStudy: "Computer Science and Software Engineering",
-            startDate: null,
-            endDate: {
-              label: "1996",
-              year: 1996,
-              month: null
-            },
-            duration: "1 year",
-            summary: null
-          },
-          {
-            institution: "Nantes University",
-            degree: "Bachelor's Degree (Licence)",
-            location: "France",
-            fieldOfStudy: "Computer Science and Software Engineering",
-            startDate: null,
-            endDate: {
-              label: "1995",
-              year: 1995,
-              month: null
-            },
-            duration: "1 year",
-            summary: null
-          },
-          {
-            institution: "Nantes University",
-            degree: "University Diploma of Technology (DUT)",
-            location: "France",
-            fieldOfStudy: "Computer Science and Software Engineering",
-            startDate: null,
-            endDate: {
-              label: "1994",
-              year: 1994,
-              month: null
-            },
-            duration: "2 years",
-            summary: null
-          },
-          {
-            institution: "Nantes University",
-            degree: "High School Diploma",
-            location: "France",
-            fieldOfStudy: "Biology and Mathematics",
-            startDate: null,
-            endDate: {
-              label: "1992",
-              year: 1992,
-              month: null
-            },
-            duration: null,
-            summary: null
-          }
+          { degree: "Maîtrise", years: "1996" },
+          { degree: "Licence", years: "1995" },
+          { degree: "DUT", years: "1992–1994" }
         ]
       },
       certifications: {
-        title: 'Continuous learning with a focus on accessibility',
         items: [
           {
-            name: "Développer des sites et des applications web accessibles",
+            name: "Developing accessible websites (RGAA 4)",
             institution: "Access42",
-            fieldOfStudy: "Accessibility",
-            startDate: null,
-            endDate: {
-              label: "October 2024",
-              year: 2024,
-              month: 10
-            },
-            duration: null,
-            summary: null,
+            fieldOfStudy: "Web accessibility",
+            date: { label: "October 2024", dateTime: "2024-10" },
+            linkLabel: "View certificate (in French)",
             certificateURL: "https://certificate.bcdiploma.com/check/A5B83C3A8F1FAC493938BB27FBB0F509A0D418B9803F5D6D00BB736DDAED0EFAVEpoSTBnMjNUY0c2TUNtWEZ5MkxsWm1pU250YlVma2RpelZkdWRMTzkwU0dvcFBZ"
           }
         ]
       },
       languages: {
-        title: 'Collaborating across global teams and cultures',
         items: [
-          {
-            name: "French",
-            level: "Native"
-          },
-          {
-            name: "English",
-            level: "Fluent"
-          },
-          {
-            name: "Spanish",
-            level: "Basic"
-          }
+          { name: "French", level: "Native" },
+          { name: "English", level: "Fluent (C1)" },
+          { name: "Spanish", level: "Basic (A1)" }
         ]
       },
     },

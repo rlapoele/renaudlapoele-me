@@ -102,12 +102,6 @@ export type SkillsType = {
   groups: SkillGroupType[];
 };
 
-export type GenericDateType = {
-  label: string;
-  year: number | null;
-  month: number | null;
-};
-
 export type ExperienceType = {
   title: string;
   employers: {
@@ -131,7 +125,6 @@ export type ExperienceItemType = {
 };
 
 export type CertificationsType = {
-  title: string;
   items: CertificationItemType[];
 };
 
@@ -139,31 +132,18 @@ export type CertificationItemType = {
   name: string;
   institution: string;
   fieldOfStudy: string;
-  startDate: GenericDateType | null;
-  endDate: GenericDateType | null;
-  duration: string | null;
-  summary: string | null;
-  certificateURL: string | null;
+  date: { label: string; dateTime: string };
+  certificateURL: string;
+  linkLabel: string;
 };
 
 export type EducationDegreeType = {
-  title: string;
-  items: EducationDegreeItemType[];
-};
-
-export type EducationDegreeItemType = {
-  institution: string;
-  degree: string;
-  location: string;
   fieldOfStudy: string;
-  startDate: GenericDateType | null;
-  endDate: GenericDateType | null;
-  duration: string | null;
-  summary: string | null;
+  institution: string;
+  items: { degree: string; years: string }[];
 };
 
 export type LanguageType = {
-  title: string;
   items: LanguageItemType[];
 };
 export type LanguageItemType = {

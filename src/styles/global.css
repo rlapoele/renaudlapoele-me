@@ -1066,10 +1066,6 @@
     }
   }
 
-  .c-career-details-content {
-    padding-block-start: calc(var(--spacing) * 10);
-  }
-
   .c-career-details-icon {
     rotate: 0;
     transition: rotate 150ms ease;

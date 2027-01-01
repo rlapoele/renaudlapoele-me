@@ -4,6 +4,8 @@ Concise history of meaningful agent-made changes.
 
 ## 2027-01-01
 
+- Replaced six bilingual Additional Information cards with three, using the Access42 certificate title, grouped qualifications and CEFR levels. Verified responsive layouts in both themes, keyboard and emulated touch navigation, Astro diagnostics and the production build. All 12 production preview deep-link checks passed. Initial scrolling was intermittent on the dev server.
+
 - Made Professional Experience visible by default and grouped certifications, education and languages under a bilingual disclosure. Preserved navigation anchors and used the Heroicons outline map-pin. Verified responsive layouts, disclosure controls, direct links, keyboard and touch navigation, sampled contrast, Astro diagnostics and the production build.
 
 - Simplified Professional Experience in English and French to six roles under two employers with a Cisco timeline and three expandable examples. Kept the outer Career Details disclosure. Verified the production build, Astro diagnostics, responsive layouts, keyboard and emulated touch navigation, direct links, reduced motion and sampled contrast.

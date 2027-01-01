@@ -1,20 +1,16 @@
 ---
-import type {CertificationItemType, CertificationsType} from "@content/i18n/resume/Types.ts";
-import Section from "@components/layout/Section.astro";
+import type { CertificationsType } from "@content/i18n/resume/Types";
 import Certification from "@sections/CareerDetails/Certifications/Certification/Certification.astro";
 
 type Props = {
-  content: CertificationsType,
-  sectionLabel: string
+  content: CertificationsType;
+  sectionLabel: string;
 };
 
-const {
-  content,
-  sectionLabel
-} = Astro.props as Props;
+const { content, sectionLabel } = Astro.props as Props;
 ---
-<Section id="certifications" label={sectionLabel} title={content.title} bodyClass="space-y-5">
-  { content.items.map((certification: CertificationItemType) => (
+<section id="certifications" tabindex="-1" aria-label={sectionLabel} class="space-y-5 md:col-span-2">
+  {content.items.map((certification) => (
     <Certification certification={certification} />
   ))}
-</Section>
+</section>
