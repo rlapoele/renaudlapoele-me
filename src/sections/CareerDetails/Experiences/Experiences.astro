@@ -19,10 +19,10 @@ const { content, sectionLabel } = Astro.props as Props;
 >
   {content.employers.map((employer) => (
     <div>
-      <h5 class="flex items-center gap-4 font-serif text-2xl font-medium after:h-px after:grow after:bg-line-default">
+      <h5 class="flex items-center gap-4 font-sans text-2xl font-bold"> <!-- after:h-px after:grow after:bg-line-default -->
         {employer.name}
       </h5>
-      <ol role="list" class="mt-6">
+      <ol role="list" class="mt-4">
         {employer.roles.map((experience) => (
           <Experience experience={experience} />
         ))}
