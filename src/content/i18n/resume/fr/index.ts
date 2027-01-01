@@ -145,82 +145,121 @@ export const resumeFR: ResumeType = {
         ],
       },
       selectedWork: {
-        title: "Sélection de projets",
+        title: "Projets indépendants",
+        gallery: {
+          open: "Voir les captures",
+          close: "Fermer la galerie",
+          previous: "Capture précédente",
+          next: "Capture suivante",
+          screenshot: "Capture",
+          of: "sur",
+          fullSize: "Taille réelle",
+          newTab: "nouvel onglet"
+        },
         items: [
           {
-            name: "Video Session Builder",
-            type: "Ingénierie front-end + UX & accessibilité",
-            description: "Une application responsive pour préparer des séances de découverte des métiers en vidéo, réalisée comme exercice de recrutement avec une API simulée fournie.",
-            highlights: [
-              "Conception d’un parcours du catalogue à la séance avec React, une interface responsive et des interactions au clavier accessibles",
-              "Implémentation de la recherche, des critères dans l’URL, de l’intégration API côté serveur et du brouillon local persistant",
-              "Développement assisté par IA avec revue de code, contrôles automatisés, tests manuels dans le navigateur et déploiement sur Railway"
+            name: "YunikFlow",
+            status: "En cours de développement",
+            description: [
+              "Des décisions importantes peuvent se perdre dans les conversations avec une IA. Il devient alors difficile de comprendre pourquoi une fonctionnalité a été conçue d’une certaine manière ou ce qu’il reste à réaliser.",
+              "Je développe YunikFlow pour aider les équipes à conserver leurs exigences, leurs décisions techniques et les résultats de leurs vérifications dans des fichiers qu’elles maîtrisent, indépendamment du fournisseur d’IA utilisé."
             ],
-            tags: [
-              "React",
-              "TypeScript",
-              "Astro",
-              "TanStack Query",
-              "Accessibilité",
-              "Playwright",
-              "Railway"
+            detailsTitle: "Préserver les connaissances d’un projet entre les sessions de développement",
+            details: [
+              "Je conçois un protocole qui relie les exigences produit, les décisions techniques, les tâches de développement et les résultats des vérifications.",
+              "Les développeurs et les agents IA peuvent s’appuyer sur ces informations pour reprendre le travail, comprendre les décisions précédentes et identifier les questions en suspens. La documentation reste consultable et modifiable sans assistant IA.",
+              "J’évalue cette approche sur des projets indépendants et la fais évoluer au fil de son utilisation."
             ],
-            repository: {
-              url: "https://github.com/rlapoele/metiers360-session-builder",
-              title: "Code source — Video Session Builder"
-            },
-            liveDemo: {
-              url: "https://web-production-2e0a66.up.railway.app",
-              title: "Démo en ligne — Video Session Builder"
-            }
           },
           {
             name: "AgentFlow Live",
-            type: "TypeScript full-stack + interface temps réel",
-            description: "Une simulation de centre de services associant un backend NestJS/RxJS et une interface Astro/React. Les données et opérations sont fictives.",
-            highlights: [
-              "Développement d’un moteur NestJS/RxJS générique avec validation des workflows et isolation des exécutions",
-              "Suivi en temps réel par Server-Sent Events séquencés, restauration après actualisation et récupération après reconnexion",
-              "Réalisation d’une interface responsive, de tests automatisés et de protections adaptées à une démo publique"
+            description: [
+              "J’ai développé une application full-stack qui simule des processus de support informatique, comme l’intégration d’un nouveau collaborateur ou l’attribution de droits d’accès à une application.",
+              "Les utilisateurs peuvent suivre chaque opération en temps réel, consulter les journaux d’exécution et reprendre le suivi après une actualisation de la page ou une interruption de connexion."
             ],
-            tags: [
-              "TypeScript",
-              "NestJS",
-              "React",
-              "RxJS",
-              "Server-Sent Events",
-              "Vitest"
+            note: "Les données et les opérations sont fictives.",
+            screenshots: [
+              {
+                src: "/images/projects/agentflow-live.png",
+                alt: "Deux étapes sur cinq sont terminées. La réservation d’un ordinateur portable est en cours, deux étapes sont en attente et le journal récapitule les vérifications effectuées.",
+                caption: "Suivre l’intégration simulée d’un collaborateur à mesure que les étapes s’enchaînent et que le journal se met à jour."
+              },
+              {
+                src: "/images/projects/agentflow-live-access.png",
+                alt: "Les trois premières étapes ont réussi. Faute de licence Figma Editor disponible dans la simulation, l’attribution de l’accès a échoué et l’étape de notification a été ignorée.",
+                caption: "Identifier pourquoi une demande d’accès approuvée nécessite encore une intervention manuelle."
+              },
+              {
+                src: "/images/projects/agentflow-live-mobile.png",
+                alt: "Les cinq étapes ont réussi en 15 secondes. Sous la barre de progression, le volet de la demande est replié et les deux premiers résultats sont visibles.",
+                caption: "Vérifier sur smartphone le résultat de l’intégration et consulter le détail de chaque étape."
+              }
             ],
-            repository: {
-              url: "https://github.com/rlapoele/realtime-workflow-sim",
-              title: "Code source — AgentFlow Live"
-            },
+            detailsTitle: "Exécution en temps réel et gestion des reconnexions",
+            details: [
+              "J’ai développé en TypeScript un moteur de workflows avec NestJS et RxJS, intégrant la validation des scénarios, l’isolation des exécutions et des tests automatisés.",
+              "L’interface React reçoit les mises à jour en temps réel via Server-Sent Events. J’ai mis en place un mécanisme de séquencement des événements et de restauration de l’état pour permettre la reprise du suivi après une reconnexion.",
+              "J’ai également conçu le journal d’exécution pour suspendre le défilement automatique lorsque l’utilisateur consulte des événements antérieurs."
+            ],
+            tags: ["TypeScript", "React", "NestJS", "RxJS", "Server-Sent Events"],
             liveDemo: {
               url: "https://agentflowfrontend-production.up.railway.app",
-              title: "Démo en ligne — AgentFlow Live"
+              title: "Démo en ligne"
+            },
+            repository: {
+              url: "https://github.com/rlapoele/realtime-workflow-sim",
+              title: "Code source"
             }
           },
           {
-            name: "Développement assisté par IA — Workflow projet réutilisable",
-            type: "Développement assisté par IA + workflow projet",
-            description: "Un skill Codex réutilisable pour structurer la collaboration avec des agents IA, avec des évaluations comportementales documentées et des limites de vérification explicites.",
-            highlights: [
-              "Définition du contexte projet, des incréments délimités, des responsabilités, des revues et des passations",
-              "Explicitation des hypothèses, des décisions humaines, des preuves de vérification et des limites",
-              "Consignes réutilisables pour les projets nouveaux et existants, avec des scénarios d’évaluation documentés"
+            name: "Video Session Builder",
+            description: [
+              "J’ai conçu et développé une application responsive qui aide les enseignants et les conseillers d’orientation à préparer des séances de découverte des métiers à partir de vidéos.",
+              "Les utilisateurs peuvent rechercher des vidéos dans un catalogue, les sélectionner, organiser leur ordre de lecture et reprendre une séance en cours de préparation sans perdre leur travail."
             ],
-            tags: [
-              "Codex",
-              "Développement assisté par IA",
-              "Contexte projet",
-              "Vérification"
+            note: "Application réalisée dans le cadre d’un exercice de recrutement, à partir d’une API simulée fournie.",
+            screenshots: [
+              {
+                src: "/images/projects/video-session-builder.png",
+                alt: "Les filtres « Omar » et « Pico 4 » donnent neuf résultats. Le volet « Ma séance » affiche deux vidéos, une durée totale de 10 min 13 s et les commandes de réorganisation et de suppression.",
+                caption: "Filtrer le catalogue et organiser les vidéos tout en gardant la séance sous les yeux."
+              },
+              {
+                src: "/images/projects/video-session-builder-details.png",
+                alt: "Un volet latéral présente une vidéo sur le métier de jardinier, sa durée, le public conseillé et quatre casques VR compatibles. Le bouton d’ajout figure en bas du volet.",
+                caption: "Vérifier qu’une vidéo convient au public et au matériel disponible avant de l’ajouter à la séance."
+              },
+              {
+                src: "/images/projects/video-session-builder-mobile.png",
+                alt: "La séance « Atelier découverte des métiers » présente d’abord le métier de jardinier, puis celui de pâtissier tourier. Un message confirme la compatibilité des deux vidéos avec le Pico 4.",
+                caption: "Nommer la séance, vérifier la compatibilité du casque et contrôler l’ordre de lecture avant l’enregistrement."
+              }
             ],
+            detailsTitle: "Accessibilité des interactions et conservation des brouillons",
+            details: [
+              "J’ai développé l’interface avec React et TypeScript, intégré l’API du catalogue côté serveur et conservé les critères de recherche dans l’URL.",
+              "J’ai conçu les interactions au clavier et sur écran tactile pour organiser les vidéos, en veillant notamment à la gestion du focus après le retrait d’un élément.",
+              "Les brouillons sont enregistrés localement et synchronisés entre les onglets du navigateur. J’ai associé tests automatisés, vérifications manuelles dans le navigateur et contrôles d’accessibilité."
+            ],
+            tags: ["React", "TypeScript", "Astro", "TanStack Query", "Playwright"],
+            liveDemo: {
+              url: "https://web-production-2e0a66.up.railway.app",
+              title: "Démo en ligne"
+            },
             repository: {
-              url: "https://github.com/rlapoele/ai-assisted-project-workflow-skill",
-              title: "Code source — Développement assisté par IA — Workflow projet réutilisable"
+              url: "https://github.com/rlapoele/metiers360-session-builder",
+              title: "Code source"
             }
           }
-        ]
+        ],
+        engineeringPractices: {
+          title: "Ma pratique du développement assisté par IA",
+          description: "J’utilise des assistants IA lors des phases de spécification, de conception, de développement et de test. J’examine les solutions proposées, remets en question les hypothèses et vérifie le logiciel produit par des revues de code, des tests automatisés et des contrôles manuels. Je conserve la responsabilité des décisions techniques, de la qualité et de la livraison.",
+          workflow: {
+            url: "https://github.com/rlapoele/ai-assisted-project-workflow-skill",
+            title: "Découvrir mon workflow de développement assisté par IA"
+          }
+        }
       },
       skills: {
         title:
@@ -1057,7 +1096,7 @@ export const resumeFR: ResumeType = {
       careerOverview: {
         label: "Aperçu de la carrière",
         selectedImpact: { label: "Cisco Systems" },
-        selectedWork: { label: "Réalisations" },
+        selectedWork: { label: "YunikApps" },
         skills: { label: "Compétences" },
       },
       careerDetails: {

@@ -145,82 +145,121 @@ export const resumeEN : ResumeType = {
         ],
       },
       selectedWork: {
-        title: "Selected projects",
+        title: "Independent projects",
+        gallery: {
+          open: "View screenshots",
+          close: "Close gallery",
+          previous: "Previous screenshot",
+          next: "Next screenshot",
+          screenshot: "Screenshot",
+          of: "of",
+          fullSize: "Full size",
+          newTab: "new tab"
+        },
         items: [
           {
-            name: "Video Session Builder",
-            type: "Front-End Engineering + UX & Accessibility",
-            description: "A responsive application for preparing video-based career-discovery sessions, built as a recruitment exercise using a supplied mock API.",
-            highlights: [
-              "Designed a catalogue-to-session flow with responsive React interfaces and accessible keyboard interactions",
-              "Implemented search, URL-based criteria, server-side API integration, and persistent local drafts",
-              "Used AI-assisted implementation with code review, automated checks, manual browser testing, and Railway deployment"
+            name: "YunikFlow",
+            status: "In development",
+            description: [
+              "Important project decisions can disappear into AI conversations, making it difficult to understand why a feature was designed a particular way or what remains to be done.",
+              "I’m developing YunikFlow to help software teams preserve requirements, technical decisions and delivery evidence in files they own, independently of any AI provider."
             ],
-            tags: [
-              "React",
-              "TypeScript",
-              "Astro",
-              "TanStack Query",
-              "Accessibility",
-              "Playwright",
-              "Railway"
+            detailsTitle: "Preserving project knowledge across development sessions",
+            details: [
+              "I’m designing a protocol that connects product requirements, technical decisions, implementation tasks and verification results.",
+              "Developers and AI agents can use these records to resume work, understand previous decisions and identify outstanding questions. The documentation remains readable and editable without an AI assistant.",
+              "I’m evaluating the approach on independent projects and refining it through practical use."
             ],
-            repository: {
-              url: "https://github.com/rlapoele/metiers360-session-builder",
-              title: "Source code — Video Session Builder"
-            },
-            liveDemo: {
-              url: "https://web-production-2e0a66.up.railway.app",
-              title: "Live demo — Video Session Builder"
-            }
           },
           {
             name: "AgentFlow Live",
-            type: "Full-Stack TypeScript + Real-Time UI",
-            description: "A service-desk workflow simulation combining a NestJS/RxJS backend with an Astro/React interface. Uses fictional data and simulated operations.",
-            highlights: [
-              "Built a generic NestJS/RxJS execution engine with validated workflows and isolated runs",
-              "Implemented real-time tracking with sequenced Server-Sent Events, refresh restoration, and reconnect recovery",
-              "Delivered a responsive interface, automated tests, and public-demo safeguards"
+            description: [
+              "I built a full-stack application that simulates IT service-desk workflows, such as onboarding an employee or granting access to an application.",
+              "Users can follow each operation in real time, inspect execution logs and resume monitoring after refreshing the page or losing their connection."
             ],
-            tags: [
-              "TypeScript",
-              "NestJS",
-              "React",
-              "RxJS",
-              "Server-Sent Events",
-              "Vitest"
+            note: "The application uses fictional data and simulated operations.",
+            screenshots: [
+              {
+                src: "/images/projects/agentflow-live.png",
+                alt: "Two of five steps are complete. A laptop is being reserved, two steps are pending and the log lists the checks already performed.",
+                caption: "Follow a simulated employee onboarding workflow as each step runs and the log updates."
+              },
+              {
+                src: "/images/projects/agentflow-live-access.png",
+                alt: "The first three steps succeeded. No simulated Figma Editor licences remain, so access could not be granted and the notification step was skipped.",
+                caption: "See why an approved access request still needs manual follow-up."
+              },
+              {
+                src: "/images/projects/agentflow-live-mobile.png",
+                alt: "All five steps succeeded in 15 seconds. Below the progress bar, the request details are collapsed and the first two results are visible.",
+                caption: "Check the outcome on a phone and review the steps individually."
+              }
             ],
-            repository: {
-              url: "https://github.com/rlapoele/realtime-workflow-sim",
-              title: "Source code — AgentFlow Live"
-            },
+            detailsTitle: "Real-time execution and connection recovery",
+            details: [
+              "I developed a TypeScript workflow engine using NestJS and RxJS, with validation, isolated executions and automated tests.",
+              "The React interface receives live updates through Server-Sent Events. I implemented event sequencing and state recovery so that reconnecting users can resume monitoring without losing track of execution progress.",
+              "I also designed the execution log to pause automatic scrolling when users review earlier events."
+            ],
+            tags: ["TypeScript", "React", "NestJS", "RxJS", "Server-Sent Events"],
             liveDemo: {
               url: "https://agentflowfrontend-production.up.railway.app",
-              title: "Live demo — AgentFlow Live"
+              title: "Live demo"
+            },
+            repository: {
+              url: "https://github.com/rlapoele/realtime-workflow-sim",
+              title: "Source code"
             }
           },
           {
-            name: "AI-Assisted Development — Reusable Project Workflow",
-            type: "AI-Assisted Development + Project Workflow",
-            description: "A reusable Codex skill for structuring collaboration with AI agents, with documented behavioural evaluations and explicit verification limits.",
-            highlights: [
-              "Defined project context, scoped increments, responsibilities, reviews, and handoffs",
-              "Made assumptions, human decisions, verification evidence, and limitations explicit",
-              "Provided reusable guidance for new and existing projects, with documented evaluation scenarios"
+            name: "Video Session Builder",
+            description: [
+              "I designed and developed a responsive application that helps teachers and careers advisers prepare video-based career discovery sessions.",
+              "Users can search a catalogue, select and reorder videos, and return to an unfinished session without losing their work."
             ],
-            tags: [
-              "Codex",
-              "AI-Assisted Development",
-              "Project Context",
-              "Verification"
+            note: "Built as a recruitment exercise using a supplied mock API.",
+            screenshots: [
+              {
+                src: "/images/projects/video-session-builder.png",
+                alt: "The Omar and Pico 4 filters return nine videos. The session panel lists two videos totalling 10 minutes 13 seconds, with controls to reorder or remove them.",
+                caption: "Filter the catalogue and arrange videos without losing sight of the session."
+              },
+              {
+                src: "/images/projects/video-session-builder-details.png",
+                alt: "A side panel over the catalogue shows a gardening video, its duration, the recommended audience and four compatible VR headsets. The add button sits at the bottom.",
+                caption: "Check whether a video suits the audience and the available equipment before adding it."
+              },
+              {
+                src: "/images/projects/video-session-builder-mobile.png",
+                alt: "The session “Atelier découverte des métiers” lists gardening first and pastry making second. A confirmation states that both videos work with the Pico 4.",
+                caption: "Name the session, check headset compatibility and review the playback order before saving."
+              }
             ],
+            detailsTitle: "Accessible interactions and persistent drafts",
+            details: [
+              "I built the interface with React and TypeScript, integrating the catalogue API on the server and keeping search criteria in the URL.",
+              "I implemented keyboard and touch interactions for organising videos, including focus management when an item is removed.",
+              "Drafts are stored locally and synchronised across browser tabs. I combined automated tests with manual browser and accessibility checks."
+            ],
+            tags: ["React", "TypeScript", "Astro", "TanStack Query", "Playwright"],
+            liveDemo: {
+              url: "https://web-production-2e0a66.up.railway.app",
+              title: "Live demo"
+            },
             repository: {
-              url: "https://github.com/rlapoele/ai-assisted-project-workflow-skill",
-              title: "Source code — AI-Assisted Development — Reusable Project Workflow"
+              url: "https://github.com/rlapoele/metiers360-session-builder",
+              title: "Source code"
             }
           }
-        ]
+        ],
+        engineeringPractices: {
+          title: "My approach to AI‑assisted engineering",
+          description: "I use AI assistants throughout specification, design, implementation and testing. I review proposed solutions, challenge assumptions and verify the resulting software through code reviews, automated tests and manual checks. I remain responsible for technical decisions, quality and delivery.",
+          workflow: {
+            url: "https://github.com/rlapoele/ai-assisted-project-workflow-skill",
+            title: "Explore my reusable AI-assisted development workflow"
+          }
+        }
       },
       skills: {
         title: "A unique blend of engineering, UX, and product expertise",
@@ -1056,7 +1095,7 @@ export const resumeEN : ResumeType = {
       careerOverview: {
         label: "Career overview",
         selectedImpact: { label: "Cisco Systems" },
-        selectedWork: { label: "Selected work"},
+        selectedWork: { label: "YunikApps" },
         skills: { label: "Skills & stack" },
       },
       careerDetails: {

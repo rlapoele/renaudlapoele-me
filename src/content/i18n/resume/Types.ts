@@ -88,7 +88,13 @@ export type SelectedImpactType = {
 
 export type SelectedWorkType = {
   title: string;
+  gallery: GalleryLabelsType;
   items: WorkItemType[];
+  engineeringPractices: {
+    title: string;
+    description: string;
+    workflow: WorkLinkType;
+  };
 };
 
 export type SkillsType = {
@@ -212,19 +218,39 @@ export type ImpactItemType = {
   details: string[];
 };
 
-export type WorkItemRepositoryType = {
+export type WorkLinkType = {
   url: string;
   title: string;
-}
+};
+
+export type GalleryLabelsType = {
+  open: string;
+  close: string;
+  previous: string;
+  next: string;
+  screenshot: string;
+  of: string;
+  fullSize: string;
+  newTab: string;
+};
+
+export type ScreenshotType = {
+  src: string;
+  alt: string;
+  caption: string;
+};
 
 export type WorkItemType = {
   name: string;
-  type: string;
-  description: string;
-  highlights: string[];
-  tags: string[];
-  repository: WorkItemRepositoryType | null;
-  liveDemo?: WorkItemRepositoryType;
+  status?: string;
+  description: string[];
+  note?: string;
+  screenshots?: ScreenshotType[];
+  detailsTitle: string;
+  details: string[];
+  tags?: string[];
+  repository?: WorkLinkType;
+  liveDemo?: WorkLinkType;
 };
 
 export type SkillGroupType = {

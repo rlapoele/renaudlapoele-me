@@ -4,6 +4,14 @@ Concise history of meaningful agent-made changes.
 
 ## 2027-01-01
 
+- Matched the three gallery controls to the header icon buttons. Verified sizes, keyboard and emulated touch navigation in both languages, light and dark layouts, axe-core, Astro diagnostics and the production build.
+
+- Added bilingual project galleries with native dialogs, six approved screenshots and full-size links. Verified keyboard and emulated touch navigation, focus return, enlarged text, reduced motion, both themes, Chrome accessibility trees, axe-core checks, Astro diagnostics and the production build.
+
+- Added bilingual previews for AgentFlow Live and Video Session Builder with links to the original screenshots. Verified the production build, Astro diagnostics, light and dark layouts, keyboard access, emulated touch and print visibility in Chrome.
+
+- Updated the bilingual YunikApps projects and AI-assisted engineering content. Shared technical disclosures with Contributions. Verified Astro diagnostics, build, public link responses, keyboard interaction, reduced motion and responsive layouts in Chrome.
+
 - Named Cisco Partner Locator in both card headings and combined the redesign and survey findings in each language. Checked collapsed and expanded layouts on desktop and mobile.
 
 - Replaced Snapshot and the impact summaries with four bilingual contributions and expandable technical details. Preserved old bookmarks and improved keyboard navigation. Verified the production build, Astro diagnostics, responsive layouts, navigation and chevron transitions with and without reduced motion in Chrome.

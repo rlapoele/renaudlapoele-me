@@ -1,49 +1,72 @@
 ---
 import type {SelectedWorkType} from "@content/i18n/resume/Types";
+import Section from "@components/layout/Section.astro";
+import Badge from "@components/ui/Badge.astro";
 import Card from "@components/ui/Card.astro";
 import Tag from "@components/ui/Tag.astro";
-import Section from "@components/layout/Section.astro";
-import Bullet from "@components/ui/Bullet.astro";
-import Transformer from "@components/ui/Transformer.astro";
 import IconGitHub from "@components/ui/brand/IconGitHub.astro";
 import Icon from "@components/ui/Icon.astro";
+import TechnicalDetails from "@sections/CareerOverview/TechnicalDetails.astro";
+import ProjectGallery from "@sections/CareerOverview/ProjectGallery.astro";
 
 type Props = { content: SelectedWorkType, sectionLabel: string };
-const { content, sectionLabel} = Astro.props as Props;
+const { content, sectionLabel } = Astro.props as Props;
+const { engineeringPractices } = content;
+const linkClasses = "c-text-link inline-flex items-center gap-2 py-2 text-sm font-semibold";
 ---
-<Section id="works" label={sectionLabel} title={content.title} bodyClass="l-auto-grid l-auto-grid--col-min-20">
-  {content.items.map((project) => (
-    <Card variant="feature" isInteractive>
-      <p class="text-md font-semibold dark:font-medium uppercase tracking-wider text-accent-primary">
-        {project.type}
-      </p>
-      <h5 class="mt-3 text-xl leading-tight font-semibold">
-        <Transformer text={project.name} mustTrimSeparator={false} sourceItemSeparator=" / " class="text-ink-tertiary/50 font-normal"/>
-      </h5>
-      <p class="mt-4 leading-relaxed text-ink-tertiary">
-        {project.description}
-      </p>
-      <ul class="mt-6 space-y-2 text-sm text-ink-primary">
-        {project.highlights.map((highlight) => (
-          <li class="flex items-center gap-2.5">
-            <Bullet class="mbs-0.5"/>
-            <span>{highlight}</span>
-          </li>
-        ))}
-      </ul>
-      <div class="mt-7 flex flex-wrap gap-2">
-        {project.tags.map((tag) => (
-          <Tag>{tag}</Tag>
-        ))}
+<Section id="works" label={sectionLabel} title={content.title} bodyClass="space-y-5">
+  {content.items.map((project, index) => (
+    <Card>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h5 class="text-xl font-semibold">{project.name}</h5>
+        {project.status && <Badge class="max-sm:text-xs max-sm:px-3 max-sm:py-1">{project.status}</Badge>}
       </div>
-      <div class="mt-7 flex flex-col items-start gap-3 text-sm">
-        {project.liveDemo && (
-          <a class="c-text-link text-ink-secondary hover:text-accent-primary inline-flex items-center gap-2" href={project.liveDemo.url} target="_blank" rel="noopener noreferrer"><Icon type="globe-alt" isDecorative={true} class="inline-block size-5 shrink-0"/> {project.liveDemo.title}</a>
-        )}
-        {project.repository && (
-          <a class="c-text-link text-ink-secondary hover:text-accent-primary inline-flex items-center gap-2" href={project.repository.url} target="_blank" rel="noopener noreferrer"><IconGitHub class="inline-block size-5 shrink-0"/>{project.repository.title}</a>
-        )}
+      <div class="mt-3 space-y-3 leading-relaxed text-pretty text-ink-secondary">
+        {project.description.map((paragraph) => <p>{paragraph}</p>)}
+        {project.note && <p class="text-sm">{project.note}</p>}
       </div>
+
+      {project.screenshots && project.screenshots.length > 0 && (
+        <ProjectGallery
+          id={`project-gallery-${index}`}
+          projectName={project.name}
+          screenshots={project.screenshots}
+          labels={content.gallery}
+        />
+      )}
+
+      {project.tags && (
+        <div class="mt-5 flex flex-wrap gap-2">
+          {project.tags.map((tag) => <Tag>{tag}</Tag>)}
+        </div>
+      )}
+
+      <TechnicalDetails title={project.detailsTitle} paragraphs={project.details}/>
+
+      {(project.liveDemo || project.repository) && (
+        <div class="mt-4 flex flex-col items-start sm:flex-row sm:gap-6 border-t border-line-subtle pt-2">
+          {project.liveDemo && (
+            <a class={linkClasses} href={project.liveDemo.url} target="_blank" rel="noopener noreferrer">
+              <Icon type="globe-alt" class="size-5 shrink-0"/>
+              {project.liveDemo.title}<span class="sr-only"> — {project.name}</span>
+            </a>
+          )}
+          {project.repository && (
+            <a class={linkClasses} href={project.repository.url} target="_blank" rel="noopener noreferrer">
+              <IconGitHub aria-hidden="true" class="size-5 shrink-0"/>
+              {project.repository.title}<span class="sr-only"> — {project.name}</span>
+            </a>
+          )}
+        </div>
+      )}
     </Card>
   ))}
+
+  <div class="pt-4">
+    <h5 class="text-xl font-semibold text-balance">{engineeringPractices.title}</h5>
+    <p class="mt-3 leading-relaxed text-ink-secondary">{engineeringPractices.description}</p>
+    <a class={linkClasses} href={engineeringPractices.workflow.url} target="_blank" rel="noopener noreferrer">
+      <span class="text-balance">{engineeringPractices.workflow.title}&nbsp;<Icon type="external-link" class="inline size-4 ms-1"/></span>
+    </a>
+  </div>
 </Section>

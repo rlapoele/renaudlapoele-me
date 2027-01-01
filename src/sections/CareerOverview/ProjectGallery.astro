@@ -1,0 +1,142 @@
+---
+import type { GalleryLabelsType, ScreenshotType } from "@content/i18n/resume/Types";
+import Icon from "@components/ui/Icon.astro";
+
+type Props = {
+  id: string;
+  projectName: string;
+  screenshots: ScreenshotType[];
+  labels: GalleryLabelsType;
+};
+
+const { id, projectName, screenshots, labels } = Astro.props as Props;
+const preview = screenshots[0];
+const triggerClasses = "c-text-link inline-flex max-w-full shrink-0 items-center gap-2 text-start font-semibold after:absolute after:inset-0";
+const arrowClasses = "c-button c-button--secondary c-button--icon motion-reduce:transition-none motion-reduce:scale-100";
+---
+<div data-project-gallery class="mt-5 print:hidden">
+  <figure class="relative">
+    <img
+      src={preview.src}
+      alt={preview.alt}
+      loading="lazy"
+      decoding="async"
+      class="aspect-7/5 w-full rounded-sm border border-line-subtle object-cover object-top"
+    />
+    <figcaption class="mt-2 flex flex-col items-start gap-1 text-sm sm:flex-row sm:justify-between sm:gap-5">
+      <span class="relative z-10 text-pretty text-ink-secondary">{preview.caption}</span>
+      <a class={triggerClasses} href={preview.src} target="_blank" rel="noopener noreferrer">
+        <span>{labels.fullSize}<span class="sr-only"> — {projectName} ({labels.newTab})</span></span>
+        <Icon type="external-link" class="size-4 shrink-0"/>
+      </a>
+      <button type="button" class={`${triggerClasses} cursor-pointer`} aria-haspopup="dialog" aria-controls={id} hidden>
+        {labels.open} ({screenshots.length})<span class="sr-only"> — {projectName}</span>
+      </button>
+    </figcaption>
+  </figure>
+
+  <dialog
+    id={id}
+    aria-labelledby={`${id}-title`}
+    aria-describedby={`${id}-caption`}
+    class="fixed m-auto h-dvh max-h-dvh w-full max-w-4xl flex-col overflow-y-auto overscroll-contain bg-paint-card text-ink-primary shadow-xl open:flex sm:h-[94dvh] sm:w-11/12 sm:rounded-md motion-reduce:transition-none motion-reduce:backdrop:transition-none"
+  >
+    <div class="flex items-center justify-between gap-3 px-4 py-2 sm:px-6">
+      <h2 id={`${id}-title`} class="text-lg font-semibold">{projectName}</h2>
+      <form method="dialog">
+        <button class="c-button c-button--close motion-reduce:transition-none motion-reduce:scale-100" aria-label={labels.close} autofocus>
+          <Icon type="close" class="size-5 lg:size-4" strokeWidth={2}/>
+        </button>
+      </form>
+    </div>
+
+    <figure class="flex flex-1 flex-col">
+      <div class="relative min-h-32 flex-1 border-y border-line-subtle bg-paint-base">
+        {screenshots.map((screenshot, index) => (
+          <img
+            src={screenshot.src}
+            alt={screenshot.alt}
+            loading="lazy"
+            hidden={index !== 0}
+            class="absolute inset-0 m-auto max-h-full object-contain"
+          />
+        ))}
+      </div>
+      <figcaption id={`${id}-caption`} aria-live="polite" aria-atomic="true"
+                  class="px-4 pt-3 text-center text-sm text-pretty text-ink-secondary sm:px-6">
+        {screenshots.map((screenshot, index) => (
+          <span data-caption hidden={index !== 0}>
+            <span class="sr-only">{labels.screenshot} {index + 1} {labels.of} {screenshots.length}. </span>
+            {screenshot.caption}
+          </span>
+        ))}
+      </figcaption>
+    </figure>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm sm:px-6">
+      <a class="c-text-link inline-flex items-center gap-2 py-2 font-semibold" href={preview.src} target="_blank" rel="noopener noreferrer">
+        <span>{labels.fullSize}<span class="sr-only"> ({labels.newTab})</span></span>
+        <Icon type="external-link" class="size-4"/>
+      </a>
+      <div class="flex items-center gap-2 sm:gap-5">
+        <button type="button" data-previous class={arrowClasses} aria-label={labels.previous}>
+          <Icon type="chevron-right" class="size-5 lg:size-4 rotate-180" strokeWidth={2}/>
+        </button>
+        <span aria-hidden="true" class="font-semibold tabular-nums">
+          <span data-current>1</span> {labels.of} {screenshots.length}
+        </span>
+        <button type="button" data-next class={arrowClasses} aria-label={labels.next}>
+          <Icon type="chevron-right" class="size-5 lg:size-4" strokeWidth={2}/>
+        </button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  function setupGallery(gallery: HTMLElement) {
+    const dialog = gallery.querySelector("dialog");
+    const trigger = gallery.querySelector<HTMLButtonElement>("button[aria-haspopup]");
+    const fallback = gallery.querySelector("a");
+    if (!dialog?.showModal || !trigger || !fallback) return;
+
+    const images = dialog.querySelectorAll("img");
+    const captions = dialog.querySelectorAll<HTMLElement>("[data-caption]");
+    const current = dialog.querySelector("[data-current]");
+    const original = dialog.querySelector("a");
+    const previous = dialog.querySelector("[data-previous]");
+    const next = dialog.querySelector("[data-next]");
+    if (!current || !original || !previous || !next) return;
+
+    let index = 0;
+    const showScreenshot = (newIndex: number) => {
+      images[index].hidden = true;
+      captions[index].hidden = true;
+      index = (newIndex + images.length) % images.length;
+      images[index].hidden = false;
+      captions[index].hidden = false;
+      current.textContent = String(index + 1);
+      original.href = images[index].src;
+    };
+
+    trigger.addEventListener("click", () => {
+      showScreenshot(0);
+      trigger.focus({ preventScroll: true });
+      dialog.showModal();
+    });
+
+    previous.addEventListener("click", () => showScreenshot(index - 1));
+    next.addEventListener("click", () => showScreenshot(index + 1));
+    dialog.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      showScreenshot(event.key === "ArrowLeft" ? index - 1 : index + 1);
+    });
+
+    fallback.hidden = true;
+    trigger.hidden = false;
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-project-gallery]").forEach(setupGallery);
+</script>
