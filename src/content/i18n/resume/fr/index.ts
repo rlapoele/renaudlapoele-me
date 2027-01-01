@@ -88,23 +88,19 @@ export const resumeFR: ResumeType = {
       }
     },
     hero: {
-      title: "Ingénieur logiciel senior - Applications web & Produit",
-      tagline: "Applications web · Front-end · UX & accessibilité · API & backend",
-      summary:
-        "Je développe des applications web claires et accessibles, du besoin utilisateur au déploiement. J’associe une solide expertise front-end avec React et TypeScript à une expérience du développement backend, des API, de l’UX et de la livraison produit. J’utilise Codex du cadrage au déploiement, avec une revue attentive des réalisations et en gardant la responsabilité du résultat.",
-      meta: [
-        {type: "Basé en", value: "France"}, // "🇫🇷 France"
-        {type: "Type de travail", value: "Télétravail ou Hybride"}, // "💻 Télétravail ou Hybride"
-        {type: "Focus", value: "Environnements complexes · Produit · UX"},
+      title: "Ingénieur logiciel senior – Applications web & Produit",
+      tagline: [
+        "Front-end · UX et accessibilité",
+        "API et back-end · Leadership technique"
       ],
-      focus: ["Ingénierie Front-End", "Produit", "UX/UI", "Architecture par Composants", "JavaScript", "TypeScript", "React", "SolidJS", "Vue", "Astro", "Design Systems", "Développement assisté par IA"],
+      summary: [
+        "Je conçois et développe des applications web accessibles qui simplifient des processus métier complexes. Chez Cisco, j’ai piloté le développement front-end de deux plateformes mondiales de recherche de partenaires. Avec les designers UX, j’ai conçu et développé en React des interfaces permettant aux clients de comparer les partenaires selon leurs expertises, leurs services et leur localisation.",
+        "Dans le cadre de mon activité indépendante chez YunikApps, je développe actuellement YunikFlow pour aider les équipes à reprendre le fil de leurs projets entre les sessions de développement assisté par IA, en conservant les exigences, les décisions techniques et les raisons qui les ont motivées."
+      ],
+      locationAndWorkStyle: "Angers, France · Télétravail ou hybride",
+      availability: "Ouvert aux CDI, aux CDD et aux missions freelance",
       portraitImageAlt: "Portrait de Renaud Lapoële",
       resumePdfFileUrl: "/pdf/rlapoele_resume_web_product_fr_np_01-Jan-2027.pdf",
-      availability: {
-        availableFromText: "",
-        availabilityPeriodText: 'Ouvert aux opportunités',
-        openToText: 'ouvert à un CDI, CDD ou une mission freelance'
-      }
     },
     careerOverview: {
       snapshot: {
@@ -1077,8 +1073,8 @@ export const resumeFR: ResumeType = {
     sections: {
       hero: {
         links: {
-          toContactForm: "Démarrer une conversation",
-          resumeDownload: "Télécharger le CV",
+          toContactForm: "Me contacter",
+          resumeDownload: "Télécharger mon CV",
         }
       },
       careerOverview: {

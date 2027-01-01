@@ -4,6 +4,8 @@ Concise history of meaningful agent-made changes.
 
 ## 2027-01-01
 
+- Updated the bilingual hero and simplified its layout using existing Tailwind utilities. Verified Astro diagnostics, the production build, responsive layouts in both themes, keyboard navigation and matching no-phone downloads.
+
 - Updated the bilingual three-page résumé templates and website downloads. Verified the production build, PDF contents and links. Only no-phone variants are tracked.
 
 ## 2026-12-30

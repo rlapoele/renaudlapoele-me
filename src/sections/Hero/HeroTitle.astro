@@ -1,12 +1,11 @@
 ---
 import {combineCssClasses} from "@scripts/shared/combineCssClasses.ts";
-import Transformer from "@components/ui/Transformer.astro";
 
 type Props = { title: string, class?: string };
 const { title, class: className = '' } = Astro.props as Props;
-const baseCssClasses = "text-md font-semibold dark:font-medium uppercase tracking-wider text-accent-primary"
+const baseCssClasses = "text-sm sm:text-base font-semibold dark:font-medium uppercase tracking-wider text-balance text-accent-primary brightness-90 dark:brightness-100";
 const classes = combineCssClasses(baseCssClasses, className);
 ---
 <p class={classes}>
-  <Transformer text={title} mustTrimSeparator={false} sourceItemSeparator=" / " class="text-ink-tertiary/30"/>
+  {title}
 </p>

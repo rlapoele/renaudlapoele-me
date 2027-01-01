@@ -88,23 +88,19 @@ export const resumeEN : ResumeType = {
       }
     },
     hero: {
-      title: "Senior Software Engineer - Web Applications & Product",
-      tagline: "Web applications · Front-end · UX & accessibility · APIs & backend",
-      summary:
-        "I build clear, accessible web applications, from user needs through implementation and deployment. I combine strong front-end expertise in React and TypeScript with experience in backend development, APIs, UX, and product delivery. I use Codex throughout discovery, design, implementation, testing, and deployment, with hands-on review and responsibility for the result.",
-      meta: [
-        { type: "Location", value: "France"},
-        { type: "Work type", value:"Remote or Hybrid"},
-        { type: "Focus", value:"Enterprise · Product · UX-minded"},
+      title: "Senior Software Engineer – Web Applications & Product",
+      tagline: [
+        "Front-end · UX & accessibility",
+        "APIs & backend · Technical leadership"
       ],
-      focus: ["Front-End Engineering", "Product Engineering", "UX/UI", "Component Architecture", "JavaScript", "TypeScript", "React", "SolidJS", "Vue", "Astro", "Design Systems", "AI-Assisted Development"],
+      summary: [
+        "I design and build accessible web applications that simplify complex business processes. At Cisco, I led front-end development for two global partner search platforms. I worked with UX designers and developed React interfaces to help customers find and compare partners by expertise, services and location.",
+        "Through YunikApps, I’m currently developing YunikFlow to help software teams pick up where they left off between AI-assisted development sessions, keeping project requirements, technical decisions and their rationale readily accessible."
+      ],
+      locationAndWorkStyle: "Angers, France · Remote or hybrid",
+      availability: "Open to permanent, fixed‑term and freelance opportunities",
       portraitImageAlt: "Portrait of Renaud Lapoële",
       resumePdfFileUrl: "/pdf/rlapoele_resume_web_product_en_np_01-Jan-2027.pdf",
-      availability: {
-        availableFromText: "",
-        availabilityPeriodText: 'Open to opportunities',
-        openToText: 'Open to permanent or contract opportunities'
-      }
     },
     careerOverview: {
       snapshot: {
@@ -1073,8 +1069,8 @@ export const resumeEN : ResumeType = {
     sections: {
       hero: {
         links: {
-          toContactForm: "Start a conversation",
-          resumeDownload: "Download Resume",
+          toContactForm: "Get in touch",
+          resumeDownload: "Download CV",
         }
       },
       careerOverview: {

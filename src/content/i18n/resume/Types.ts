@@ -71,26 +71,14 @@ export type JsonLdSchemaType = {
 }
 
 
-export type HeroMetadataType = HeroMetadataItemType[];
-
-export type HeroMetadataItemType = {
-  type: string,
-  value: string
-}
-
 export type HeroType = {
   title: string;
-  tagline: string;
-  summary: string;
-  meta: HeroMetadataType;
-  focus: string[];
+  tagline: string[];
+  summary: string[];
+  locationAndWorkStyle: string;
+  availability: string;
   portraitImageAlt: string;
   resumePdfFileUrl: string;
-  availability: {
-    availableFromText: string;
-    availabilityPeriodText: string;
-    openToText: string;
-  }
 };
 
 export type SnapshotType = {
