@@ -262,56 +262,83 @@ export const resumeFR: ResumeType = {
         }
       },
       skills: {
-        title:
-          "Une expertise construite à la croisée de l’ingénierie, de l’UX et du produit",
+        title: "Technologies et pratiques",
         groups: [
           {
-            name: "Frontend",
+            name: "Développement front-end",
             items: [
-              "JavaScript",
-              "TypeScript",
               "React",
+              "TypeScript",
+              "JavaScript",
+              "Redux",
               "Astro",
               "Vue.js",
               "HTML",
               "CSS",
-              "Interfaces responsive",
-            ],
+              "Tailwind CSS",
+              "architecture de composants",
+              "design systems"
+            ]
           },
           {
-            name: "UX / Produit",
+            name: "Produit et UX",
             items: [
-              "UX/UI",
-              "Approche produit",
-              "Analyse des besoins",
-              "Architecture de l’information",
-              "Spécification logicielle",
-              "Wireframing",
-              "Prototypage",
-              "Collaboration au design",
-              "Accessibilité"
-            ],
+              "Pilotage produit",
+              "analyse des besoins",
+              "modélisation des règles métier",
+              "architecture de l’information",
+              "maquettage",
+              "prototypage",
+              "spécifications fonctionnelles"
+            ]
           },
           {
-            name: "Backend & Architecture",
+            name: "Accessibilité numérique",
             items: [
-              "Architecture applicative",
-              "Modélisation de données",
-              "API web",
+              "HTML sémantique",
+              "navigation au clavier",
+              "gestion du focus",
+              "pratiques WCAG et RGAA"
+            ]
+          },
+          {
+            name: "Back-end et données",
+            items: [
               "Node.js",
-            ],
+              "API REST",
+              "modélisation des données",
+              "Java",
+              "SQL",
+              "PL/SQL",
+              "Oracle",
+              "intégration ERP"
+            ]
           },
           {
-            name: "Développement & Qualité",
+            name: "Leadership technique",
             items: [
-              "Revue de code",
-              "Tests automatisés",
-              "Tests manuels dans le navigateur",
-              "Développement assisté par IA",
-              "Workflows réutilisables pour les agents IA",
-            ],
+              "Choix techniques",
+              "accompagnement des développeurs",
+              "revues de code",
+              "programmation en binôme",
+              "animation d’ateliers"
+            ]
           },
-        ],
+          {
+            name: "Tests et livraison",
+            items: [
+              "Tests automatisés",
+              "tests manuels dans le navigateur",
+              "Vitest",
+              "Playwright",
+              "Jest",
+              "Git",
+              "CI/CD",
+              "Maven",
+              "Jenkins"
+            ]
+          }
+        ]
       },
     },
     careerDetails: {

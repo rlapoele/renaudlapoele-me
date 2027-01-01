@@ -4,6 +4,8 @@ Concise history of meaningful agent-made changes.
 
 ## 2027-01-01
 
+- Replaced the bilingual Skills cards with six groups of inline lists and reduced the YunikFlow status badge. Verified the production build, Astro diagnostics, list semantics, responsive layouts in both themes and sampled text contrast.
+
 - Matched the three gallery controls to the header icon buttons. Verified sizes, keyboard and emulated touch navigation in both languages, light and dark layouts, axe-core, Astro diagnostics and the production build.
 
 - Added bilingual project galleries with native dialogs, six approved screenshots and full-size links. Verified keyboard and emulated touch navigation, focus return, enlarged text, reduced motion, both themes, Chrome accessibility trees, axe-core checks, Astro diagnostics and the production build.

@@ -262,55 +262,83 @@ export const resumeEN : ResumeType = {
         }
       },
       skills: {
-        title: "A unique blend of engineering, UX, and product expertise",
+        title: "Technologies and practices",
         groups: [
           {
-            name: "Frontend",
+            name: "Front-end engineering",
             items: [
-              "JavaScript",
-              "TypeScript",
               "React",
+              "TypeScript",
+              "JavaScript",
+              "Redux",
               "Astro",
               "Vue.js",
               "HTML",
               "CSS",
-              "Responsive UI",
-            ],
+              "Tailwind CSS",
+              "component architecture",
+              "design systems"
+            ]
           },
           {
-            name: "UX / Product",
+            name: "Product & UX",
             items: [
-              "UX/UI",
-              "Product Thinking",
-              "Requirements Analysis",
-              "Information Architecture",
-              "Software Specification",
-              "Wireframing",
-              "Prototyping",
-              "Design Collaboration",
-              "Accessibility"
-            ],
+              "Product ownership",
+              "requirements analysis",
+              "business rules modelling",
+              "information architecture",
+              "wireframing",
+              "prototyping",
+              "functional specifications"
+            ]
           },
           {
-            name: "Backend & Architecture",
+            name: "Web accessibility",
             items: [
-              "Application Architecture",
-              "Data Modeling",
-              "Web APIs",
+              "Semantic HTML",
+              "keyboard navigation",
+              "focus management",
+              "WCAG and RGAA practices"
+            ]
+          },
+          {
+            name: "Backend & data",
+            items: [
               "Node.js",
-            ],
+              "REST APIs",
+              "data modelling",
+              "Java",
+              "SQL",
+              "PL/SQL",
+              "Oracle",
+              "ERP integration"
+            ]
           },
           {
-            name: "Development & Quality",
+            name: "Technical leadership",
             items: [
-              "Code Review",
-              "Automated Testing",
-              "Manual Browser Testing",
-              "AI-Assisted Development",
-              "Reusable Agent Workflows",
-            ],
+              "Technical decision-making",
+              "developer mentoring",
+              "code reviews",
+              "pair programming",
+              "workshop facilitation"
+            ]
           },
-        ],
+          {
+            name: "Testing & delivery",
+            items: [
+              "Automated testing",
+              "manual browser testing",
+              "Vitest",
+              "Playwright",
+              "Jest",
+              "Git",
+              "CI/CD",
+              "Maven",
+              "Jenkins"
+            ]
+          }
+        ]
       },
     },
     careerDetails: {
@@ -1096,7 +1124,7 @@ export const resumeEN : ResumeType = {
         label: "Career overview",
         selectedImpact: { label: "Cisco Systems" },
         selectedWork: { label: "YunikApps" },
-        skills: { label: "Skills & stack" },
+        skills: { label: "Skills" },
       },
       careerDetails: {
         label: "Career details",
