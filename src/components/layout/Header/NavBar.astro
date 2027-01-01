@@ -44,26 +44,31 @@ const navItemLabelLookup = {
         {
           item.items.length > 0
             ?
-            <div class="relative group">
-              <a href={item.url} class="uppercase c-nav-link text-sm font-semibold dark:font-medium pbs-6 pbe-6 inline-flex items-center gap-0.5">
-                <span>{navItemLabelLookup[item.key].label}</span>
-                <Icon isDecorative={true} type="chevron-right" class="motion-safe:transition-[rotate] duration-150 group-hover:rotate-90 group-focus-within:rotate-90 size-2.5 opacity-60" strokeWidth={2.5}/>
+            <div class="relative flex h-(--rl-header-height) items-center" data-nav-dropdown>
+              <a href={item.url} class="uppercase c-nav-link text-sm font-semibold dark:font-medium py-3">
+                {navItemLabelLookup[item.key].label}
               </a>
 
-              <Card as="div" variant="menu" padding="sm" class="hidden group-hover:block group-focus-within:block absolute top-14 left-1/2 -translate-x-1/2">
-                <ul class="flex flex-col items-stretch flex-nowrap gap-1.5">
-                  {item.items.map((subItem) => (
-                    <li>
-                      <a id={`rl-navbar-link-${subItem.key}`} href={subItem.url} class="uppercase c-nav-link text-ink-inverted hover:text-accent-primary-inverted hover:decoration-accent-primary-inverted text-xs font-medium dark:font-semibold pbs-1.5 pbe-1.5 block">
-                        {navItemLabelLookup[subItem.key].label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
+              <details name="desktop-navigation" class="group">
+                <summary class="flex size-7 cursor-pointer list-none items-center justify-center rounded-full hover:text-accent-primary">
+                  <span class="sr-only">{navItemLabelLookup[item.key].label}</span>
+                  <Icon isDecorative={true} type="chevron-right" class="size-3 motion-safe:transition-[rotate] duration-150 group-open:rotate-90" strokeWidth={2.5}/>
+                </summary>
+                <Card as="div" variant="menu" padding="sm" class="absolute top-full left-1/2 -translate-x-1/2 max-h-[calc(100dvh-var(--rl-header-height))] overflow-y-auto">
+                  <ul class="flex flex-col gap-1.5">
+                    {item.items.map((subItem) => (
+                      <li>
+                        <a id={`rl-navbar-link-${subItem.key}`} href={subItem.url} class="uppercase c-nav-link text-ink-inverted hover:text-accent-primary-inverted hover:decoration-accent-primary-inverted focus-visible:outline-accent-primary-inverted text-xs font-medium dark:font-semibold py-1.5 block">
+                          {navItemLabelLookup[subItem.key].label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </details>
             </div>
             :
-            <a href={item.url} class="uppercase c-nav-link text-sm font-semibold dark:font-medium pbs-6 pbe-6 inline-block">
+            <a href={item.url} class="uppercase c-nav-link text-sm font-semibold dark:font-medium py-3 inline-block">
               {navItemLabelLookup[item.key].label}
             </a>
         }

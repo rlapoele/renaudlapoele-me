@@ -30,11 +30,6 @@ export function createColorThemeManager(): CreateColorThemeManagerType {
     COLOR_THEME_MANAGER: 'rl-color-theme-manager',
   } as const;
 
-  const DATA_ATTRIBUTES = {
-    DEFAULT_LABEL: 'defaultLabel',
-    ACTIVE_LABEL: 'activeLabel',
-  } as const;
-
   const MEDIA_QUERY_DARK_COLOR_THEME = '(prefers-color-scheme: dark)' as const;
 
   const COLOR_THEME_MANAGER_STATES = {
@@ -58,17 +53,6 @@ export function createColorThemeManager(): CreateColorThemeManagerType {
   let smUserLightColorThemeSelector: HTMLButtonElement | null = null;
   let smUserDarkColorThemeSelector: HTMLButtonElement | null = null;
   let smSystemColorThemeManagerSelector: HTMLButtonElement | null = null;
-
-
-  function clickEventHandler(callbackFn: () => void): (event: MouseEvent) => void {
-    return (event) => {
-      event.preventDefault();
-      if (event.currentTarget instanceof HTMLButtonElement && event.currentTarget.getAttribute('aria-disabled') === 'true') {
-        return;
-      }
-      callbackFn();
-    }
-  }
 
   function getSystemColorTheme(): ColorThemeType {
     return window.matchMedia(MEDIA_QUERY_DARK_COLOR_THEME).matches
@@ -105,28 +89,6 @@ export function createColorThemeManager(): CreateColorThemeManagerType {
       return element;
     }
     throw new Error(`ColorThemeManager.applyThemeState(): "${elementId}" button DOM element has not been setup.`);
-  }
-
-  function setupButtonLabel(buttonElement: HTMLButtonElement): void {
-    buttonElement.dataset[DATA_ATTRIBUTES.DEFAULT_LABEL] = buttonElement.getAttribute('aria-label') || buttonElement.title;
-  }
-
-  function setButtonPressed(buttonElement: HTMLButtonElement, isPressed: boolean): void {
-    const defaultLabel = buttonElement.dataset[DATA_ATTRIBUTES.DEFAULT_LABEL] || buttonElement.getAttribute('aria-label') || buttonElement.title;
-    const activeLabel = buttonElement.dataset[DATA_ATTRIBUTES.ACTIVE_LABEL] || defaultLabel;
-    const label = isPressed ? activeLabel : defaultLabel;
-
-    buttonElement.setAttribute('aria-pressed', String(isPressed));
-    buttonElement.title = label;
-    buttonElement.setAttribute('aria-label', label);
-  }
-
-  function setButtonActionAvailable(buttonElement: HTMLButtonElement, isAvailable: boolean): void {
-    if (isAvailable) {
-      buttonElement.removeAttribute('aria-disabled');
-    } else {
-      buttonElement.setAttribute('aria-disabled', 'true');
-    }
   }
 
   function addSystemColorThemeChangeListener(): void {
@@ -168,25 +130,22 @@ export function createColorThemeManager(): CreateColorThemeManagerType {
     const smLightSelector = getSetupButtonElement(smUserLightColorThemeSelector, DOM_ELEMENT_IDS.SETTINGS_MENU_COLOR_THEME_SELECTOR_LIGHT);
     const smDarkSelector = getSetupButtonElement(smUserDarkColorThemeSelector, DOM_ELEMENT_IDS.SETTINGS_MENU_COLOR_THEME_SELECTOR_DARK);
 
-
     setStoredValue(STORAGE_KEYS.COLOR_THEME, newColorTheme);
     setStoredValue(STORAGE_KEYS.COLOR_THEME_MANAGER, newColorThemeManager);
     document.documentElement.classList.remove(COLOR_THEMES.DARK, COLOR_THEMES.LIGHT);
     document.documentElement.classList.add(newColorTheme);
 
-    setButtonPressed(sbSystemSelector, newColorThemeManager === COLOR_THEME_MANAGERS.SYSTEM);
-    setButtonPressed(sbLightSelector, newColorTheme === COLOR_THEMES.LIGHT);
-    setButtonPressed(sbDarkSelector, newColorTheme === COLOR_THEMES.DARK);
-    setButtonActionAvailable(sbSystemSelector, newColorThemeManager !== COLOR_THEME_MANAGERS.SYSTEM);
-    setButtonActionAvailable(sbLightSelector, newColorTheme !== COLOR_THEMES.LIGHT);
-    setButtonActionAvailable(sbDarkSelector, newColorTheme !== COLOR_THEMES.DARK);
+    const useSystem = newColorThemeManager === COLOR_THEME_MANAGERS.SYSTEM;
+    const useLight = !useSystem && newColorTheme === COLOR_THEMES.LIGHT;
+    const useDark = !useSystem && newColorTheme === COLOR_THEMES.DARK;
 
-    setButtonPressed(smSystemSelector, newColorThemeManager === COLOR_THEME_MANAGERS.SYSTEM);
-    setButtonPressed(smLightSelector, newColorTheme === COLOR_THEMES.LIGHT);
-    setButtonPressed(smDarkSelector, newColorTheme === COLOR_THEMES.DARK);
-    setButtonActionAvailable(smSystemSelector, newColorThemeManager !== COLOR_THEME_MANAGERS.SYSTEM);
-    setButtonActionAvailable(smLightSelector, newColorTheme !== COLOR_THEMES.LIGHT);
-    setButtonActionAvailable(smDarkSelector, newColorTheme !== COLOR_THEMES.DARK);
+    sbSystemSelector.setAttribute('aria-pressed', String(useSystem));
+    sbLightSelector.setAttribute('aria-pressed', String(useLight));
+    sbDarkSelector.setAttribute('aria-pressed', String(useDark));
+
+    smSystemSelector.setAttribute('aria-pressed', String(useSystem));
+    smLightSelector.setAttribute('aria-pressed', String(useLight));
+    smDarkSelector.setAttribute('aria-pressed', String(useDark));
   }
 
   function setUserLightColorTheme(): void {
@@ -224,22 +183,16 @@ export function createColorThemeManager(): CreateColorThemeManagerType {
     sbUserLightColorThemeSelector = getButtonElement(DOM_ELEMENT_IDS.SETTINGS_BAR_COLOR_THEME_SELECTOR_LIGHT);
     sbUserDarkColorThemeSelector = getButtonElement(DOM_ELEMENT_IDS.SETTINGS_BAR_COLOR_THEME_SELECTOR_DARK);
     sbSystemColorThemeManagerSelector = getButtonElement(DOM_ELEMENT_IDS.SETTINGS_BAR_COLOR_THEME_MANAGER_SELECTOR_SYSTEM);
-    setupButtonLabel(sbUserLightColorThemeSelector);
-    setupButtonLabel(sbUserDarkColorThemeSelector);
-    setupButtonLabel(sbSystemColorThemeManagerSelector);
-    sbUserLightColorThemeSelector.addEventListener('click', clickEventHandler(setUserLightColorTheme));
-    sbUserDarkColorThemeSelector.addEventListener('click', clickEventHandler(setUserDarkColorTheme));
-    sbSystemColorThemeManagerSelector.addEventListener('click', clickEventHandler(setSystemColorThemeManager));
+    sbUserLightColorThemeSelector.addEventListener('click', setUserLightColorTheme);
+    sbUserDarkColorThemeSelector.addEventListener('click', setUserDarkColorTheme);
+    sbSystemColorThemeManagerSelector.addEventListener('click', setSystemColorThemeManager);
 
     smUserLightColorThemeSelector = getButtonElement(DOM_ELEMENT_IDS.SETTINGS_MENU_COLOR_THEME_SELECTOR_LIGHT);
     smUserDarkColorThemeSelector = getButtonElement(DOM_ELEMENT_IDS.SETTINGS_MENU_COLOR_THEME_SELECTOR_DARK);
     smSystemColorThemeManagerSelector = getButtonElement(DOM_ELEMENT_IDS.SETTINGS_MENU_COLOR_THEME_MANAGER_SELECTOR_SYSTEM);
-    setupButtonLabel(smUserLightColorThemeSelector);
-    setupButtonLabel(smUserDarkColorThemeSelector);
-    setupButtonLabel(smSystemColorThemeManagerSelector);
-    smUserLightColorThemeSelector.addEventListener('click', clickEventHandler(setUserLightColorTheme));
-    smUserDarkColorThemeSelector.addEventListener('click', clickEventHandler(setUserDarkColorTheme));
-    smSystemColorThemeManagerSelector.addEventListener('click', clickEventHandler(setSystemColorThemeManager));
+    smUserLightColorThemeSelector.addEventListener('click', setUserLightColorTheme);
+    smUserDarkColorThemeSelector.addEventListener('click', setUserDarkColorTheme);
+    smSystemColorThemeManagerSelector.addEventListener('click', setSystemColorThemeManager);
 
     addSystemColorThemeChangeListener();
     colorThemeManagerState = COLOR_THEME_MANAGER_STATES.SETUP;

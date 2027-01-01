@@ -2,7 +2,15 @@
 
 Concise history of meaningful agent-made changes.
 
+## 2027-01-02
+
+- Separated the selected theme preference from the displayed colours. Updated bilingual settings labels and language attributes, fixed the French theme button names and kept the site name link on the current language’s profile. Verified preference persistence, system changes, keyboard and touch navigation, forced colours, text resizing, axe, Pa11y, Astro diagnostics and the production build.
+
+- Made the desktop navigation disclosures mutually exclusive, preserved direct section links, improved keyboard dismissal and contrast, and named the mobile dialogs from their headings. Verified both languages and themes with Playwright, axe, Pa11y, Astro diagnostics and the production build. The French light and dark control labels still need to match their accessible names in Stage 3.
+
 ## 2027-01-01
+
+- Improved narrow-screen reflow for both languages, including cards, dialog headers, the footer and contact notifications. Checked 17 viewport widths at five text sizes, keyboard and gallery interactions, simulated form responses, axe, Pa11y, Astro diagnostics and the production build.
 
 - Updated both footer taglines, localised the profile link names and left-aligned the technology credits with less bottom padding on stacked layouts. Verified the accessible names, both themes at seven widths from 320 to 1440 px, Astro diagnostics and the production build.
 

@@ -522,11 +522,11 @@ export const resumeFR: ResumeType = {
       },
       settings: {
         menu: {
-          title: "Paramétrage",
-          openTriggerLabel: "Ouvrir le menu de paramétrage",
-          closeTriggerLabel: "Fermer le menu de paramétrage",
-          languageLabel: "Langage",
-          colorThemeLabel: "Thème Couleur",
+          title: "Paramètres",
+          openTriggerLabel: "Ouvrir les paramètres",
+          closeTriggerLabel: "Fermer les paramètres",
+          languageLabel: "Langue",
+          colorThemeLabel: "Thème",
           buttonSystemLabel: "Système",
           buttonLightLabel: "Clair",
           buttonDarkLabel: "Sombre",
@@ -536,12 +536,9 @@ export const resumeFR: ResumeType = {
           selectorLabel: "English"
         },
         colorTheme: {
-          osThemeSelectorTitle: "Utiliser le thème couleurs système",
-          osThemeSelectorActiveTitle: "Le thème couleurs système est actif",
-          lightThemeSelectorTitle: "Utiliser le thème couleurs claires",
-          lightThemeSelectorActiveTitle: "Le thème couleurs claires est actif",
-          darkThemeSelectorTitle: "Utiliser le thème couleurs sombres",
-          darkThemeSelectorActiveTitle: "Le thème couleurs sombres est actif",
+          osThemeSelectorTitle: "Utiliser le thème du système",
+          lightThemeSelectorTitle: "Utiliser le thème clair",
+          darkThemeSelectorTitle: "Utiliser le thème sombre",
         }
       },
     },

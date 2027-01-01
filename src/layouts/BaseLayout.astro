@@ -151,7 +151,7 @@ const jsonLdSchema = {
       <div class="relative w-full @container">
         <a href="#main-content" class="c-skip-link">{resume.ui.misc.skipToMainContent}</a>
         <Header locale={locale}
-                siteUrl={siteUrl}
+                siteUrl={prefixHashUrl(navItemUrlPrefix, "#hero")}
                 navItemsData={navItemsData}
                 navItemLabels={resume.ui.header.navigation}
                 settings={resume.ui.header.settings}

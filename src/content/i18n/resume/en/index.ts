@@ -523,10 +523,10 @@ export const resumeEN : ResumeType = {
       settings: {
         menu: {
           title: "Settings",
-          openTriggerLabel: "Open Settings",
-          closeTriggerLabel: "Close Settings",
+          openTriggerLabel: "Open settings",
+          closeTriggerLabel: "Close settings",
           languageLabel: "Language",
-          colorThemeLabel: "Color Theme",
+          colorThemeLabel: "Colour theme",
           buttonSystemLabel: "System",
           buttonLightLabel: "Light",
           buttonDarkLabel: "Dark",
@@ -536,12 +536,9 @@ export const resumeEN : ResumeType = {
           selectorLabel: "Français"
         },
         colorTheme: {
-          osThemeSelectorTitle: "Use System Color Theme",
-          osThemeSelectorActiveTitle: "System Color Theme is active",
-          lightThemeSelectorTitle: "Use Light Color Theme",
-          lightThemeSelectorActiveTitle: "Light Color Theme is active",
-          darkThemeSelectorTitle: "Use Dark Color Theme",
-          darkThemeSelectorActiveTitle: "Dark Color Theme is active",
+          osThemeSelectorTitle: "Use system theme",
+          lightThemeSelectorTitle: "Use light theme",
+          darkThemeSelectorTitle: "Use dark theme",
         }
       },
     },

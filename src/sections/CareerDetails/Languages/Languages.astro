@@ -14,9 +14,9 @@ const { content, sectionLabel } = Astro.props as Props;
     <h3 id="languages-title" class="font-serif text-2xl leading-snug text-balance wrap-anywhere sm:text-3xl">{sectionLabel}</h3>
     <dl class="mt-4 divide-y divide-line-subtle">
       {content.items.map(({ name, level }) => (
-        <div class="flex items-baseline justify-between gap-3 py-2 first:pt-0 last:pb-0 md:@2xl:py-6">
+        <div class="flex items-baseline justify-between gap-3 py-2 first:pt-0 last:pb-0 md:@2xl:py-6 @max-xs:flex-col @max-xs:gap-1">
           <dt class="font-semibold">{name}</dt>
-          <dd class="text-end text-ink-secondary">{level}</dd>
+          <dd class="text-end text-ink-secondary @max-xs:text-start">{level}</dd>
         </div>
       ))}
     </dl>

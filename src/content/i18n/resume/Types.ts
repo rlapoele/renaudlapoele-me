@@ -288,11 +288,8 @@ export type SettingsUIType = {
   };
   colorTheme: {
     osThemeSelectorTitle: string,
-    osThemeSelectorActiveTitle: string,
     lightThemeSelectorTitle: string,
-    lightThemeSelectorActiveTitle: string,
     darkThemeSelectorTitle: string,
-    darkThemeSelectorActiveTitle: string,
   };
 };
 

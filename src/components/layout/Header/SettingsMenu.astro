@@ -22,24 +22,25 @@ const {
 } = Astro.props as Props;
 const baseCssClasses = "";
 const classes = combineCssClasses(baseCssClasses, className);
-const languageSelectorUrl = locale === SUPPORTED_LOCALES.FR ? "/" : "/fr";
+const targetLocale = locale === SUPPORTED_LOCALES.FR ? SUPPORTED_LOCALES.EN : SUPPORTED_LOCALES.FR;
+const languageSelectorUrl = targetLocale === SUPPORTED_LOCALES.FR ? "/fr" : "/";
 ---
 <Modal modalId={MENU_ELEMENT_IDS.MENU_SETTINGS}
+       title={settings.menu.title}
        closeButtonTitle={settings.menu.closeTriggerLabel}
        closeButtonAriaLabel={settings.menu.closeTriggerLabel}
        class={classes}>
-  <h2 class="c-menu-title text-center">{settings.menu.title}</h2>
   <div class="space-y-10">
     <div class="space-y-4 text-center">
       <h3 class="c-menu-option-group-label">{settings.menu.languageLabel}</h3>
-      <a id="rl-settings-menu-language-selector" href={languageSelectorUrl} class="c-button w-full justify-between gap-2" title={settings.language.selectorTitle} aria-label={settings.language.selectorLabel}><Icon type="language" isDecorative={true} class="size-4 shrink-0"  /><span>{settings.language.selectorLabel}</span></a>
+      <a id="rl-settings-menu-language-selector" href={languageSelectorUrl} lang={targetLocale} hreflang={targetLocale} class="c-button w-full justify-between gap-2" title={settings.language.selectorTitle}><Icon type="language" isDecorative={true} class="size-4 shrink-0"  /><span>{settings.language.selectorLabel}</span></a>
     </div>
     <div class="space-y-4 text-center">
-      <h3 class="c-menu-option-group-label">{settings.menu.colorThemeLabel}</h3>
-      <div class="space-y-4 flex flex-col items-center">
-        <button id={DOM_ELEMENT_IDS.SETTINGS_MENU_COLOR_THEME_MANAGER_SELECTOR_SYSTEM} type="button" class="c-button w-full justify-between gap-2" title={settings.colorTheme.osThemeSelectorTitle} aria-label={settings.colorTheme.osThemeSelectorTitle} aria-pressed="false" data-active-label={settings.colorTheme.osThemeSelectorActiveTitle}><Icon isDecorative={true} class="size-4 shrink-0" type="computer" /><span>{settings.menu.buttonSystemLabel}</span></button>
-        <button id={DOM_ELEMENT_IDS.SETTINGS_MENU_COLOR_THEME_SELECTOR_LIGHT} type="button" class="c-button w-full justify-between gap-2" title={settings.colorTheme.lightThemeSelectorTitle} aria-label={settings.colorTheme.lightThemeSelectorTitle} aria-pressed="false" data-active-label={settings.colorTheme.lightThemeSelectorActiveTitle}><Icon isDecorative={true} class="size-4 shrink-0" type="sun" /><span>{settings.menu.buttonLightLabel}</span></button>
-        <button id={DOM_ELEMENT_IDS.SETTINGS_MENU_COLOR_THEME_SELECTOR_DARK} type="button" class="c-button w-full justify-between gap-2" title={settings.colorTheme.darkThemeSelectorTitle} aria-label={settings.colorTheme.darkThemeSelectorTitle} aria-pressed="false" data-active-label={settings.colorTheme.darkThemeSelectorActiveTitle}><Icon isDecorative={true} class="size-4 shrink-0" type="moon" /><span>{settings.menu.buttonDarkLabel}</span></button>
+      <h3 id="rl-settings-menu-theme-title" class="c-menu-option-group-label">{settings.menu.colorThemeLabel}</h3>
+      <div role="group" aria-labelledby="rl-settings-menu-theme-title" class="space-y-4 flex flex-col items-center">
+        <button id={DOM_ELEMENT_IDS.SETTINGS_MENU_COLOR_THEME_MANAGER_SELECTOR_SYSTEM} type="button" class="c-button w-full justify-between gap-2" title={settings.colorTheme.osThemeSelectorTitle} aria-pressed="false"><Icon isDecorative={true} class="size-4 shrink-0" type="computer" /><span>{settings.menu.buttonSystemLabel}</span></button>
+        <button id={DOM_ELEMENT_IDS.SETTINGS_MENU_COLOR_THEME_SELECTOR_LIGHT} type="button" class="c-button w-full justify-between gap-2" title={settings.colorTheme.lightThemeSelectorTitle} aria-pressed="false"><Icon isDecorative={true} class="size-4 shrink-0" type="sun" /><span>{settings.menu.buttonLightLabel}</span></button>
+        <button id={DOM_ELEMENT_IDS.SETTINGS_MENU_COLOR_THEME_SELECTOR_DARK} type="button" class="c-button w-full justify-between gap-2" title={settings.colorTheme.darkThemeSelectorTitle} aria-pressed="false"><Icon isDecorative={true} class="size-4 shrink-0" type="moon" /><span>{settings.menu.buttonDarkLabel}</span></button>
       </div>
     </div>
   </div>

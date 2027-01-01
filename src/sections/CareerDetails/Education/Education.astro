@@ -16,7 +16,7 @@ const { content, sectionLabel } = Astro.props as Props;
     <p class="mt-1 text-sm text-ink-secondary">{content.institution}</p>
     <dl class="mt-4 divide-y divide-line-subtle">
       {content.items.map(({ degree, years }) => (
-        <div class="flex items-baseline justify-between gap-3 py-2 last:pb-0">
+        <div class="flex items-baseline justify-between gap-3 py-2 last:pb-0 @max-xs:flex-col @max-xs:gap-1">
           <dt lang="fr">{degree}</dt>
           <dd class="text-sm font-semibold text-accent-primary tabular-nums">{years}</dd>
         </div>

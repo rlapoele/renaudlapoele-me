@@ -41,9 +41,9 @@ const arrowClasses = "c-button c-button--secondary c-button--icon motion-reduce:
     aria-describedby={`${id}-caption`}
     class="fixed m-auto h-dvh max-h-dvh w-full max-w-4xl flex-col overflow-y-auto overscroll-contain bg-paint-card text-ink-primary shadow-xl open:flex sm:h-[94dvh] sm:w-11/12 sm:rounded-md motion-reduce:transition-none motion-reduce:backdrop:transition-none"
   >
-    <div class="flex items-center justify-between gap-3 px-4 py-2 sm:px-6">
+    <div class="flex items-center justify-between gap-3 px-4 py-2 sm:px-6 @max-xs:flex-wrap-reverse">
       <h2 id={`${id}-title`} class="text-lg font-semibold">{projectName}</h2>
-      <form method="dialog">
+      <form method="dialog" class="@max-xs:ms-auto">
         <button class="c-button c-button--close motion-reduce:transition-none motion-reduce:scale-100" aria-label={labels.close} autofocus>
           <Icon type="close" class="size-5 lg:size-4" strokeWidth={2}/>
         </button>

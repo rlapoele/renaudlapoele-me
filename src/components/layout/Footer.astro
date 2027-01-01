@@ -24,7 +24,7 @@ const {
   class: className
 } = Astro.props as Props;
 
-const baseClasses = "c-page-footer @max-3xl:pbe-10 print:hidden";
+const baseClasses = "c-page-footer @max-3xl:pbe-10 @max-xs:px-3 @max-xs:wrap-anywhere print:hidden";
 const classes = combineCssClasses(baseClasses, className);
 
 const copyrightStatement = createCopyrightStatement(new Date().getFullYear(), fullname);
@@ -44,8 +44,8 @@ const copyrightStatement = createCopyrightStatement(new Date().getFullYear(), fu
       </p>
     </div>
     <div>
-      <p class="flex items-center @3xl:justify-end xl:@wide:pe-10 text-sm text-ink-secondary dark:text-ink-tertiary gap-2">
-        <span class="inline-block">{misc.poweredBy}</span>
+      <p class="flex flex-wrap items-center @3xl:justify-end xl:@wide:pe-10 text-sm text-ink-secondary dark:text-ink-tertiary gap-2">
+        <span class="inline-block @max-xs:basis-full">{misc.poweredBy}</span>
         <IconAstro class="w-3.5 h-(--rl-astro-icon-w) pbs-0.5 mx-1.5"/>
         <span class="inline-block">+</span>
         <IconResend class="size-7" />

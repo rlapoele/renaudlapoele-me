@@ -4,6 +4,7 @@ import Card from "@components/ui/Card.astro";
 import Icon from "@components/ui/Icon.astro";
 type Props = {
   modalId: string,
+  title: string,
   closeButtonTitle: string,
   closeButtonAriaLabel: string,
   class?: string;
@@ -11,22 +12,24 @@ type Props = {
 
 const {
   modalId,
+  title,
   closeButtonTitle,
   closeButtonAriaLabel,
   class: className
 } = Astro.props as Props;
 
-const baseCssClasses = "fixed space-y-8 w-full max-w-[20rem] m-auto";
+const baseCssClasses = "fixed space-y-8 w-full max-w-[20rem] m-auto @max-xs:space-y-4 @max-xs:wrap-anywhere";
 const classes = combineCssClasses(baseCssClasses, className);
 ---
-<Card id={modalId} as="dialog" class={classes} padding="xl">
+<Card id={modalId} as="dialog" aria-labelledby={`${modalId}-title`} class={classes} padding="xl">
   <button type="button"
-          class="c-button c-button--close absolute top-4 right-4"
+          class="c-button c-button--close absolute top-4 right-4 @max-xs:static @max-xs:flex @max-xs:ms-auto"
           commandfor={modalId}
           command="close"
           title={closeButtonTitle}
           aria-label={closeButtonAriaLabel}
           autofocus><Icon isDecorative={true} class="size-4" type="close" strokeWidth={2} /></button>
+  <h2 id={`${modalId}-title`} class="c-menu-title text-center">{title}</h2>
   <slot/>
 </Card>
 

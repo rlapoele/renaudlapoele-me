@@ -38,10 +38,10 @@ const navItemLabelLookup = {
 } satisfies Record<NavItemKeyType, { label: string }>;
 ---
 <Modal modalId={MENU_ELEMENT_IDS.MENU_NAV}
+       title={navItemLabels.menu.title}
        closeButtonTitle={navItemLabels.menu.closeTriggerLabel}
        closeButtonAriaLabel={navItemLabels.menu.closeTriggerLabel}
        class={classes}>
-  <h2 class="c-menu-title text-center">{navItemLabels.menu.title}</h2>
   <nav role="navigation">
     <ul class="text-center">
       {navItemsData.map((navItem) => (
