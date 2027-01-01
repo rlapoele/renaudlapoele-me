@@ -343,607 +343,102 @@ export const resumeEN : ResumeType = {
     },
     careerDetails: {
       experiences: {
-        title: 'A career spanning software engineering, UX and product',
-        items: [
+        title: "Professional experience",
+        employers: [
           {
-            "company": "YunikApps",
-            "role": "Founder | Independent Software & Product Development",
-            "location": "France",
-            "startDate": {
-              "label": "May 2024",
-              "year": 2024,
-              "month": 5
-            },
-            "endDate": {
-              "label": "Present",
-              "year": null,
-              "month": null
-            },
-            "duration": null,
-            "summary": "Independent software and product development, combining hands-on engineering, UX, accessibility, and AI-assisted delivery.",
-            responsibilities: [
-              "Developed and deployed Video Session Builder, a recruitment exercise with responsive React interfaces, server-side API integration, persistent local drafts, and URL-based search criteria.",
-              "Built and deployed AgentFlow Live with a NestJS/RxJS backend and Astro/React interface, including live execution tracking, reconnect recovery, and automated tests.",
-              "Developed reusable AI-agent skills for project collaboration and front-end implementation, covering context, scoped increments, review, accessibility, verification, and handoffs.",
-              "Used Codex across discovery, design, implementation, testing, and deployment, reviewing outputs, challenging proposals, and making hands-on code and interface adjustments.",
-              "Continued development of Product Engineering Workbench and applied accessibility practices informed by Access42 training and certification.",
-              "Provided occasional pro bono guidance on web, UX, and product development."
-            ],
-            keyFocus: null,
-            "skillGroups": [
+            name: "YunikApps",
+            roles: [
               {
-                name: "Web Engineering",
-                skills: [
-                  "Front-End Development",
-                  "Component Architecture",
-                  "TypeScript",
-                  "React",
-                  "Astro",
-                  "Tailwind CSS",
-                  "Node.js",
-                  "Automated Testing",
-                  "SolidJS"
-                ]
-              },
-              {
-                name: "Product Development & Accessibility",
-                skills: [
-                  "Product Specification",
-                  "Prototyping",
-                  "Web Accessibility",
-                  "Inclusive Design",
-                  "WCAG / RGAA Accessibility Practices"
-                ]
-              },
-              {
-                name: "AI-Assisted Product Workflow",
-                skills: [
-                  "AI-Assisted Development",
-                  "Codex",
-                  "ChatGPT",
-                  "Reusable Agent Instructions",
-                  "Project Context Preparation"
-                ]
-              },
-            ]
-          },
-          {
-            "company": "Cisco Systems",
-            "role": "Senior Front-End Engineer / Tech Lead / Product Owner",
-            "location": "France",
-            "startDate": {
-              "label": "July 2019",
-              "year": 2019,
-              "month": 7
-            },
-            "endDate": {
-              "label": "May 2024",
-              "year": 2024,
-              "month": 5
-            },
-            "duration": null,
-            "summary": "I led front-end development for two global partner search platforms and served as Product Owner for a Salesforce application managing direct partner contracts.",
-            "responsibilities": [
-              {
-                "title": "Cisco Partner Locator",
-                "details": "Our first redesign simplified search to a single field, but customers still had to understand Cisco qualifications. I worked with UX designers to reorganize search around partner roles and levels. Customers could compare companies by expertise, services and location. Feedback from customers and partners improved markedly in subsequent surveys."
-              },
-              {
-                "title": "Cisco Partner Managed Services Locator",
-                "details": "Customers could start with a specific managed service and find providers offering it. I built React and Redux interfaces for the catalogue and its approval process. Partners could submit offers, and Cisco reviewers could approve them or request changes."
-              },
-              {
-                "title": "Technical leadership",
-                "details": "I introduced React, adapted the Java application to preserve links from Cisco pages and automated front-end builds with Maven. A teammate handled the move from Solr to Elasticsearch. I set priorities with input from business teams and coached developers through code reviews and pair programming. At its peak, our team had six developers across both platforms."
-              },
-              {
-                "title": "Salesforce · Direct partner contracts",
-                "details": "I worked with a contract specialist to understand how agreements determined partner classifications. I translated those rules into Jira stories linked to epics in Jira Align. I initially handled product ownership, then focused on technical delivery while coaching a first-time business Product Owner through several releases."
-              }
-            ],
-            "keyFocus": null,
-            "skillGroups": [
-              {
-                "name": "Front-End Engineering",
-                "skills": [
-                  "React",
-                  "Redux",
-                  "JavaScript",
-                  "HTML",
-                  "CSS",
-                  "Tailwind CSS"
-                ]
-              },
-              {
-                "name": "Backend & APIs",
-                "skills": [
-                  "Java",
-                  "REST APIs"
-                ]
-              },
-              {
-                "name": "Testing & Build",
-                "skills": [
-                  "Jest",
-                  "JUnit",
-                  "Maven",
-                  "Jenkins"
-                ]
-              },
-              {
-                "name": "Design & Leadership",
-                "skills": [
-                  "UI Architecture",
-                  "UX",
-                  "Technical Leadership",
-                  "Product Ownership"
-                ]
+                id: "experience-0",
+                role: "Founder & Software Engineer",
+                startDate: { label: "May 2024", dateTime: "2024-05" },
+                endDate: { label: "Present" },
+                location: "France",
+                summary: [
+                  "I design, develop and deploy web applications, combining front-end and backend development, UX, accessibility and automated testing.",
+                  "I’m currently developing YunikFlow, building on my experience with AI-assisted software engineering and the development of AgentFlow Live and Video Session Builder."
+                ],
+                projectsLinkLabel: "Explore my independent projects"
               }
             ]
           },
           {
-            "company": "Cisco Systems",
-            "role": "UX Lead / Front-End Engineer",
-            "location": "France",
-            "startDate": {
-              "label": "August 2016",
-              "year": 2016,
-              "month": 8
-            },
-            "endDate": {
-              "label": "June 2019",
-              "year": 2019,
-              "month": 6
-            },
-            "duration": null,
-            "summary": "I combined hands-on front-end engineering with UX leadership across Cisco partner applications, designing business interfaces, developing reusable application foundations and helping teams incorporate user-centred design into their development practices.",
-            "responsibilities": [
+            name: "Cisco Systems",
+            roles: [
               {
-                "title": "Partner Self Service",
-                "details": "Cisco partners used this global platform to manage their company profiles, office locations and administrative responsibilities. The existing application relied on website templates poorly suited to complex business workflows. Partner surveys highlighted usability issues that prompted a redesign.\n\nI contributed to the UX/UI redesign, created interface mockups and introduced AngularJS to the development team. I also participated in front-end implementation, testing and the preparation of the user guide.\n\nSubsequent partner feedback was very positive, particularly regarding the ease of keeping company information accurate and up to date."
+                id: "experience-1",
+                role: "Senior Front-End Engineer / Tech Lead / Product Owner",
+                startDate: { label: "July 2019", dateTime: "2019-07" },
+                endDate: { label: "May 2024", dateTime: "2024-05" },
+                location: "France",
+                summary: [
+                  "I led front-end development for two global partner search platforms, introduced React and built interfaces using JavaScript and Redux. I guided a team of up to six developers through technical decisions, code reviews and pair programming.",
+                  "I also served as Product Owner for a Salesforce application managing direct partner contracts and coached a business colleague taking on the Product Owner role for the first time."
+                ],
+                example: {
+                  title: "Developing the managed services catalogue",
+                  paragraphs: [
+                    "I built the catalogue and approval interfaces for Cisco Partner Managed Services Locator. Customers could find providers offering a particular service, partners could submit their offers, and Cisco reviewers could approve them or request changes."
+                  ]
+                }
               },
               {
-                "title": "Partner performance dashboards",
-                "details": "I worked on a business intelligence application helping Cisco account managers analyse partner performance and prepare quarterly business reviews.\n\nWorking directly with the business sponsor, I designed dashboard mockups and contributed to the implementation of interactive Angular interfaces presenting financial performance across geographical regions, technologies and product architectures. A central design challenge was making dense business information easy to explore, understand and compare."
+                id: "experience-2",
+                role: "UX Lead / Front-End Engineer",
+                startDate: { label: "August 2016", dateTime: "2016-08" },
+                endDate: { label: "June 2019", dateTime: "2019-06" },
+                location: "France",
+                summary: [
+                  "I helped redesign Cisco’s Partner Self Service platform and introduced AngularJS to the development team. Partners subsequently reported that updating their company information had become easier.",
+                  "I also designed and helped develop interactive dashboards that account managers used to analyse partner performance and prepare quarterly business reviews."
+                ],
+                example: {
+                  title: "Introducing user-centred design practices",
+                  paragraphs: [
+                    "I created wireframes, interactive prototypes and customer journey maps to help development teams explore user needs before implementation. This included early prototypes for Cisco Partner Locator."
+                  ]
+                }
               },
               {
-                "title": "UX leadership and application starter kits",
-                "details": "I promoted user-centred design practices across development teams through wireframes, interactive prototypes and customer journey mapping. This included early interface prototypes for Cisco Partner Locator.\n\nI developed AngularJS and Vue.js application starter kits incorporating reusable application structures, common interface components, Cisco visual guidelines and automated build tooling.\n\nI also prepared and delivered technical presentations covering component architecture, CSS organisation, design tokens and front-end development practices."
-              },
-              {
-                "title": "UI frameworks and design system exploration",
-                "details": "Alongside my assigned responsibilities, I independently developed UIX, a modular CSS framework exploring scalable and maintainable styling architecture.\n\nThe framework separated reusable styling foundations from Cisco-specific visual guidelines and included responsive layouts, configurable styling utilities and reusable interface elements.\n\nI also explored design tokens, automated style guide generation and component libraries using Angular and Vue.js."
-              }
-            ],
-            "keyFocus": null,
-            "skillGroups": [
-              {
-                "name": "Front-End Engineering",
-                "skills": [
-                  "JavaScript",
-                  "ES6",
-                  "AngularJS",
-                  "Angular",
-                  "Vue.js",
-                  "HTML"
+                id: "experience-3",
+                role: "IT Analyst / Technical Lead",
+                startDate: { label: "March 2008", dateTime: "2008-03" },
+                endDate: { label: "July 2016", dateTime: "2016-07" },
+                location: "France",
+                summary: [
+                  "I worked with business and engineering teams to define how Cisco’s partner programmes, pricing and discounting rules should be supported by its global applications.",
+                  "I represented EMEA in the Global Deal Registration initiative and contributed to requirements analysis, interface design and functional testing for Cisco Commerce Workspace."
                 ]
               },
               {
-                "name": "Styling & UI Architecture",
-                "skills": [
-                  "CSS",
-                  "LESS",
-                  "Sass",
-                  "Responsive Design",
-                  "Component Architecture",
-                  "Design Tokens"
+                id: "experience-4",
+                role: "Software Engineer",
+                startDate: { label: "February 2007", dateTime: "2007-02" },
+                endDate: { label: "February 2008", dateTime: "2008-02" },
+                location: "San Jose, California, USA",
+                summary: [
+                  "I relocated to Cisco’s headquarters for a one-year assignment, contributing to the design and development of the global Partner Deal Registration platform. My work included requirements analysis, interface design, Oracle PL/SQL development and coordination of application localisation."
                 ]
               },
               {
-                "name": "UX & Product Design",
-                "skills": [
-                  "UX/UI Design",
-                  "Wireframing",
-                  "Prototyping",
-                  "Customer Journey Mapping",
-                  "Data Visualisation"
-                ]
-              },
-              {
-                "name": "Developer Tooling",
-                "skills": [
-                  "Gulp",
-                  "Webpack",
-                  "Application Starter Kits"
-                ]
-              },
-              {
-                "name": "Technical Leadership",
-                "skills": [
-                  "Knowledge Sharing",
-                  "Technical Presentations",
-                  "Cross-Team Collaboration"
-                ]
+                id: "experience-5",
+                role: "Software Engineer",
+                startDate: { label: "March 1998", dateTime: "1998-03" },
+                endDate: { label: "January 2007", dateTime: "2007-01" },
+                location: "France",
+                summary: [
+                  "I designed and developed full-stack web applications for Cisco’s business teams across EMEA, taking responsibility for several applications from requirements gathering and interface design through deployment, maintenance and support.",
+                  "I automated equipment loans, invoice corrections and partner quoting processes using Java, JavaScript, Oracle and PL/SQL."
+                ],
+                example: {
+                  title: "Configurable business rules with WebVoucher",
+                  paragraphs: [
+                    "I developed WebVoucher to help resellers obtain promotional discounts on demonstration equipment. I stored eligibility and discount rules in Oracle so that new promotional programmes could be introduced through configuration, without changing or redeploying the application."
+                  ]
+                }
               }
             ]
-          },
-          {
-            "company": "Cisco Systems",
-            "role": "IT Analyst / Technical Lead",
-            "location": "France",
-            "startDate": {
-              "label": "March 2008",
-              "year": 2008,
-              "month": 3
-            },
-            "endDate": {
-              "label": "July 2016",
-              "year": 2016,
-              "month": 7
-            },
-            "duration": null,
-            "summary": "Drawing on my previous experience developing partner management applications, I specialised in business analysis, functional design and technical coordination for global Cisco partner platforms. I worked closely with business executives, programme managers and engineering teams to translate complex commercial requirements into functional specifications.",
-            "responsibilities": [
-              {
-                "title": "Global Deal Registration",
-                "details": "I spent at least three years working full-time on a strategic initiative to rethink Cisco’s worldwide partner pricing and discounting model.\n\nOne of the objectives was to move beyond fixed discounts and enable partners to benefit from multiple incentive programmes on the same deal, encouraging sales across specific product lines, technologies and services.\n\nRepresenting EMEA within a team of three business analysts, I gathered regional requirements and consolidated contributions from Cisco’s four major commercial regions into a global set of business and functional requirements.\n\nI organised and facilitated workshops in Europe, the US and Singapore, working directly with channel operations and finance executives and partner programme managers to reconcile differing commercial priorities and build support for a common approach.\n\nA central challenge was defining how several incentive programmes could apply to the same product or service within a quotation, taking into account partner qualifications, product eligibility, programme compatibility, additive and compounded discounts, and maximum discount thresholds.\n\nMy involvement covered the analysis and requirements definition phases. Elements of this work were subsequently introduced progressively through Cisco Commerce Workspace and the evolution of partner incentive programmes."
-              },
-              {
-                "title": "Cisco Commerce Workspace",
-                "details": "I contributed to the evolution of Cisco’s global commerce platform, particularly its partner deal registration and quoting capabilities.\n\nMy responsibilities included analysing business requirements, contributing to the design of user interfaces and participating in functional testing.\n\nMy previous hands-on experience developing partner discounting applications helped me understand the technical implications of commercial requirements and communicate them to engineering teams."
-              },
-              {
-                "title": "Partner programmes and technical coordination",
-                "details": "Having developed extensive knowledge of Cisco’s partner ecosystem, I advised teams working on partner enrolment, programme administration and relationship management applications.\n\nI helped clarify business rules governing partner qualifications, programme eligibility and financial incentives. I also contributed to requirements analysis, UX/UI design and application testing.\n\nAcross these initiatives, I worked closely with business stakeholders and development teams, coordinated technical activities and helped establish implementation priorities and functional scope."
-              }
-            ],
-            "keyFocus": null,
-            "skillGroups": [
-              {
-                "name": "Business Analysis",
-                "skills": [
-                  "Requirements Engineering",
-                  "Business Process Analysis",
-                  "Business Rules Modelling",
-                  "Functional Specifications"
-                ]
-              },
-              {
-                "name": "Stakeholder Management",
-                "skills": [
-                  "International Collaboration",
-                  "Workshop Facilitation",
-                  "Requirements Negotiation",
-                  "Executive Communication"
-                ]
-              },
-              {
-                "name": "Product & UX",
-                "skills": [
-                  "Functional Design",
-                  "UX/UI Design",
-                  "User Workflows",
-                  "Functional Testing"
-                ]
-              },
-              {
-                "name": "Technical Leadership",
-                "skills": [
-                  "Technical Coordination",
-                  "Technical Specifications",
-                  "Cross-Functional Collaboration",
-                  "Knowledge Transfer"
-                ]
-              },
-              {
-                "name": "Business Domain",
-                "skills": [
-                  "Partner Relationship Management",
-                  "Deal Registration",
-                  "Pricing",
-                  "Discounting",
-                  "Partner Incentive Programmes"
-                ]
-              }
-            ]
-          },
-          {
-            "company": "Cisco Systems",
-            "role": "Software Engineer",
-            "location": "San Jose, California, USA",
-            "startDate": {
-              "label": "February 2007",
-              "year": 2007,
-              "month": 2
-            },
-            "endDate": {
-              "label": "February 2008",
-              "year": 2008,
-              "month": 2
-            },
-            "duration": null,
-            "summary": "I relocated to Cisco’s headquarters in California for a one-year assignment with the team developing Partner Deal Registration (PDR), a global platform that preceded the deal registration and quoting capabilities of Cisco Commerce Workspace. My previous experience developing partner discounting applications in Europe had given me extensive knowledge of Cisco’s partner programmes, eligibility criteria and commercial rules.",
-            "responsibilities": [
-              {
-                "title": "Partner Deal Registration",
-                "details": "I joined the project during its initial requirements and design phase, sharing the business and technical knowledge acquired while developing Channel Partner Authorization (CPA), an earlier application supporting partner discount requests.\n\nI participated in requirements workshops, explained existing eligibility and discounting mechanisms, documented functional requirements and contributed to the design of user interfaces.\n\nI also contributed to backend development using Oracle PL/SQL within a Java and Oracle application environment."
-              },
-              {
-                "title": "Application localisation",
-                "details": "I coordinated the localisation of the application for international users, working directly with approximately a dozen translators.\n\nI introduced them to the application, explained its business workflows and clarified the terminology associated with partner programmes, deal registration and discounting.\n\nI ensured translation deliverables were prepared in the appropriate format for integration by the development team and subsequently led localisation testing.\n\nI retained responsibility for localisation after the application went live, gathering feedback from stakeholders and coordinating translation corrections with developers."
-              },
-              {
-                "title": "Business and engineering coordination",
-                "details": "My responsibilities extended beyond software development and localisation. I acted as a liaison between business stakeholders, support teams and developers, drawing on my knowledge of Cisco’s partner ecosystem.\n\nI helped prioritise enhancement requests, negotiate functional scope and determine development priorities."
-              }
-            ],
-            "keyFocus": null,
-            "skillGroups": [
-              {
-                "name": "Software Engineering",
-                "skills": [
-                  "Oracle",
-                  "SQL",
-                  "PL/SQL"
-                ]
-              },
-              {
-                "name": "Business Analysis",
-                "skills": [
-                  "Requirements Analysis",
-                  "Functional Specifications",
-                  "Business Rules"
-                ]
-              },
-              {
-                "name": "UX & Product",
-                "skills": [
-                  "UX/UI Design",
-                  "Application Localisation",
-                  "Functional Testing"
-                ]
-              },
-              {
-                "name": "Collaboration",
-                "skills": [
-                  "International Coordination",
-                  "Knowledge Transfer",
-                  "Stakeholder Management",
-                  "Prioritisation"
-                ]
-              },
-              {
-                "name": "Business Domain",
-                "skills": [
-                  "Partner Programmes",
-                  "Deal Registration",
-                  "Partner Eligibility",
-                  "Discounting"
-                ]
-              }
-            ]
-          },
-          {
-            "company": "Cisco Systems",
-            "role": "Software Engineer",
-            "location": "France",
-            "startDate": {
-              "label": "March 1998",
-              "year": 1998,
-              "month": 3
-            },
-            "endDate": {
-              "label": "January 2007",
-              "year": 2007,
-              "month": 1
-            },
-            "duration": null,
-            "summary": "I began my Cisco career designing and developing full-stack web applications for logistics, finance, sales, marketing and partner management teams. Working directly with business stakeholders, I translated operational needs into software solutions and took responsibility for requirements analysis, interface design, development, testing, deployment and ongoing application support.",
-            "responsibilities": [
-              {
-                "title": "Demonstration equipment loan management",
-                "details": "Cisco’s pre-sales engineers borrowed networking equipment to prepare customer demonstrations. Loan requests were largely managed through telephone calls, email and fax, making it difficult for logistics teams to track equipment and ensure timely returns.\n\nI visited Cisco’s logistics facilities in Amsterdam to understand the existing processes and helped design and develop Demo Depot, a web application managing equipment loans across EMEA.\n\nThe application introduced approval workflows, return deadlines, automated reminders, loan extensions, overdue equipment reporting and escalation mechanisms.\n\nI developed the entire front end and shared backend development with a senior Oracle developer. Following the initial release, I became solely responsible for the application’s maintenance, support and evolution.\n\nThe application significantly improved loan management across EMEA and subsequently inspired a similar initiative at Cisco’s headquarters for worldwide use."
-              },
-              {
-                "title": "Finance and e-learning workflow automation",
-                "details": "I independently delivered several business applications, working directly with their users throughout the development lifecycle.",
-                "subsections": [
-                  {
-                    "title": "Tax adjustment management",
-                    "details": "I developed an application enabling Finance teams to correct tax amounts on previously issued invoices by creating credit and debit memos without requiring developer intervention.\n\nI integrated the application with Oracle ERP through PL/SQL stored procedures and interface tables, implementing extensive financial validation and resolving numerical precision issues in JavaScript."
-                  },
-                  {
-                    "title": "E-learning production management",
-                    "details": "I designed and developed an application that centralised requests for video and training content previously managed through email and telephone calls.\n\nBusiness teams could submit requests, monitor progress and receive notifications when their content was ready, while production teams managed the workflow within the same application."
-                  }
-                ]
-              },
-              {
-                "title": "Partner promotions and discount management",
-                "details": "I designed and developed WebVoucher, an application enabling resellers to obtain promotional discounts on equipment purchased for customer demonstrations.\n\nThe application used configurable business rules stored in Oracle Database to determine programme eligibility and applicable discounts based on partner qualifications and product categories.\n\nNew promotional programmes could be introduced through database configuration without modifying or redeploying the application."
-              },
-              {
-                "title": "Partner quoting and pricing",
-                "details": "I contributed to the development of Channel Partner Authorization (CPA), a web-based quoting application supporting Cisco’s reseller ecosystem.\n\nUsers could build a bill of materials by browsing the product catalogue and review applicable discounts, list prices and net prices across multiple currencies.\n\nThe application automatically selected the appropriate price list based on partner type and geography, evaluated programme eligibility and applied discounts to individual product lines according to partner qualifications and product eligibility.\n\nI designed the user experience and interfaces, implemented the Java application layer and JSP-based front end, and contributed to Oracle backend development. I later assumed responsibility for maintaining the entire application.\n\nThe expertise I acquired in partner programmes, pricing and discounting subsequently led to a one-year assignment at Cisco’s headquarters in California."
-              }
-            ],
-            "keyFocus": null,
-            "skillGroups": [
-              {
-                "name": "Front-End Engineering",
-                "skills": [
-                  "JavaScript",
-                  "HTML",
-                  "CSS",
-                  "JSP"
-                ]
-              },
-              {
-                "name": "Back-End Engineering",
-                "skills": [
-                  "Java",
-                  "Oracle Database",
-                  "SQL",
-                  "PL/SQL",
-                  "Oracle Web Application"
-                ]
-              },
-              {
-                "name": "Application Architecture",
-                "skills": [
-                  "Full-Stack Development",
-                  "Business Rules",
-                  "Workflow Automation",
-                  "ERP Integration"
-                ]
-              },
-              {
-                "name": "Product & UX",
-                "skills": [
-                  "Requirements Analysis",
-                  "Functional Specifications",
-                  "UX/UI Design",
-                  "Prototyping"
-                ]
-              },
-              {
-                "name": "Application Lifecycle",
-                "skills": [
-                  "Testing",
-                  "Deployment",
-                  "Application Support",
-                  "Maintenance"
-                ]
-              },
-              {
-                "name": "Business Domain",
-                "skills": [
-                  "Logistics",
-                  "Finance",
-                  "Partner Management",
-                  "Pricing",
-                  "Discounting"
-                ]
-              }
-            ]
-          },
-          {
-            "company": "Nantes University",
-            "role": "Technical Support Engineer",
-            "location": "Nantes, Pays de la Loire, France",
-            "startDate": {
-              "label": "July 1996",
-              "year": 1996,
-              "month": 7
-            },
-            "endDate": {
-              "label": "December 1997",
-              "year": 1997,
-              "month": 12
-            },
-            "duration": "1 year 6 months",
-            "summary": null,
-            "responsibilities": [
-              "System administration and support of computer local networks, servers, workstations, and printers.",
-              "Designed and implemented a text to Unimarc file format converter. Unimarc is a bibliographic file format.",
-              "Designed, implemented, and maintained web pages and printed materials for library events."
-            ],
-            "keyFocus": null,
-            "skillGroups": [
-              {
-                "name": "UX & Product Design",
-                "skills": [
-                  "Web Design"
-                ]
-              },
-              {
-                "name": "Systems & Support",
-                "skills": [
-                  "System administration",
-                  "Unix"
-                ]
-              },
-              {
-                "name": "Business Analysis & Communication",
-                "skills": [
-                  "Written Communication"
-                ]
-              },
-              {
-                "name": "Back-End & Data",
-                "skills": [
-                  "Turbo Pascal"
-                ]
-              }
-            ]
-          },
-          {
-            "company": "Hegler France",
-            "role": "Junior Developer",
-            "location": "France",
-            "startDate": {
-              "label": "1995",
-              "year": 1995,
-              "month": null
-            },
-            "endDate": null,
-            "duration": null,
-            "summary": null,
-            "responsibilities": [
-              "Designed and implemented a billing management application in Microsoft Access."
-            ],
-            "keyFocus": null,
-            "skillGroups": [
-              {
-                "name": "Business Analysis & Communication",
-                "skills": [
-                  "Requirements Gathering",
-                  "Requirements Analysis"
-                ]
-              },
-              {
-                "name": "Back-End & Data",
-                "skills": [
-                  "Database Design",
-                  "Microsoft Access"
-                ]
-              }
-            ]
-          },
-          {
-            "company": "Celia",
-            "role": "Junior Developer",
-            "location": "France",
-            "startDate": {
-              "label": "1994",
-              "year": 1994,
-              "month": null
-            },
-            "endDate": null,
-            "duration": null,
-            "summary": null,
-            "responsibilities": [
-              "Designed and implemented a trademark management application in Microsoft Access."
-            ],
-            "keyFocus": null,
-            "skillGroups": [
-              {
-                "name": "Business Analysis & Communication",
-                "skills": [
-                  "Requirements Gathering",
-                  "Requirements Analysis"
-                ]
-              },
-              {
-                "name": "Back-End & Data",
-                "skills": [
-                  "Database Design",
-                  "Microsoft Access"
-                ]
-              }
-            ]
-          },
-
+          }
         ]
       },
       educationDegrees: {
@@ -1076,7 +571,7 @@ export const resumeEN : ResumeType = {
             },
           },
           careerDetails: {
-            label: "Details",
+            label: "Career",
             items: {
               experiences: { label: "Experience" },
               certifications: { label: "Certifications" },
@@ -1127,12 +622,8 @@ export const resumeEN : ResumeType = {
         skills: { label: "Skills" },
       },
       careerDetails: {
-        label: "Career details",
-        experiences: {
-          label: "Experience",
-          keyFocus: { label: "Key focus" },
-          skills: { label: "Skills" }
-        },
+        label: "Additional information",
+        experiences: { label: "Career" },
         education: { label: "Education" },
         certifications: { label: "Certifications" },
         languages: { label: "Languages" },

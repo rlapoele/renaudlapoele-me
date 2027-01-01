@@ -1,21 +1,32 @@
 ---
-import type {ExperienceType} from "@content/i18n/resume/Types.ts";
-import type {ExperienceSectionLabelsType} from "@sections/CareerDetails/Types.ts";
+import type { ExperienceType } from "@content/i18n/resume/Types";
 import Experience from "@sections/CareerDetails/Experiences/Experience/Experience.astro";
 import Section from "@components/layout/Section.astro";
 
 type Props = {
-  content: ExperienceType,
-  sectionLabels: ExperienceSectionLabelsType
+  content: ExperienceType;
+  sectionLabel: string;
 };
-const {
-  content,
-  sectionLabels
-} = Astro.props as Props;
 
+const { content, sectionLabel } = Astro.props as Props;
 ---
-<Section id="experience" label={sectionLabels.sectionLabel} title={content.title} bodyClass="space-y-5">
-  {
-    content.items.map((experience, index) => <Experience id={`experience-${index}`} experience={experience} sectionLabels={sectionLabels} />)
-  }
+<Section
+  id="experience"
+  label={sectionLabel}
+  title={content.title}
+  headingClass="[&>h3]:text-ink-secondary"
+  bodyClass="space-y-12"
+>
+  {content.employers.map((employer) => (
+    <div>
+      <h5 class="flex items-center gap-4 font-serif text-2xl font-medium after:h-px after:grow after:bg-line-default">
+        {employer.name}
+      </h5>
+      <ol role="list" class="mt-6">
+        {employer.roles.map((experience) => (
+          <Experience experience={experience} />
+        ))}
+      </ol>
+    </div>
+  ))}
 </Section>

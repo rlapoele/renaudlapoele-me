@@ -110,29 +110,24 @@ export type GenericDateType = {
 
 export type ExperienceType = {
   title: string;
-  items: ExperienceItemType[];
-}
-
-export type ExperienceSkillGroupType = {
-  name: string;
-  skills: string[];
+  employers: {
+    name: string;
+    roles: ExperienceItemType[];
+  }[];
 };
 
 export type ExperienceItemType = {
-  company: string;
-  role: string | null;
-  location: string | null;
-  startDate: GenericDateType | null;
-  endDate: GenericDateType | null;
-  duration: string | null;
-  summary: string | null;
-  responsibilities: string[] | {
+  id: string;
+  role: string;
+  location: string;
+  startDate: { label: string; dateTime: string };
+  endDate: { label: string; dateTime?: string };
+  summary: string[];
+  projectsLinkLabel?: string;
+  example?: {
     title: string;
-    details: string;
-    subsections?: { title: string; details: string }[];
-  }[];
-  keyFocus: string | null;
-  skillGroups: ExperienceSkillGroupType[];
+    paragraphs: string[];
+  };
 };
 
 export type CertificationsType = {
@@ -407,11 +402,7 @@ export type CareerOverviewUIType = {
 
 export type CareerDetailsUIType = {
   label: string;
-  experiences: {
-    label: string;
-    keyFocus: { label: string };
-    skills: { label: string };
-  };
+  experiences: { label: string };
   education: { label: string };
   certifications: { label: string };
   languages: { label: string };

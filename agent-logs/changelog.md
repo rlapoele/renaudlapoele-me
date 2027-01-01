@@ -4,6 +4,10 @@ Concise history of meaningful agent-made changes.
 
 ## 2027-01-01
 
+- Made Professional Experience visible by default and grouped certifications, education and languages under a bilingual disclosure. Preserved navigation anchors and used the Heroicons outline map-pin. Verified responsive layouts, disclosure controls, direct links, keyboard and touch navigation, sampled contrast, Astro diagnostics and the production build.
+
+- Simplified Professional Experience in English and French to six roles under two employers with a Cisco timeline and three expandable examples. Kept the outer Career Details disclosure. Verified the production build, Astro diagnostics, responsive layouts, keyboard and emulated touch navigation, direct links, reduced motion and sampled contrast.
+
 - Replaced the bilingual Skills cards with six groups of inline lists and reduced the YunikFlow status badge. Verified the production build, Astro diagnostics, list semantics, responsive layouts in both themes and sampled text contrast.
 
 - Matched the three gallery controls to the header icon buttons. Verified sizes, keyboard and emulated touch navigation in both languages, light and dark layouts, axe-core, Astro diagnostics and the production build.

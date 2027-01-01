@@ -27,8 +27,8 @@ export const config: ConfigType = {
           url: "#career-details",
           items: [
             {key: "experiences", url: "#experience"},
-            {key: "education", url: "#education"},
             {key: "certifications", url: "#certifications"},
+            {key: "education", url: "#education"},
             {key: "languages", url: "#languages"},
           ]
         },
