@@ -6,7 +6,6 @@ export const DOM_ELEMENT_IDS = {
 
   LINK_NAVMENU_ABOUT: "rl-navmenu-link-about",
   LINK_NAVMENU_CAREEROVERVIEW: "rl-navmenu-link-careerOverview",
-  LINK_NAVMENU_SNAPSHOT: "rl-navmenu-link-snapshot",
   LINK_NAVMENU_IMPACTS: "rl-navmenu-link-impacts",
   LINK_NAVMENU_WORKS: "rl-navmenu-link-works",
   LINK_NAVMENU_SKILLS: "rl-navmenu-link-skills",
@@ -39,7 +38,6 @@ export function createNavigationManager(): CreateNavigationManagerType {
   let linkNavbarLanguagesElement: HTMLAnchorElement | null = null;
   let linkNavmenuAboutElement: HTMLAnchorElement | null = null;
   let linkNavmenuCareerOverviewElement: HTMLAnchorElement | null = null;
-  let linkNavmenuSnapshotElement: HTMLAnchorElement | null = null;
   let linkNavmenuImpactsElement: HTMLAnchorElement | null = null;
   let linkNavmenuWorksElement: HTMLAnchorElement | null = null;
   let linkNavmenuSkillsElement: HTMLAnchorElement | null = null;
@@ -55,6 +53,7 @@ export function createNavigationManager(): CreateNavigationManagerType {
       requestAnimationFrame(() => {
         if (shouldUpdateHistory) {
           history.pushState(null, "", hash);
+          target.focus({ preventScroll: true });
         }
 
         target.scrollIntoView({
@@ -155,10 +154,6 @@ export function createNavigationManager(): CreateNavigationManagerType {
       if (!linkNavmenuCareerOverviewElement) {
         throw new Error(`NavigationManager.setup(): could not find navigation menu link element ${DOM_ELEMENT_IDS.LINK_NAVMENU_CAREEROVERVIEW}`);
       }
-      linkNavmenuSnapshotElement = document.getElementById(DOM_ELEMENT_IDS.LINK_NAVMENU_SNAPSHOT) as HTMLAnchorElement;
-      if (!linkNavmenuSnapshotElement) {
-        throw new Error(`NavigationManager.setup(): could not find navigation menu link element ${DOM_ELEMENT_IDS.LINK_NAVMENU_SNAPSHOT}`);
-      }
       linkNavmenuImpactsElement = document.getElementById(DOM_ELEMENT_IDS.LINK_NAVMENU_IMPACTS) as HTMLAnchorElement;
       if (!linkNavmenuImpactsElement) {
         throw new Error(`NavigationManager.setup(): could not find navigation menu link element ${DOM_ELEMENT_IDS.LINK_NAVMENU_IMPACTS}`);
@@ -203,7 +198,6 @@ export function createNavigationManager(): CreateNavigationManagerType {
         linkNavbarLanguagesElement,
         linkNavmenuAboutElement,
         linkNavmenuCareerOverviewElement,
-        linkNavmenuSnapshotElement,
         linkNavmenuImpactsElement,
         linkNavmenuWorksElement,
         linkNavmenuSkillsElement,

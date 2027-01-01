@@ -2,7 +2,6 @@
 import Container from "@components/layout/Container.astro";
 import type {CareerOverviewType, CareerOverviewUIType} from "@content/i18n/resume/Types.ts";
 import {combineCssClasses} from "@scripts/shared/combineCssClasses.ts";
-import Snapshot from "@sections/CareerOverview/Snapshot.astro";
 import Impacts from "@sections/CareerOverview/Impacts.astro";
 import Projects from "@sections/CareerOverview/Projects.astro";
 import Skills from "@sections/CareerOverview/Skills.astro";
@@ -22,8 +21,10 @@ const classes = combineCssClasses(baseCssClasses, className);
 <div class={classes}>
   <Container><h2 id="career-overview" tabindex="-1" class="c-section-group-heading mbe-10">{contentLabels.label}</h2></Container>
   <div class="space-y-28">
-    <Snapshot content={content.snapshot} sectionLabel={contentLabels.snapshot.label} />
-    <Impacts content={content.selectedImpact} sectionLabel={contentLabels.selectedImpact.label}/>
+    <!-- Keep existing links to #snapshot pointing to the contributions. -->
+    <div id="snapshot">
+      <Impacts content={content.selectedImpact} sectionLabel={contentLabels.selectedImpact.label}/>
+    </div>
     <Projects content={content.selectedWork} sectionLabel={contentLabels.selectedWork.label}/>
     <Skills content={content.skills} sectionLabel={contentLabels.skills.label}  />
   </div>

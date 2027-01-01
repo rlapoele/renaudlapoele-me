@@ -103,69 +103,47 @@ export const resumeFR: ResumeType = {
       resumePdfFileUrl: "/pdf/rlapoele_resume_web_product_fr_np_01-Jan-2027.pdf",
     },
     careerOverview: {
-      snapshot: {
-        title: "Développement web, produit et expérience utilisateur",
-        items: [
-          {
-            label: "Conception de produits web",
-            description:
-              "De l’analyse des besoins utilisateurs à la conception, au développement et au déploiement",
-          },
-          {
-            label: "Cisco Systems",
-            description:
-              "Expérience long terme sur des plateformes à grande échelle",
-          },
-          {
-            label: "Collaboration technique",
-            description:
-              "Revues de code, accompagnement des développeurs et priorisation produit",
-          },
-          {
-            label: "React · TypeScript · API",
-            description:
-              "Expertise front-end et expérience en backend et UX",
-          },
-        ],
-      },
-
       selectedImpact: {
-        title:
-          "Un parcours façonné par l’ingénierie produit, l’expérience utilisateur et l’impact métier",
+        title: "Contributions marquantes",
         items: [
           {
-            title: "Plateformes partenaires à grande échelle",
-            description:
-              "Pilotage et contribution à des initiatives front-end et produit sur des plateformes globales à destination de partenaires, en transformant des besoins métiers complexes en interfaces utilisables et évolutives.",
-            highlights: [
-              "Alignement entre contraintes techniques, UX et enjeux métiers",
-              "Amélioration de la clarté et de l’utilisabilité de parcours complexes",
-              "Contribution sur la delivery, l’alignement et les décisions produit",
+            title: "Cisco Partner Locator — Simplifier la recherche de partenaires",
+            description: "Une première refonte avait réduit une interface de recherche complexe à un seul champ. Les clients devaient toutefois connaître les qualifications de Cisco. Avec les designers UX, j’ai recentré la recherche sur les rôles et les compétences des partenaires, une refonte qui s’est accompagnée d’une satisfaction accrue des clients et des partenaires, selon les enquêtes réalisées par Cisco.",
+            detailsTitle: "Intégrer React à une application Java existante",
+            details: [
+              "J’ai introduit React au sein de l’équipe et développé les nouvelles interfaces en JavaScript. J’ai adapté l’application Java existante pour servir les interfaces React et automatisé le build front-end avec Maven.",
+              "J’ai également préservé les liens provenant des sites de Cisco afin que les clients puissent poursuivre leur recherche avec certains critères déjà renseignés, comme le pays et le domaine d’expertise."
             ],
           },
           {
-            title: "Refonte de plateformes de recherche",
-            description:
-              "Participation à la refonte d’expériences de recherche avec un focus sur l’architecture de l’information, l’utilisabilité et la qualité d’implémentation.",
-            highlights: [
-              "Combinaison de réflexion UX et d’implémentation front-end",
-              "Intervention du prototype jusqu’à la mise en production",
-              "Amélioration de la découvrabilité et réduction des frictions",
+            title: "Concevoir des bases applicatives réutilisables",
+            description: "J’ai développé des kits de démarrage AngularJS et Vue.js pour fournir aux équipes un socle commun pour leurs nouvelles applications métier, avec des composants d’interface réutilisables, des styles cohérents et une automatisation du build.",
+            detailsTitle: "Architecture de composants et partage de connaissances",
+            details: [
+              "J’ai intégré les recommandations graphiques de Cisco à ces kits et animé des présentations techniques sur l’architecture de composants, l’organisation des feuilles de style CSS et les design tokens.",
+              "En parallèle, j’ai développé de ma propre initiative un framework CSS modulaire pour explorer la création d’utilitaires de style réutilisables, de mises en page responsives et la génération automatique de guides de style."
             ],
           },
           {
-            title: "Leadership produit et technique",
-            description:
-              "Positionnement à l’intersection du produit, du développement et du design pour faire avancer des sujets complexes de l’ambiguïté vers la réalisation.",
-            highlights: [
-              "Facilitation de la collaboration entre équipes pluridisciplinaires",
-              "Structuration des priorités et du delivery",
-              "Attention portée à la valeur utilisateur et à la qualité technique",
+            title: "Rendre les équipes financières autonomes dans la correction des factures",
+            description: "J’ai conçu et développé une application permettant aux équipes financières de Cisco de corriger les montants de taxe sur les factures déjà émises, sans solliciter un développeur pour chaque ajustement.",
+            detailsTitle: "De l’analyse des besoins à l’intégration avec Oracle ERP",
+            details: [
+              "J’ai travaillé directement avec les équipes financières pour définir les besoins, conçu l’interface et développé le front-end et le back-end de l’application.",
+              "Les utilisateurs pouvaient créer des avoirs et des notes de débit, synchronisés avec Oracle ERP grâce à une intégration que j’ai développée en PL/SQL. J’ai également mis en place des contrôles de validation et résolu des problèmes d’arrondi en JavaScript."
+            ],
+          },
+          {
+            title: "Concilier les règles de tarification et de remise à l’échelle mondiale",
+            description: "Dans le cadre de l’initiative Global Deal Registration de Cisco, j’ai représenté la région EMEA et consolidé les besoins des quatre régions commerciales pour contribuer à la définition d’un modèle commun de tarification et de remise applicable aux partenaires.",
+            detailsTitle: "Ateliers internationaux et formalisation de règles métier complexes",
+            details: [
+              "J’ai organisé et animé des ateliers en Europe, aux États-Unis et à Singapour avec des membres de la direction et des responsables de programmes afin de concilier les priorités des différentes régions.",
+              "L’un des enjeux consistait à déterminer comment plusieurs programmes d’incitation commerciale pouvaient s’appliquer à une même ligne de devis. J’ai traduit les critères d’éligibilité, les règles de compatibilité entre programmes et les mécanismes de cumul et de plafonnement des remises en spécifications fonctionnelles."
             ],
           },
         ],
       },
-
       selectedWork: {
         title: "Sélection de projets",
         items: [
@@ -1026,9 +1004,8 @@ export const resumeFR: ResumeType = {
           careerOverview: {
             label: "Aperçu",
             items: {
-              snapshot: { label: "Repères" },
               impacts: { label: "Contributions" },
-              works: { label: "Réalisations" },
+              works: { label: "Projets" },
               skills: { label: "Compétences" },
             },
           },
@@ -1079,8 +1056,7 @@ export const resumeFR: ResumeType = {
       },
       careerOverview: {
         label: "Aperçu de la carrière",
-        snapshot: { label: "Repères clés"},
-        selectedImpact: { label: "Contributions"},
+        selectedImpact: { label: "Cisco Systems" },
         selectedWork: { label: "Réalisations" },
         skills: { label: "Compétences" },
       },

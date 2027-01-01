@@ -81,15 +81,10 @@ export type HeroType = {
   resumePdfFileUrl: string;
 };
 
-export type SnapshotType = {
-  title: string;
-  items: SnapshotItemType[];
-};
-
 export type SelectedImpactType = {
-    title: string;
-    items: ImpactItemType[];
-  };
+  title: string;
+  items: ImpactItemType[];
+};
 
 export type SelectedWorkType = {
   title: string;
@@ -187,7 +182,6 @@ export type FooterType = {
 
 
 export type CareerOverviewType = {
-  snapshot: SnapshotType;
   selectedImpact: SelectedImpactType;
   selectedWork: SelectedWorkType;
   skills: SkillsType;
@@ -211,15 +205,11 @@ export type ResumeContentType = {
 
 // ---- Content subtypes
 
-export type SnapshotItemType = {
-  label: string;
-  description: string;
-};
-
 export type ImpactItemType = {
   title: string;
   description: string;
-  highlights: string[];
+  detailsTitle: string;
+  details: string[];
 };
 
 export type WorkItemRepositoryType = {
@@ -261,7 +251,6 @@ export type SkillGroupType = {
      careerOverview: {
        label: string;
        items: {
-         snapshot: { label: string };
          impacts: { label: string };
          works: { label: string };
          skills: { label: string };
@@ -385,7 +374,6 @@ export type HeroUIType = {
 
 export type CareerOverviewUIType = {
   label: string;
-  snapshot: { label: string };
   selectedImpact: { label: string };
   selectedWork: { label: string };
   skills: { label: string };

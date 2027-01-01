@@ -31,7 +31,7 @@ const containerClasses = combineCssClasses(
   containerClass
 );
 ---
-<section id={id} class={sectionClasses} aria-labelledby={`${id}-title`}>
+<section id={id} tabindex="-1" class={sectionClasses} aria-labelledby={`${id}-title`}>
   <Container class={containerClasses}>
     <SectionHeading
       sectionId={id}

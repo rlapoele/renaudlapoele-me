@@ -17,7 +17,6 @@ export const config: ConfigType = {
           key: "careerOverview",
           url: "#career-overview",
           items: [
-            {key: "snapshot", url: "#snapshot"},
             {key: "impacts", url: "#impacts"},
             {key: "works", url: "#works"},
             {key: "skills", url: "#skills"},

@@ -103,62 +103,43 @@ export const resumeEN : ResumeType = {
       resumePdfFileUrl: "/pdf/rlapoele_resume_web_product_en_np_01-Jan-2027.pdf",
     },
     careerOverview: {
-      snapshot: {
-        title: "Web engineering, product and user experience",
-        items: [
-          {
-            label: "Product delivery",
-            description:
-              "From understanding user needs to designing, building and deploying web applications",
-          },
-          {
-            label: "Cisco Systems",
-            description:
-              "Long-term experience in enterprise-scale environments",
-          },
-          {
-            label: "Technical collaboration",
-            description:
-              "Code reviews, developer coaching and product prioritisation",
-          },
-          {
-            label: "React · TypeScript · APIs",
-            description:
-              "Front-end expertise with backend and UX experience",
-          },
-        ],
-      },
       selectedImpact: {
-        title: "A career shaped by product engineering, user experience, and business impact",
+        title: "Selected contributions",
         items: [
           {
-            title: "Large-scale partner platforms",
-            description:
-              "Led front-end and product-facing initiatives across global partner ecosystems, translating complex business requirements into usable, scalable interfaces.",
-            highlights: [
-              "Bridged engineering, UX, and business constraints",
-              "Improved clarity and usability of complex flows",
-              "Contributed across delivery, alignment, and product decisions",
+            title: "Cisco Partner Locator — Simplifying partner search",
+            description: "Our first redesign reduced a complex search interface to a single field. Customers still needed to understand Cisco’s qualifications. Working with UX designers, I refocused the search on partner roles and capabilities, with subsequent Cisco surveys showing greater satisfaction among customers and partners.",
+            detailsTitle: "How I integrated React into an existing Java application",
+            details: [
+              "I introduced React to the development team and built the new interfaces using JavaScript. I adapted the existing Java application to serve React and automated front-end builds with Maven.",
+              "I also preserved incoming links from Cisco websites, allowing customers to continue their search with criteria such as country and expertise already selected."
             ],
           },
           {
-            title: "Search platform redesign",
-            description:
-              "Helped rethink search experiences with a stronger focus on information architecture, usability, and implementation quality.",
-            highlights: [
-              "Combined UX thinking with front-end execution",
-              "Worked across prototype, design, and delivery phases",
-              "Focused on discoverability and reduced interaction friction",
+            title: "Building reusable foundations for development teams",
+            description: "I developed AngularJS and Vue.js application starter kits that gave teams a common starting point for new business applications, with reusable interface components, consistent styling and automated builds.",
+            detailsTitle: "Component architecture and knowledge sharing",
+            details: [
+              "I incorporated Cisco’s visual guidelines into the starter kits and delivered technical presentations on component architecture, CSS organisation and design tokens.",
+              "Alongside this work, I independently developed a modular CSS framework to explore reusable styling utilities, responsive layouts and automated style guide generation."
             ],
           },
           {
-            title: "Product and engineering leadership",
-            description:
-              "Operated at the intersection of product ownership, technical leadership, and interface design to move initiatives from ambiguity to execution.",
-            highlights: [
-              "Facilitated collaboration across disciplines",
-              "Helped structure priorities and delivery direction",
-              "Maintained attention to both user value and implementation detail",
+            title: "Giving Finance teams control over invoice corrections",
+            description: "I designed and developed an application that enabled Cisco Finance teams to correct tax amounts on previously issued invoices without requiring developer intervention for each adjustment.",
+            detailsTitle: "From business requirements to Oracle ERP integration",
+            details: [
+              "I worked directly with Finance to define the requirements, designed the interface and implemented both the front end and backend.",
+              "The application allowed users to create credit and debit memos, which I integrated with Oracle ERP using PL/SQL. I implemented financial validation checks and resolved rounding issues in JavaScript."
+            ],
+          },
+          {
+            title: "Reconciling global pricing and discounting requirements",
+            description: "As part of Cisco’s Global Deal Registration initiative, I represented EMEA and consolidated requirements across four commercial regions to help define a common worldwide approach to partner pricing and discounting.",
+            detailsTitle: "International workshops and complex business rules",
+            details: [
+              "I organised and facilitated workshops in Europe, the US and Singapore, working with executives and programme managers to reconcile differing regional priorities.",
+              "One of the challenges was defining how several incentive programmes could apply to the same product on a quotation. I translated eligibility criteria, programme compatibility, cumulative discounts and maximum discount thresholds into functional specifications."
             ],
           },
         ],
@@ -1022,9 +1003,8 @@ export const resumeEN : ResumeType = {
           careerOverview: {
             label: "Overview",
             items: {
-              snapshot: { label: "Highlights" },
-              impacts: { label: "Impact" },
-              works: { label: "Work" },
+              impacts: { label: "Contributions" },
+              works: { label: "Projects" },
               skills: { label: "Skills" },
             },
           },
@@ -1075,8 +1055,7 @@ export const resumeEN : ResumeType = {
       },
       careerOverview: {
         label: "Career overview",
-        snapshot: { label: "Highlights" },
-        selectedImpact: { label: "Selected impact" },
+        selectedImpact: { label: "Cisco Systems" },
         selectedWork: { label: "Selected work"},
         skills: { label: "Skills & stack" },
       },

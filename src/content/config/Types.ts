@@ -8,7 +8,6 @@ export type RLItemType = {
 export type NavItemKeyType =
   "about" |
   "careerOverview" |
-  "snapshot" |
   "impacts" |
   "works" |
   "skills" |
